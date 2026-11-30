@@ -177,6 +177,8 @@ first message used. Facebook messages go from the owner's own profile to the bus
 | 2026-11-14 | 67 | Get Stuffed | Sent by the owner (channel not recorded), stamp card, flame stamp link (#149 live first) | | | | |
 | 2026-11-23 | 44 | Gelatory | Walk-in with the printed pack (owner); too busy to talk. Then a Facebook message (owner) | 2026-11-26 (Facebook): declined for now. They like the tradition of a paper card and stamp; "may be something we look at in the future". Stop unless they write | No | No | Paper cards |
 | 2026-11-23 | | Coffee Corner (37 Finch Road, Douglas) | Walk-in with the printed pack (owner); closed. Then a message from the owner | 2026-11-26 (Peggy): not sure about going digital yet. Called it "brilliant and straightforward"; will look into it when she has time and get back if she decides to. Stop unless she writes | No | No | Paper cards |
+| 2026-11-21 | 62 | Woodbourne Deli | Follow-up, email to Georgia (owner): picking up after Brad's introduction; the card is on its first Island counter; offered to drop by and show it on his phone, no pressure | No reply by 2026-11-30. Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 67 | Get Stuffed | Follow-up (owner), stamp card | | | | |
 
 Sources for #49 to #56 (retrieved 2026-10-27, not yet checked as trading): Visit Isle of Man
 (Laxey Beach Stop Cafe, Davison's, the Manx Menu pages for Manx Moos and the Gelato Shed),
