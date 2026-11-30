@@ -93,6 +93,11 @@ def test_text_on_every_game_card_meets_aa_contrast():
         ink = t.group(1) if t else ("#ffffff" if name == "pipes" else "#f4f1ea")
         hi, lo = sorted((lum(back), lum(ink)), reverse=True)
         assert (hi + 0.05) / (lo + 0.05) >= 4.5, name
+        # a dark-art card sets its title in its bright colour (.glow h3), so that must read too
+        if re.search(rf'<article class="work [^"]*glow w-{name}[ "]', html):
+            g = re.search(r"--g:(#[0-9a-f]{6})", rule).group(1)
+            hi, lo = sorted((lum(back), lum(g)), reverse=True)
+            assert (hi + 0.05) / (lo + 0.05) >= 4.5, f"{name} title"
 
 
 # --- D-019: play on the studio pages -------------------------------------------------
@@ -454,7 +459,7 @@ def test_the_share_card_is_the_right_size_and_every_page_asks_for_the_new_one():
             want = (
                 "https://aidoo.biz/og-plain.jpg?v=1"
                 if rel.startswith(("pika/", "vera/"))
-                else "https://aidoo.biz/og-image.jpg?v=5"
+                else "https://aidoo.biz/og-image.jpg?v=6"
             )
             assert url == want, rel
             asked[rel] = asked.get(rel, 0) + 1
@@ -535,6 +540,7 @@ def test_the_homepage_shows_the_games_as_a_shelf_then_the_offers():
     tiles = re.findall(r'<article class="work tile[^"]*" id="([^"]+)"', shelf)
     assert tiles == [
         "submarine-panic",
+        "kitchen-panic",
         "reactor-panic",
         "thunee",
         "orbital-panic",

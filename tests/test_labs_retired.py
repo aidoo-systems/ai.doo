@@ -75,6 +75,7 @@ def test_promo_page_links_each_title_to_its_card():
     html = (REPO_ROOT / "promo-games" / "index.html").read_text(encoding="utf-8")
     for card in (
         "submarine-panic",
+        "kitchen-panic",
         "thunee",
         "orbital-panic",
         "reactor-panic",

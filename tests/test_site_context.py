@@ -75,6 +75,7 @@ def test_public_site_context_includes_labs_products_and_download_link():
     for product in (
         "Reactor Panic",
         "Submarine Panic",
+        "Kitchen Panic",
         "Orbital Panic",
         "Thunee",
         "Pomodorable",

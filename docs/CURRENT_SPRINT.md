@@ -4,9 +4,11 @@ Last updated: 2026-11-30
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
 
-## 2026-11-30: Kitchen Panic privacy page
+## 2026-11-30: Kitchen Panic privacy page, then its tile
 
-`/privacy-kitchen-panic/` added for the Kitchen Panic Play listing (kitchen-panic P4.6), approved by the owner before it went live. Not on the homepage shelf until the game has a Play link.
+`/privacy-kitchen-panic/` added for the Kitchen Panic Play listing (kitchen-panic P4.6), approved by the owner before it went live.
+
+Its tile on the homepage shelf, the share image (`og-image.jpg?v=6`) and the five banners in `images/brand/` are built (P2.1p, D-046, Ready For Test), and were held as a draft PR: the game's Google Play page returned 404 on 2026-11-30, and the rule stands that it is not on the shelf until that page is live. Left to the owner once it is: merge, then upload the Facebook cover and the profile banners by hand. Six tiles leave one alone on the shelf's last row (stills in `internal/prototypes/asset-refresh-stills/`); the owner picks a fix or leaves it.
 
 ## Goal
 
