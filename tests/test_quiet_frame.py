@@ -401,7 +401,7 @@ PRIVACY_PAGES = sorted(
 
 
 def test_every_privacy_page_sits_on_the_quiet_frame():
-    assert len(PRIVACY_PAGES) == 9
+    assert len(PRIVACY_PAGES) == 10
     for rel in PRIVACY_PAGES:
         html = _text(rel)
         assert "--bg0:#141312;" in html, rel
