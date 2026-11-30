@@ -185,6 +185,11 @@ first message used. Facebook messages go from the owner's own profile to the bus
 | Nov, date not recorded | 59 | Madrina Professional Pet Grooming | **Facebook message** (owner), stamp card (S8) | Automated reply only, from Sue (urgent: 227737), logged 2026-11-30 | | | |
 | Nov, date not recorded | 60 | The Barking Barber | **Facebook message** (owner), stamp card (S9) | Automated reply only, from Tallullah: closed Friday to Sunday. Logged 2026-11-30 | | | |
 | Nov, date not recorded | 64 | Gourmet Shakes N Snacks (Create Your Shakes Ltd) | **Facebook message** (owner), stamp card (S12) | Automated reply only (bespoke orders to their email; urgent 07624 240162), logged 2026-11-30 | | | |
+| 2026-11-30 | 57 | The Caff | Follow-up (owner), **Facebook message**, F1 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 59 | Madrina Professional Pet Grooming | Follow-up (owner), **Facebook message**, F2 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 60 | The Barking Barber | Follow-up (owner), **Facebook message**, F3 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 64 | Gourmet Shakes N Snacks | Follow-up (owner), **Facebook message**, F4 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 63 | The Roundhouse | Follow-up (owner), Email, same thread, F5 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
 
 Sources for #49 to #56 (retrieved 2026-10-27, not yet checked as trading): Visit Isle of Man
 (Laxey Beach Stop Cafe, Davison's, the Manx Menu pages for Manx Moos and the Gelato Shed),
