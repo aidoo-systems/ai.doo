@@ -83,6 +83,10 @@ def test_text_on_every_game_card_meets_aa_contrast():
         f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4  # noqa: E731
         return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 
+    def ratio(a, b):
+        hi, lo = sorted((lum(a), lum(b)), reverse=True)
+        return (hi + 0.05) / (lo + 0.05)
+
     html = _text("index.html")
     cards = re.findall(r"\.w-([a-z]+)\{([^}]*)\}", html)
     assert len(cards) >= 9
@@ -91,13 +95,26 @@ def test_text_on_every_game_card_meets_aa_contrast():
         t = re.search(r"--t:(#[0-9a-f]{6})", rule)
         back = c.group(1) if c else "#1d1b1a"
         ink = t.group(1) if t else ("#ffffff" if name == "pipes" else "#f4f1ea")
-        hi, lo = sorted((lum(back), lum(ink)), reverse=True)
-        assert (hi + 0.05) / (lo + 0.05) >= 4.5, name
+        assert ratio(back, ink) >= 4.5, name
         # a dark-art card sets its title in its bright colour (.glow h3), so that must read too
         if re.search(rf'<article class="work [^"]*glow w-{name}[ "]', html):
             g = re.search(r"--g:(#[0-9a-f]{6})", rule).group(1)
-            hi, lo = sorted((lum(back), lum(g)), reverse=True)
-            assert (hi + 0.05) / (lo + 0.05) >= 4.5, f"{name} title"
+            assert ratio(back, g) >= 4.5, f"{name} title"
+        # and so must a title a card colours for itself (--h)
+        h = re.search(r"--h:(#[0-9a-f]{6})", rule)
+        if h:
+            assert ratio(back, h.group(1)) >= 4.5, f"{name} title"
+    # Kitchen Panic (D-046): a light cream tile, the name in the art's red, deepened to read
+    assert dict(cards)["kitchen"] == "--c:#faeed6;--t:#2a2320;--g:#c43d2c;--h:#c43d2c"
+    assert '<article class="work tile light w-kitchen" id="kitchen-panic">' in html
+    assert "color:var(--h,inherit)}" in html
+    # its quiet link is the text colour at 72% over the tile
+    assert ".tileMore a.quiet{font-weight:500;text-decoration:none;opacity:.72}" in html
+    quiet = "#" + "".join(
+        f"{round(int('#2a2320'[i : i + 2], 16) * 0.72 + int('#faeed6'[i : i + 2], 16) * 0.28):02x}"
+        for i in (1, 3, 5)
+    )
+    assert ratio("#faeed6", quiet) >= 4.5, quiet
 
 
 # --- D-019: play on the studio pages -------------------------------------------------
@@ -459,7 +476,7 @@ def test_the_share_card_is_the_right_size_and_every_page_asks_for_the_new_one():
             want = (
                 "https://aidoo.biz/og-plain.jpg?v=1"
                 if rel.startswith(("pika/", "vera/"))
-                else "https://aidoo.biz/og-image.jpg?v=6"
+                else "https://aidoo.biz/og-image.jpg?v=7"
             )
             assert url == want, rel
             asked[rel] = asked.get(rel, 0) + 1

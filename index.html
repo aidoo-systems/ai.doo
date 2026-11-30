@@ -14,13 +14,13 @@
   <meta property="og:description" content="ai.doo is a small studio on the Isle of Man. We make mobile games, useful little apps and web toys, and branded mini-games and custom apps for businesses and events.">
   <meta property="og:url" content="https://aidoo.biz/">
   <meta property="og:site_name" content="ai.doo">
-  <meta property="og:image" content="https://aidoo.biz/og-image.jpg?v=6">
+  <meta property="og:image" content="https://aidoo.biz/og-image.jpg?v=7">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ai.doo: small games and apps, made with care">
   <meta name="twitter:description" content="A small studio on the Isle of Man making games and apps.">
-  <meta name="twitter:image" content="https://aidoo.biz/og-image.jpg?v=6">
+  <meta name="twitter:image" content="https://aidoo.biz/og-image.jpg?v=7">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <meta name="theme-color" content="#141312">
@@ -122,13 +122,14 @@
     #games{padding-top:40px}
     .workGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
     /* Every game is a solid block in its own colour (--c, --t). Dark-art games (.glow) take a
-       deep tone of theirs, with the title in the bright one (--g). Nothing moves on hover. */
+       deep tone of theirs, with the title in the bright one (--g). A game can colour its own
+       title (--h). Nothing moves on hover. */
     .work{--c:#1d1b1a;--t:#f4f1ea;--g:var(--ink);scroll-margin-top:96px;display:flex;flex-direction:column;background:var(--c);color:var(--t);border-radius:28px;overflow:hidden}
     .work.glow h3{color:var(--g)}
     .workArt{padding:20px 20px 0}
     .work img{display:block;width:100%;height:auto;aspect-ratio:1024/500;object-fit:cover;border-radius:16px}
     .workBody{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
-    .work h3{margin:0 0 6px;font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.1;color:inherit}
+    .work h3{margin:0 0 6px;font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.1;color:var(--h,inherit)}
     .work p{margin:0 0 18px;font-size:15px;line-height:1.55}
     /* store links are links, not pills */
     .workLinks{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 20px}
@@ -142,7 +143,7 @@
     .status{align-self:flex-start;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}
     /* Each game's colour; a new game needs one before it gets a card (D-012) */
     .w-submarine{--c:#2b2212;--g:#f5b544}
-    .w-kitchen{--c:#24304a;--g:#ff6b57}
+    .w-kitchen{--c:#faeed6;--t:#2a2320;--g:#c43d2c;--h:#c43d2c}
     .w-orbital{--c:#10261c;--g:#4be08a}
     .w-thunee{--c:#17533f;--t:#f3f0dc;--g:#3fbf8a}
     .w-reactor{--c:#d9a03b;--t:#13181c;--g:#d9a03b}
@@ -300,7 +301,7 @@
         </div>
       </article>
 
-      <article class="work tile glow w-kitchen" id="kitchen-panic">
+      <article class="work tile light w-kitchen" id="kitchen-panic">
         <div class="workArt"><img src="images/work/kitchen-panic.webp" width="1024" height="500" loading="lazy" alt="Kitchen Panic: small kitchens seen from above, each with one busy chef"></div>
         <div class="workBody">
           <h3><a class="tileLink" href="https://play.google.com/store/apps/details?id=com.aidoo.kitchenpanic" target="_blank" rel="noopener">Kitchen Panic</a></h3>
