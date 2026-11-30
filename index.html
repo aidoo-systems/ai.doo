@@ -168,8 +168,9 @@
     .processSteps .step::after{display:none}
     .processSteps .step-num{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:14px;color:var(--n)}
     .processSteps .step h3{font-size:19px;font-weight:750;letter-spacing:-.01em}
-    /* The games shelf: art and name, the newest game wide on top; a tile is one link to its store */
-    .shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    /* The games shelf: art and name, the newest game wide on top; a tile is one link to its store.
+       The small tiles share one row, so the columns are as many as there are of them (D-046) */
+    .shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
     .shelf .shelfLead{grid-column:1 / -1;display:grid;grid-template-columns:1.6fr 1fr;align-items:center}
     .shelf .shelfLead .workArt{padding:16px}
     .shelf .workArt{padding:12px 12px 0}
@@ -200,6 +201,9 @@
       .shelf .workArt,.shelf .shelfLead .workArt{padding:8px 8px 0}
       .shelf .work img{border-radius:11px}
       .shelf .shelfLead img{aspect-ratio:1024/400}
+      /* two to a row: an odd one out takes the whole last row, shaped like the lead */
+      .shelf .work:last-child:nth-child(even){grid-column:1 / -1}
+      .shelf .work:last-child:nth-child(even) img{aspect-ratio:1024/400}
       .shelf .workBody{padding:10px 12px 12px}
       .shelf .work h3{font-size:15px}
       .shelf .shelfLead h3{font-size:20px}

@@ -547,6 +547,13 @@ def test_the_homepage_shows_the_games_as_a_shelf_then_the_offers():
         "tea-tower",
     ]
     assert shelf.count("shelfLead") == 1 and 'tile glow w-submarine shelfLead"' in shelf
+    # no game sits alone on a row (D-046): on a computer the small tiles share one row; on a
+    # phone they go two to a row, and an odd one out is the last tile, which takes the whole row
+    small = len(tiles) - 1
+    assert f".shelf{{grid-template-columns:repeat({small},minmax(0,1fr));" in html
+    narrow = html[html.index("@media (max-width:920px){") :]
+    assert ".shelf{grid-template-columns:1fr 1fr;" in narrow
+    assert ".shelf .work:last-child:nth-child(even){grid-column:1 / -1}" in narrow
     # every tile is one link to a store, and keeps its store links and privacy page in view
     for t in tiles:
         tile = shelf[shelf.index(f'id="{t}"') :]
