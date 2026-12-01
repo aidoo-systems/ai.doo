@@ -4,6 +4,7 @@
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
 @font-face{font-family:'Inter';font-weight:100 900;src:url('/fonts/inter-latin.woff2') format('woff2')}
+:root{--shop:#1f4e5a}
 *{box-sizing:border-box}
 html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#141312;color:#f4f1ea;font-family:Inter,sans-serif}
 .d{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
@@ -17,6 +18,7 @@ html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#141312;c
 .cap{position:absolute;left:44px;right:72px;top:128px;opacity:0}
 .cap .d{font-size:36px;line-height:1.05;text-wrap:balance}
 .cap small{display:block;margin-top:10px;font-size:18px;font-weight:500;color:#b3aca2;line-height:1.4;opacity:0;text-wrap:balance}
+.glow{position:absolute;left:270px;top:513px;width:540px;height:620px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--shop) 72%,#fff) 0%,transparent 70%);opacity:.26;filter:blur(26px);pointer-events:none}
 /* the demo's stage, cut out of its page: the stage is 279x558 in an iframe 760 wide */
 #st{position:absolute;left:144.5px;top:262px;width:251px;height:502px}
 #st .k{position:absolute;left:0;top:0;width:279px;height:558px;transform:scale(.9);transform-origin:0 0}
@@ -36,6 +38,7 @@ html.land,.land body{width:960px;height:540px}
 .land .cap{left:64px;right:auto;width:450px;top:170px}
 .land .cap .d{font-size:42px}
 .land .cap small{font-size:20px;margin-top:16px}
+.land .glow{left:auto;right:264px;top:270px;width:430px;height:500px;transform:translate(50%,-50%)}
 .land #st{left:auto;right:150px;top:41px;width:229px;height:458px}
 .land #st .k{transform:scale(.82)}
 .land #end{padding:0 64px}
@@ -45,22 +48,23 @@ html.land,.land body{width:960px;height:540px}
 <div class="mark">ai<span class="ball"></span>doo</div>
 
 <div class="layer" id="hook">
-  <div class="d h1">Paper stamp card?</div>
-  <div class="d h2">Put it in their Wallet.</div>
+  <div class="d h1">They came in once.</div>
+  <div class="d h2">Make them come back.</div>
   <div class="d h3 amber">No app. No sign-up.</div>
 </div>
 
 <div class="layer" id="shots">
-  <div class="cap" id="cap-scan"><div class="d">Customers scan the sign by your till.</div><small>One tap and the card's in their Wallet.</small></div>
-  <div class="cap" id="cap-stamp"><div class="d">Staff scan it with the shop's own phone.</div><small id="stampSub">The stamp lands on their phone, with a note on the lock screen.</small></div>
-  <div class="cap" id="cap-visits"><div class="d">Every visit, another stamp.</div></div>
-  <div class="cap" id="cap-full"><div class="d">Full card? The till says so.</div><small id="fullSub"></small></div>
+  <div class="cap" id="cap-scan"><div class="d">A card they can't leave at home.</div><small>They scan the sign by your till. No app, no sign-up.</small></div>
+  <div class="cap" id="cap-stamp"><div class="d">Your staff. Your phone. One tap.</div><small id="stampSub">The stamp lands on their phone, with a note on the lock screen.</small></div>
+  <div class="cap" id="cap-visits"><div class="d">Nobody leaves a card half full.</div></div>
+  <div class="cap" id="cap-full"><div class="d">Full card. On the house.</div><small id="fullSub"></small></div>
+  <div class="glow"></div>
   <div id="st"><div class="k"><iframe id="demo"></iframe></div></div>
 </div>
 
 <div class="layer" id="end">
   <div class="d" id="endTitle">Your paper stamp card, in their Wallet.</div>
-  <div class="amber">A free pilot for a few Island shops, alongside your paper cards.</div>
+  <div class="amber">Free until 50 cards, alongside your paper ones. No card details.</div>
   <div class="plain">No customer data. No marketing. No new kit.</div>
   <div class="act" id="endAct">See the demo</div>
   <div class="url" id="endUrl">aidoo.biz/stamps</div>
@@ -79,6 +83,10 @@ var $ = function (s) { return document.querySelector(s); };
 var SHOPQ = new URLSearchParams();
 ['shop', 'icon', 'reward', 'color', 'stamps'].forEach(function (k) { if (q.has(k)) SHOPQ.set(k, q.get(k)); });
 var SHOP = q.get('shop'), REWARD = q.get('reward') || 'free coffee';
+// the shop's own colour lights the frame behind the phone, so each render is theirs, not a recoloured card
+var COLOR = q.get('color');
+if (COLOR && /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(COLOR.trim()))
+  document.documentElement.style.setProperty('--shop', '#' + COLOR.trim().replace(/^#/, ''));
 $('#demo').src = '/stamps/' + (SHOPQ.toString() ? '?' + SHOPQ : '');
 $('#fullSub').textContent = 'One tap gives the ' + REWARD + ', and the card starts again.';
 if (SHOP) {
