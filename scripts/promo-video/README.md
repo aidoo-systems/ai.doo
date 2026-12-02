@@ -36,6 +36,7 @@ node render.mjs pour                      # pour, full, 9:16
 node render.mjs pour --cut short --land   # pour, 15s, 16:9
 node render.mjs pour --cut board          # pour, 15s, for players: the live weekly board
 node render.mjs stamps --shop "shop=Gelatory&icon=icecream&reward=free%20scoop&color=D74000&stamps=10"
+node render.mjs stamps --cut feed         # stamps, 23s, for a cold feed: light ground, no shop named
 node render.mjs submarine                 # the Submarine Panic board video, 9:16. Not in `all`
 node render.mjs pour --frames 0,345,640   # stills only, to check a layout
 ```
@@ -56,6 +57,7 @@ python encode.py out/submarine-full-9x16        # -> out/submarine-full-9x16.mp4
 | pour board | 15s | for players, not venues: "Can you pour a perfect pint?" → pour → the live board (spotlight) → `aidoo.biz/play/pour`. Not in `all` |
 | stamps full | 34s | the demo's whole loop; 30.6s for a card of 4 to 8 stamps, which fills in one visit fewer |
 | stamps short | 21s | skips from the first stamp to the full card |
+| stamps feed | 23s | for strangers in a feed, 9:16 only: a cream opening (three cups hop in and land as stamps on Little Gull's card; each cup is the card's own stamp, drawn larger by `stamps/printed.js`), short's footage on the light ground, a three-line end card. Wording is `stamps-feed-storyboard.md`, signed off: change it there first. Not in `all` |
 
 `--shop` takes the demo's own link query (see the stamps emails in
 `docs/design/2026-10-22-second-outreach-emails.md`); the end card then asks
