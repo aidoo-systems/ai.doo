@@ -5,6 +5,8 @@ Status: **draft, 2026-10-22**, for the owner to adjust and send himself. Same ru
 no family names, one follow-up after a week, then stop. Log each one in the
 [prospect list](2026-10-02-promo-prospects.md)'s contact log when sent.
 
+**Since 2026-12-05 the stamp card deal is D-047's:** free until 50 of a shop's customers have a card, then £15 a month, with no setup fee and no contract, and the first shops keep that price. S1 to S4 went out with the free pilot and are kept as sent; S5 (not sent) takes the new deal in place of S4's pilot sentence.
+
 Two pitches, and a business gets one of them, never both:
 
 - **Stamp cards** (`aidoo.biz/stamps/`, the loyalty repo's product) for shops whose customers

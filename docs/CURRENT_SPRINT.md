@@ -4,6 +4,10 @@ Last updated: 2026-12-05
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
 
+## 2026-12-05: stamp cards free until 50 (P2.1q, D-047)
+
+Every place that quotes the stamp card deal now says D-047's: free until 50 of a shop's customers have a card, then £15 a month, no setup fee, no contract, the first shops keep that price. Built on `item/P2.1q-free-to-50`, gates PASS, Gemini reviewed it (no blockers), Ready For Test. **Next action: the owner** reads the new deal on `/stamps/` on a phone, then merges; then tells Davison's they're free again until 50, and rebuilds the per-shop packs with `make_pack.py` before they're shown again.
+
 ## 2026-11-30: Kitchen Panic privacy page, then its tile
 
 `/privacy-kitchen-panic/` added for the Kitchen Panic Play listing (kitchen-panic P4.6), approved by the owner before it went live.
@@ -40,6 +44,7 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 
 ## Owner gates — waiting on a human
 
+- P2.1q: read the new deal on /stamps/ on a phone, then merge; tell Davison's they're free again until 50. Rebuild the untracked per-shop packs (`internal/davisons/`, `windsor/`, `woodbourne/`, `gelatory/`, `coffee-corner/`: their leaflet and briefing still say two weeks) with `internal/stamp-pack/make_pack.py`.
 - P2.0l (their name on the pour): open a `?name=` link on a phone and judge all three screens.
 - P2.0s (the milk skin): play `?skin=dairy&name=Isle%20of%20Man%20Creamery` on a phone.
 - P2.0q (venue links): try `&name=` with `?skin=cafe` and `?skin=pub` on a phone. Partly seen: the venue links and the pint in P2.0v.
@@ -54,12 +59,15 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 - The Pomodorable screen recordings in Downloads could become a 15-second clip for TikTok and Instagram, if wanted.
 - For the About page (P2.1g, D-023): read it on a phone with the photos in, and approve the photos and every sentence.
 - Before P2.0b is built: the ai.doo showcase discount and its terms (D-016), and whether the demo goes in `sitemap.xml`. A real prize, drinks included, is the business's to set and check (D-025).
-- Davison's pilot (live since 2026-11-20): about 2026-12-02, message Ian and Greig with their stamp count (the stamper's **Shop** button). Their count on 2026-11-30 (read from the server): 14 cards, 5 free scoops, but nearly all of it the launch-day setup on 11-20; real use since is 3 cards and 2 stamp visits (both 11-22), none after 11-26. Winter is the quiet season, so offering more free time until spring may fit better than £15 on 12-04. Ask whether the sign is still out and staff offer the stamp and ask whether to keep the card going at £15 a month (D-045); the free two weeks end 2026-12-04. Share their post when it appears; nothing of theirs goes in ours until they say yes.
+- Davison's pilot (live since 2026-11-20): about 2026-12-02, message Ian and Greig with their stamp count (the stamper's **Shop** button). Their count on 2026-11-30 (read from the server): 14 cards, 5 free scoops, but nearly all of it the launch-day setup on 11-20; real use since is 3 cards and 2 stamp visits (both 11-22), none after 11-26. Ask whether the sign is still out and staff offer the stamp. Their two weeks ended 2026-12-04; under D-047 they're free again until 50 cards (telling them is in P2.1q's gate). Share their post when it appears; nothing of theirs goes in ours until they say yes.
 - Follow-ups sent 2026-11-30 (F1 to F5 in [the follow-ups](design/2026-11-30-stamps-follow-ups.md)): The Caff, Madrina, The Barking Barber, Gourmet Shakes (Facebook) and The Roundhouse (email). Each was its one follow-up: wait for replies, then stop. Still walk-ins: **The Nutty Chef Cafe** (Village Walk, no contact details), **Onchan Barber Shop** (2 Church Road; check it trades) and **Drewry's** if wanted.
 - Spring 2026 (when the seasonal spots reopen): walk in at **Laxey Beach Cafe** (#48; the whippy email of 2026-10-27 was never followed up) and **Silverdale Glen** (#16; the first email bounced, so it has never heard from us). Look at the counter first: a paper stamp card means the stamp card is the pitch, with a printed pack; none means the ice cream game, mentioned as "we sent you this in October". One pitch per business.
 - Stamp card walk-ins (packs in `internal/<shop>/`, printed): go back with the framed sign. Windsor Coffee Co: ask when the manager is in. Woodbourne Deli: its one follow-up went 2026-11-21 (email), unanswered, so it stops unless they write. Get Stuffed: its one follow-up went 2026-11-30; stop there. Gelatory and Coffee Corner both declined for now (2026-11-26): no visit unless they write. Each shop goes on `stamps.aidoo.biz/owner` with its exact slug (`windsor-coffee`, `gelatory`, `coffee-corner`, `woodbourne-deli`) before its sign is shown, so the QR works.
 
 ## Work log
+
+### 2026-12-05
+- **P2.1q: stamp cards free until 50 (D-047), built, Ready For Test.** `/stamps/`, the homepage band (the free part only, D-040), the stamp pack's leaflet and talking points, `posts.md` and the outreach drafts (a note on each; sent mail kept as sent, unsent S7 and S10 rewritten) all say the new deal; `stamps/og.png` doesn't quote it. Red first (`test_every_place_that_quotes_the_deal_says_free_until_50`), gates all PASS, Gemini round 1 no blockers. Not changed: `scripts/promo-video/stamps.html` ("A free pilot", the end card of the posted 2026-11-02 video) and the posted explainer's end card. **Next:** the owner reads it on a phone and merges.
 
 ### 2026-11-30
 - **Outreach status (owner).** Get Stuffed's one follow-up sent today; Woodbourne Deli's went 2026-11-21 (email to Georgia) and is unanswered, so it stops. Davison's stamp count read from the server (read-only, owner's OK): 14 cards, 16 stamps held, 5 rewards; real customer use since launch day is 3 cards and 2 visits, the last stamp 2026-11-22. Logged in the [prospects log](design/2026-10-02-promo-prospects.md) and Owner gates.

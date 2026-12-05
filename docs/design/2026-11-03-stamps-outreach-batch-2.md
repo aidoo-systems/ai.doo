@@ -6,6 +6,8 @@ address or Facebook profile, no family names, one follow-up after a week, then s
 one in the [prospect list](2026-10-02-promo-prospects.md)'s contact log when sent, with its
 channel.
 
+**Since 2026-12-05 the deal is D-047's:** free until 50 of a shop's customers have a card, then £15 a month, with no setup fee and no contract, and the first shops keep that price. S6, S8 and S9 went out with the two-week pilot and are kept as sent; S7 and S10, not sent, now say the new deal.
+
 What's changed since S1 to S4: the price. **A free two-week pilot alongside their paper cards,
 then £15 a month, no setup fee, no contract, and the first shops keep that price** (D-037; the
 `/stamps/` page says the same since 2026-11-02). Both wallets are built now (loyalty P1.5 and
@@ -104,8 +106,9 @@ that mentions it is undated.
 > - **Quick at the counter.** Scan it with your own phone, tap once.
 > - **Nothing to run.** No app to download, no sign-up, no customer data.
 >
-> It's free for two weeks alongside any paper card you use now, then £15 a month, with no
-> setup fee and no contract. All I'd need is the stamp count and the reward.
+> It's free until 50 of your customers have a card, alongside any paper card you use now,
+> then £15 a month, with no setup fee and no contract. All I'd need is the stamp count and
+> the reward.
 >
 > Could I show you on my phone next time I'm in? Ten minutes.
 >
@@ -197,8 +200,8 @@ check the sign's name before sending, since the link prints it)
 >   note on their lock screen.
 > - **Nothing to sign up to.** No app, no customer details, no marketing.
 >
-> It's free for two weeks alongside any card you use now, then £15 a month, with no setup fee
-> and no contract. Tell me the stamp count and the reward and I'll set yours up for it.
+> It's free until 50 of your customers have a card, alongside any card you use now, then £15
+> a month, with no setup fee and no contract. Tell me the stamp count and the reward and I'll set yours up for it.
 >
 > Could I show you on my phone? Ten minutes, when it's quiet.
 >

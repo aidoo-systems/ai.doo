@@ -5,6 +5,8 @@ Status: **sent 2026-11-10** by the owner (S13, Terry's). Declined 2026-11-12 (ke
 profile, no family names, one follow-up after a week, then stop. Log it in the
 [prospect list](2026-10-02-promo-prospects.md)'s contact log when sent, with its channel.
 
+**Since 2026-12-05 the deal is D-047's:** free until 50 of a shop's customers have a card, then £15 a month, with no setup fee and no contract, and the first shops keep that price. The emails below that went out quoted the two-week pilot and are kept as sent.
+
 The offer is D-037's: **a free two-week pilot alongside their paper cards, then £15 a month, no
 setup fee, no contract, and the first shops keep that price.**
 

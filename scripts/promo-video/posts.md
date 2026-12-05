@@ -101,7 +101,8 @@ Title: Pour the perfect pint (it's a promo game for your pub)
 
 ## Stamp card
 
-All of these say it's a demo and a free pilot: the product isn't built.
+All of these say it's a demo and a free pilot: the product isn't built. Superseded: the card
+is built, and the deal is D-047's (see the deal lines under the stamp card video below).
 
 **Facebook**
 
@@ -199,6 +200,14 @@ the price and "new studio" lines.
 "£15 a month" is the price, not a promotional one: nothing higher is set, and D-037 says the
 first shops keep it.
 
+Since 2026-12-05 the deal is D-047's: free until 50 of a shop's customers have a card. The
+posts above went out with the two-week pilot and are kept as posted. Reusing them (the
+LinkedIn 16:9 included), the deal lines are:
+
+> We're a new studio here on the Isle of Man, looking for our first few shops to try it: free until 50 of your customers have a card, then £15 a month. No setup fee, no contract, stop any time, and our first shops keep that price. No customer data, no marketing, no new kit.
+
+> We're a new Isle of Man studio looking for our first few shops: free until 50 of your customers have a card, then £15 a month. No contract, and our first shops keep that price. Demo: link in bio.
+
 ## Stamp card explainer (posted 2026-11-04)
 
 The cartoon (Little Gull Coffee, three Veo clips the owner made), not a `render.mjs` video:
@@ -216,7 +225,8 @@ card at home". The same words on both:
 >
 > #isleofman #iom #coffee #smallbusiness #shoplocal
 
-The 16:9 (`explainer1-16x9.mp4`) is for LinkedIn, by hand.
+The 16:9 (`explainer1-16x9.mp4`) is for LinkedIn, by hand. It was posted with the two-week
+pilot; reusing it, say "free until 50 of your customers have a card" instead (D-047).
 
 ## Introducing ourselves (posted by 2026-11-13)
 

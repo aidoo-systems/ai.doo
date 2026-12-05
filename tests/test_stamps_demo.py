@@ -265,11 +265,11 @@ def test_the_page_is_signed_by_ai_doo_and_says_how_to_ask_for_one():
     assert '+ " demo' not in html
 
 
-def test_the_page_names_the_price_after_the_pilot():
-    # D-037's price, named on the page by the owner (2026-11-02, D-040's update)
+def test_the_page_names_the_deal():
+    # D-047's deal on D-037's price, in the owner's words (2026-12-05, P2.1q)
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", _text("stamps/index.html")))
     assert (
-        "A free two-week pilot alongside your paper cards, then £15 a month. No setup fee, "
+        "Free until 50 of your customers have a card, then £15 a month. No setup fee, "
         "no contract, stop any time, and our first shops keep that price."
     ) in text
     for word in ("—", "promotional"):
@@ -313,12 +313,46 @@ def test_the_homepage_offers_the_stamp_card_in_a_quiet_band():
         in band
     )
     text = re.sub(r"<[^>]+>", " ", band)
-    assert "Free two-week pilot" in text
+    assert "Free until your 50th customer has a card." in text
     # no wallet named, no price, no em dash (owner, 2026-10-28)
     for word in ("Google", "Apple", "£", "\u2014"):
         assert word not in text, word
     # the page's one bright band stays the promo game's: no gradient here
     assert "gradient" not in band
+
+
+def _words(html):
+    html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
+    html = html.replace("&pound;", "£").replace("&nbsp;", " ")
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+
+
+def test_every_place_that_quotes_the_deal_says_free_until_50():
+    # D-047 (P2.1q): the page, the homepage band and the shop pack say one deal. The service
+    # counts and caps nothing, so none of them may promise a switch or a cap, and the old
+    # two-week pilot is gone from all of them.
+    home = _text("index.html")
+    start = home.index('id="stamps"')
+    places = {
+        "/stamps/": _words(_text("stamps/index.html")),
+        "homepage band": _words(home[start : home.index("</section>", start)]),
+        "leaflet": _words(_text("internal/stamp-pack/templates/leaflet.html")),
+        "talking points": _words(
+            _text("internal/stamp-pack/templates/talking-points.html")
+        ),
+    }
+    for name, text in places.items():
+        low = text.lower()
+        assert re.search(r"free until (your )?50", low), name
+        for old in ("two-week", "two weeks", "pilot"):
+            assert old not in low, (name, old)
+        for promise in ("automatic", "switches to", "cap ", "capped", "\u2014"):
+            assert promise not in low, (name, promise)
+    # where the price is named, it's D-037's £15 a month after the 50
+    for name in ("/stamps/", "leaflet", "talking points"):
+        assert "£15 a month" in places[name], name
+    # D-040: the homepage names no price
+    assert "£" not in places["homepage band"]
 
 
 def test_the_share_card_fits_a_link_preview():
