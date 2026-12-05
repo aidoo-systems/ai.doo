@@ -170,11 +170,26 @@ first message used. Facebook messages go from the owner's own profile to the bus
 | 2026-10-27 | 16 | Silverdale Glen | Email (owner), whippy; **bounced** from silverdale@manx.net (2026-10-28). Resend to a working address as a first email, not a follow-up | | | | |
 | 2026-10-30 | 44 | Gelatory | Follow-up, same thread (owner), stamp card | No reply by 2026-11-03. Its one follow-up: stop here unless they write | | | |
 | 2026-11-02 | 23 | Roots by the Sea | Follow-up, **Facebook message** (owner): "passing Saturday morning, no need to reply" | No answer by 2026-11-03 | | | |
+| 2026-11-04 | 45 | Porter's Kitchen | Follow-up, same thread (owner), stamp card: "your card's still there with your name on it", offered five minutes on his phone | No reply by 2026-11-30. Its one follow-up: stop here unless they write | | | |
+| 2026-11-04 | 63 | The Roundhouse | Email (owner), stamp card (S11) | No reply by 2026-11-30 | | | |
 | 2026-11-04 | 62 | Woodbourne Deli | **Introduction** by a friend (email, owner cc'd), stamp card. Reply-all drafted: the friend to bcc, the free two-week pilot, then £15 a month, no contract (D-037). Owner sends | | | | |
 | 2026-11-04 | 28 | Davisons | **Phone call** from the directors, after the whippy email (I3), then their email | **Yes**, the second reply of the experiment: probably not the game, but keen to meet about ideas for their ice cream; the owner raised the stamp card and they want to see it. Not Tuesdays or Thursdays; 10.30 to 11.00 is best to call | **Yes**: a meeting being booked. Reply drafted 2026-11-04 with their `/stamps/` link | n/a so far | They talked through their own current setup on the call |
 | 2026-11-10 | 65 | Terry's Tato's | Sent by the owner (channel not recorded) | 2026-11-12: declined. Keeping paper (about £15 for 500 cards, no monthly fee); money tight; a friend's husband may build them an app. Owner replied warmly, no further pitch | No | No | Paper cards |
 | 2026-11-11 | 28 | Davisons | Email (owner): the 11-11 meeting postponed, all ill; asked for Thu 12 or Mon 16 | | | | |
 | 2026-11-14 | 67 | Get Stuffed | Sent by the owner (channel not recorded), stamp card, flame stamp link (#149 live first) | | | | |
+| 2026-11-23 | 44 | Gelatory | Walk-in with the printed pack (owner); too busy to talk. Then a Facebook message (owner) | 2026-11-26 (Facebook): declined for now. They like the tradition of a paper card and stamp; "may be something we look at in the future". Stop unless they write | No | No | Paper cards |
+| 2026-11-23 | | Coffee Corner (37 Finch Road, Douglas) | Walk-in with the printed pack (owner); closed. Then a message from the owner | 2026-11-26 (Peggy): not sure about going digital yet. Called it "brilliant and straightforward"; will look into it when she has time and get back if she decides to. Stop unless she writes | No | No | Paper cards |
+| 2026-11-21 | 62 | Woodbourne Deli | Follow-up, email to Georgia (owner): picking up after Brad's introduction; the card is on its first Island counter; offered to drop by and show it on his phone, no pressure | No reply by 2026-11-30. Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 67 | Get Stuffed | Follow-up (owner), stamp card | | | | |
+| Nov, date not recorded | 57 | The Caff | **Facebook message** (owner), stamp card (S6) | Automated reply only ("we've received your message"), logged 2026-11-30 | | | |
+| Nov, date not recorded | 59 | Madrina Professional Pet Grooming | **Facebook message** (owner), stamp card (S8) | Automated reply only, from Sue (urgent: 227737), logged 2026-11-30 | | | |
+| Nov, date not recorded | 60 | The Barking Barber | **Facebook message** (owner), stamp card (S9) | Automated reply only, from Tallullah: closed Friday to Sunday. Logged 2026-11-30 | | | |
+| Nov, date not recorded | 64 | Gourmet Shakes N Snacks (Create Your Shakes Ltd) | **Facebook message** (owner), stamp card (S12) | Automated reply only (bespoke orders to their email; urgent 07624 240162), logged 2026-11-30 | | | |
+| 2026-11-30 | 57 | The Caff | Follow-up (owner), **Facebook message**, F1 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 59 | Madrina Professional Pet Grooming | Follow-up (owner), **Facebook message**, F2 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 60 | The Barking Barber | Follow-up (owner), **Facebook message**, F3 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 64 | Gourmet Shakes N Snacks | Follow-up (owner), **Facebook message**, F4 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-11-30 | 63 | The Roundhouse | Follow-up (owner), Email, same thread, F5 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
 
 Sources for #49 to #56 (retrieved 2026-10-27, not yet checked as trading): Visit Isle of Man
 (Laxey Beach Stop Cafe, Davison's, the Manx Menu pages for Manx Moos and the Gelato Shed),
