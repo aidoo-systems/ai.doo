@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- **Kitchen Panic on the homepage** (P2.1p, D-046): the quick, cosy cooking game for one thumb has a tile on the games shelf, with its Google Play link and its privacy page. It is in the image shown when aidoo.biz is shared, and in the profile banners. The shelf's five smaller games now share one row on a computer, and on a phone the last one takes a row of its own, so none sits alone
+- **Kitchen Panic on the homepage** (P2.1p, D-046): the quick, cosy cooking game for one thumb has a tile on the games shelf, with its Google Play and App Store links and its privacy page; on an iPhone its title opens the App Store. It is in the image shown when aidoo.biz is shared, and in the profile banners. The shelf's five smaller games now share one row on a computer, and on a phone the last one takes a row of its own, so none sits alone
 - **Tea Tower on the App Store**: its homepage card now links to iOS beside Android, and on an iPhone its title opens the App Store
 - **A share card for the pour demo** (P2.1j): a link to `/play/pour/` pasted into Messenger, Facebook or WhatsApp shows a card, "A little game for your customers while they wait", with the four venues on a fan of phones. It's the same card for every venue and never shows the name in the link
 - **More play on the homepage** (P2.1m, D-041): six keep-ups of the wordmark's ball throw six sparks off the paddle in the games' colours; while the ball is out the o's of "doo" watch it, and blink when it lands home. On a computer, "Play the demo" opens the pint in a sheet over the homepage (typing "pour" opens it too); phones still go to the game's page. Nothing moves with reduced motion

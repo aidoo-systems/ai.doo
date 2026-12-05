@@ -577,7 +577,25 @@ def test_the_homepage_shows_the_games_as_a_shelf_then_the_offers():
         tile = tile[: tile.index("</article>")]
         assert 'class="tileLink" href="https://play.google.com/' in tile, t
         assert ">Android</a>" in tile and f'href="privacy-{t}/"' in tile, t
-        assert ("data-ios=" in tile) == (">iOS</a>" in tile), t
+        # the shelf's heading says both stores, so every tile has both: the title link carries
+        # the App Store address for an iPhone (D-042), and the iOS link is the same address
+        ios = re.search(
+            r'data-ios="(https://apps\.apple\.com/[a-z]{2}/app/[a-z0-9-]+/id\d+)"', tile
+        )
+        assert ios, t
+        assert (
+            f'<a href="{ios.group(1)}" target="_blank" rel="noopener">iOS</a>' in tile
+        ), t
+    assert '<h2 class="h2">Out now on Android and iOS.</h2>' in html
+    kitchen = shelf[shelf.index('id="kitchen-panic"') :]
+    kitchen = kitchen[: kitchen.index("</article>")]
+    assert (
+        "https://play.google.com/store/apps/details?id=com.aidoo.kitchenpanic"
+        in kitchen
+    )
+    assert (
+        'data-ios="https://apps.apple.com/gb/app/kitchen-panic/id6841050795"' in kitchen
+    )
     assert (
         'href="#promo">promo games</a>' in html
         and 'href="#stamps">stamp cards</a>' in html
