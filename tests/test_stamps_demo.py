@@ -322,7 +322,7 @@ def test_the_homepage_offers_the_stamp_card_in_a_quiet_band():
 
 
 def _words(html):
-    html = re.sub(r"<(script|style).*?</>", " ", html, flags=re.S)
+    html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
     html = html.replace("&pound;", "£").replace("&nbsp;", " ")
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
 
@@ -337,7 +337,9 @@ def test_every_place_that_quotes_the_deal_says_free_until_50():
         "/stamps/": _words(_text("stamps/index.html")),
         "homepage band": _words(home[start : home.index("</section>", start)]),
         "leaflet": _words(_text("internal/stamp-pack/templates/leaflet.html")),
-        "talking points": _words(_text("internal/stamp-pack/templates/talking-points.html")),
+        "talking points": _words(
+            _text("internal/stamp-pack/templates/talking-points.html")
+        ),
     }
     for name, text in places.items():
         low = text.lower()
