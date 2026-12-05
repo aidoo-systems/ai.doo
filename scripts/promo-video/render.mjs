@@ -6,6 +6,7 @@
 //   node render.mjs pour                     the full pour video, 9:16
 //   node render.mjs pour --cut short --land  the 15s cut, 16:9
 //   node render.mjs stamps --shop "shop=Gelatory&icon=icecream&reward=free%20scoop&color=D74000&stamps=10"
+//   node render.mjs stamps --cut feed        the 23s cold-feed cut (stamps-feed-storyboard.md), 9:16 only
 //   node render.mjs all                      every public version: pour and stamps, both cuts, both shapes
 //   --frames 0,90,300                        only these frames, as PNGs, for checking a layout
 //
@@ -49,8 +50,10 @@ function args(argv) {
     else throw new Error('unknown option ' + argv[i]);
   }
   if (!['pour', 'stamps', 'submarine', 'all'].includes(a.film)) throw new Error('say which video: pour, stamps, submarine or all');
-  if (!['full', 'short', 'board'].includes(a.cut)) throw new Error('--cut is full, short or board');
+  if (!['full', 'short', 'board', 'feed'].includes(a.cut)) throw new Error('--cut is full, short, board or feed');
   if (a.cut === 'board' && a.film !== 'pour') throw new Error('--cut board is for the pour video');
+  // the feed cut is for strangers: it never carries a real shop's name
+  if (a.cut === 'feed' && (a.film !== 'stamps' || a.land || a.shop)) throw new Error('--cut feed is the stamps video at 9:16, with no --shop');
   if (a.shop && a.film !== 'stamps') throw new Error('--shop is for the stamps video');
   return a;
 }
@@ -109,9 +112,10 @@ async function pour(page, base, frame) {
 
 // stamps: only the phones, cut out of the demo's page; its clock stands still until its
 // loop is due, so the first beat starts on cue. The short cut skips from the first stamp to
-// the full card (the demo's caption 4).
+// the full card (the demo's caption 4). The feed cut holds a second copy of the demo for its
+// opening card, which is never stepped, so the phones' frame is asked for by its id.
 async function stamps(page, base, frame) {
-  const demo = page.frames().find(f => f !== page.mainFrame());
+  const demo = await (await page.$('#demo')).contentFrame();
   await demo.addStyleTag({ content: 'html,body{background:transparent !important}.intro,.caption,.controls,.end,footer,.bar,.sr{display:none !important}' });
   const C = await page.evaluate(() => window.CUT);
   const n = Math.round(C.dur * FPS);
