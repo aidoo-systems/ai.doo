@@ -36,9 +36,13 @@ owner edits pages by hand. The repo also hosts the customer-facing suite docs.
 
 | Part | Files | Depends on |
 |---|---|---|
-| Marketing site | `index.html`, `pika/`, `vera/`, `labs/`, `style.css`, `fonts/`, `favicon.svg` | nothing at runtime |
+| Marketing site | `index.html`, `pika/`, `vera/`, `labs/`, `about/`, `style.css`, `fonts/`, `favicon.svg` | nothing at runtime |
+| Promo game | `play/` (`play/pour/`) | nothing at runtime; posts scores to the Leaderboard API |
+| Stamp cards | `stamps/` | nothing at runtime (static demo page) |
+| Stamp pack generator | `internal/stamp-pack/` | loyalty repo (external), Pillow, qrcode; internal tooling, not deployed |
 | Privacy policies | `privacy*/index.html` (noindex) | nothing; linked from app stores |
 | Chat API | `api/chat.py`, `api/site_context.py` | OpenAI; reads the deployed site's `sitemap.xml` and pages |
+| Leaderboard | `api/board.py` | sqlite3 (file DB at `AIDOO_BOARD_DB`, default `~/.local/share/aidoo-api/board.db`); reads `play/pour/skins/*.json` and `nicknames.json` to validate scores (D-036) |
 | Changelog pages | `build-changelog.py` → `pika/changelog.html` | PIKA repo's `CHANGELOG.md`, fetched in deploy |
 | Docs site | `docs/` (customer docs), `mkdocs.yml`, `overrides/` | mkdocs-material |
 | Studio docs | `docs/PRODUCT_BRIEF.md` … `docs/design/` | excluded from MkDocs by `exclude_docs` |
@@ -55,9 +59,15 @@ framework was considered at adoption and not taken (D-003).
 
 ## Data model — ownership, lifecycle, migration
 
-No database. The chat API keeps an in-memory per-IP request log (lost on
-restart) and receives the browser's conversation history per request (last 10
-messages). Nothing is persisted.
+The chat API keeps an in-memory per-IP request log (lost on restart) and
+receives the browser's conversation history per request (last 10 messages);
+none of that is persisted. The one exception is the pour demo's leaderboard
+(`api/board.py`, D-036): a SQLite file (`AIDOO_BOARD_DB`, default
+`~/.local/share/aidoo-api/board.db`) holds one `scores` table of skin, week,
+name and score. One row per name per skin (or skin/mode, for a skin's split
+board) per week, kept as that name's best for the week; rows from a prior
+week are deleted on the next score post, so the board starts empty each
+Monday. No device, address or time of day is stored.
 
 ## Privacy, security, safety, accessibility
 
