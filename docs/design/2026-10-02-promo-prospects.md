@@ -188,6 +188,7 @@ first message used. Facebook messages go from the owner's own profile to the bus
 | 2026-11-30 | 57 | The Caff | Follow-up (owner), **Facebook message**, F1 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
 | 2026-11-30 | 59 | Madrina Professional Pet Grooming | Follow-up (owner), **Facebook message**, F2 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
 | 2026-11-30 | 60 | The Barking Barber | Follow-up (owner), **Facebook message**, F3 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
+| 2026-12-07 | 28 | Davisons | Check-in email (owner) to Ian and Greig, pilot live since 2026-11-20: now free until 50 cards (D-047); is the sign still out; may we post about them (shown first) | | | | Quiet since launch week: 66 stamps in all, 2 real visits |
 | 2026-11-30 | 64 | Gourmet Shakes N Snacks | Follow-up (owner), **Facebook message**, F4 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
 | 2026-11-30 | 63 | The Roundhouse | Follow-up (owner), Email, same thread, F5 ([follow-ups](2026-11-30-stamps-follow-ups.md)). Its one follow-up: stop here unless they write | | | |
 
