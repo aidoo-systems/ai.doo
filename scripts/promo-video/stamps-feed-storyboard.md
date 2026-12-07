@@ -12,7 +12,7 @@ opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut
 |---|---|---|---|---|
 | 1 | 0.0-4.0 | Warm cream page. A small tag at the top. A takeaway coffee cup hops in from the left, already moving in the first half second, as the first line arrives. Little Gull's empty stamp card rises under it; the cup drops into the first box and becomes the first stamp. Two more cups follow, quicker, and land as stamps two and three as the second line arrives | Tag: "ISLAND CAFÉS". Line: "First coffee today." / "Regular by Friday." | Card slides down and out |
 | 2 | 4.0-10.4 | Phone rises in on its Camera app: a counter seen through the lens, Little Gull's sign standing framed on it. The phone comes round to face the sign, iOS's yellow corners lock onto the code, the yellow link pill comes up and is tapped. Then the card page, the card in Wallet | "A card they can't leave at home." Sub-line: "They scan the sign by your till. No app, no sign-up." | Caption swaps |
-| 3 | 10.4-14.8 | The staff phone slides in over the customer's card, a thumb taps, the first stamp lands | "Scan. Tap. Stamped." (each word as its moment happens) Sub-line: "With the phone you already have." | Skips ahead to the full card |
+| 3 | 10.4-14.8 | The staff phone slides in over the customer's card. Through its camera, the customer's phone held up with their Wallet card; the till's corners close on the card's code and turn yellow. Then the stamp buttons, a thumb taps, the first stamp lands | "Scan. Tap. Stamped." (each word as its moment happens) Sub-line: "With the phone you already have." | Skips ahead to the full card |
 | 4 | 14.8-19.0 | The full card, then the reward given | "Full card. On the house." Sub-line: "One tap gives the free coffee." | Page darkens into the end card |
 | 5 | 19.0-23.0 | Dark studio frame, ai.doo mark, type only | "Your paper stamp card, in their Wallet." / "Free until your 50th customer. No payment details." / "aidoo.biz/stamps" | Ends |
 
@@ -48,3 +48,8 @@ opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut
   and `aim()` in `stamps.html`), so the pill still shows and is pressed on the demo's clock. The
   counter is drawn, not a photo; C (a real screen recording) can replace the scene later on the
   same timing. Only the feed cut changes; `short` and `full` keep the flat sign.
+- **The staff scan (owner, 2026-12-07):** "Scan." landed while the staff phone already showed
+  the stamp buttons. The feed cut now holds the till's camera until just before the thumb taps
+  (`staffcam()` and `aimStaff()` in `stamps.html`): the customer's phone held up, their own
+  Wallet pass cloned from the customer phone, the corners locking on in yellow as beat 2's do.
+  The demo's own timing is unchanged; the camera is a copy laid over it.

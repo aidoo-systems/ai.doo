@@ -164,6 +164,7 @@ function cut(name) {
         { from: [1.52, -80], hops: [[1.88, 120, 48, 0]], drop: [2.38, 88] },
         { from: [2.06, -80], hops: [[2.42, 170, 50, 0]], drop: [2.92, 88] }] };
       c.words = [L + v[0].start, L + v[0].tap, L + v[0].land + 0.2];   // the stamp itself lands a quarter second into its beat
+      c.staff = [L + v[0].start, v[0].tap - v[0].start];   // the staff scan, from the visit's start to the thumb's tap
       c.caps[1][3] = L + v[0].land + 0.7;   // the sub-line waits for the third word
     }
     return c;
@@ -186,6 +187,7 @@ if (CUT.open) {
     css.textContent = '.stagewrap{overflow:visible !important;padding-top:44px !important}';
     this.contentDocument.head.appendChild(css);
     viewfinder(this.contentDocument);
+    staffcam(this.contentDocument);
   };
   $('#cap-stamp .d').innerHTML = '<span>Scan.</span> <span>Tap.</span> <span>Stamped.</span>';
   $('#stampSub').textContent = 'With the phone you already have.';
@@ -285,6 +287,63 @@ function aim(u) {
   VF.sc.style.filter = 'blur(' + (1.1 * (1 - a)) + 'px)';
   VF.brk.style.opacity = k;
   VF.brk.style.transform = 'scale(' + (1.3 - 0.3 * k) + ')';
+}
+
+// The feed cut's staff scan (beat 3's "Scan."): the demo's till shows its camera for 0.8 s, most
+// of it while the staff phone slides in, so the scan never read. The feed lays a copy of that
+// camera screen over the till until just before the thumb taps +1. Through it: the customer's
+// phone held up, their own Wallet pass (cloned from the customer phone), and the till's corners
+// closing on the pass's code and turning yellow, as the counter sign's did in beat 2.
+var SF = null;
+function staffcam(doc) {
+  var cam = doc.getElementById('tCam'), screen = cam && cam.parentNode;
+  if (!cam) return;
+  var css = doc.createElement('style');
+  css.textContent = '.sfc{z-index:5;opacity:0}.sfc .cam{display:block}' +
+    '.sfc .held{position:absolute;left:0;top:0;width:262px;padding:46px 8px 0;height:540px;background:#0c0c0e;border-radius:38px;box-shadow:0 0 0 5px #1d1d20,0 14px 30px rgba(0,0,0,.6)}' +
+    '.sfc .held .pass{width:246px}.sfc .shade{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.45))}';
+  doc.head.appendChild(css);
+  var ov = cam.cloneNode(true);
+  ov.removeAttribute('id');
+  ov.hidden = false;
+  ov.classList.add('sfc');
+  ov.querySelector('.seen').remove();
+  ov.querySelector('.status').textContent = 'Point the camera at the card';
+  screen.insertBefore(ov, screen.querySelector('.island'));
+  SF = { doc: doc, ov: ov, cam: ov.querySelector('.cam'), aim: ov.querySelector('.aim'), held: null };
+}
+function holdUp() {
+  var d = SF.doc, pass = d.querySelector('#vWallet .pass');
+  if (!pass) return false;
+  var held = d.createElement('div');
+  held.className = 'held';
+  held.appendChild(pass.cloneNode(true));
+  // a clone keeps no canvas pixels: copy the printed strip across
+  var from = pass.querySelectorAll('canvas'), to = held.querySelectorAll('canvas');
+  for (var i = 0; i < to.length; i++) to[i].getContext('2d').drawImage(from[i], 0, 0);
+  SF.cam.insertBefore(held, SF.aim);
+  SF.cam.insertAdjacentHTML('beforeend', '<div class="shade"></div>');
+  var code = held.querySelector('.code'), hr = held.getBoundingClientRect(), cr = code.getBoundingClientRect(), z = 262 / hr.width;
+  SF.qx = (cr.left - hr.left + cr.width / 2) * z; SF.qy = (cr.top - hr.top + cr.height / 2) * z; SF.qw = cr.width * z;
+  held.style.left = SF.cam.clientWidth / 2 - SF.qx + 'px';
+  held.style.top = SF.cam.clientHeight / 2 - SF.qy + 'px';
+  held.style.transformOrigin = SF.qx + 'px ' + SF.qy + 'px';
+  SF.held = held;
+  return true;
+}
+// u: seconds into the first visit; T: when the thumb taps +1
+function aimStaff(u, T) {
+  if (!SF) return;
+  var on = u >= 0 && u < T;
+  SF.ov.style.opacity = on ? 1 - clamp((u - (T - 0.2)) / 0.12) : 0;
+  if (!on || (!SF.held && !holdUp())) return;
+  var a = out3(u / 0.75), k = out3((u - 0.6) / 0.18), s = 0.62;
+  SF.held.style.transform = 'translate(' + ((1 - a) * -22 + 1.5 * Math.sin(u * 2.4)) + 'px,' + ((1 - a) * 40 + Math.sin(u * 3.1)) + 'px) ' +
+    'rotate(' + (-11 + 7 * a) + 'deg) scale(' + s + ')';
+  SF.held.style.filter = 'blur(' + (1.2 * (1 - a)) + 'px)';
+  var full = SF.cam.clientWidth * 0.66, tight = SF.qw * s + 22;
+  SF.aim.style.width = full + (tight - full) * k + 'px';
+  SF.aim.style.setProperty('--c', 'rgba(255,' + Math.round(255 - 41 * k) + ',' + Math.round(255 - 245 * k) + ',' + (0.87 + 0.13 * k) + ')');
 }
 
 function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -404,6 +463,7 @@ window.render = function (t) {
   if (c.open) {
     opening(t, c);
     aim(t - c.loop);
+    aimStaff(t - c.staff[0], c.staff[1]);
     document.documentElement.style.setProperty('--night', clamp((t - c.endIn) / 0.4));
     document.querySelectorAll('#cap-stamp .d span').forEach(function (el, i) { show(el, t, c.words[i], null, 10); });
   }
