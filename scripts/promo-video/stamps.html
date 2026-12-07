@@ -52,6 +52,9 @@ html.feed,.feed body{background:color-mix(in srgb,#141312 calc(var(--night,0)*10
 /* the demo's pass, 246 wide as in its phone, shown larger */
 #card{position:absolute;left:61px;top:372px;filter:drop-shadow(0 18px 30px rgba(40,30,20,.2))}
 #card iframe{display:block;width:246px;height:190px;border:0;background:transparent;transform:scale(1.7);transform-origin:0 0}
+/* the week's day word, ticking under the phones as the stamps land; filled once the card is */
+#day{position:absolute;left:0;right:0;top:796px;width:max-content;margin:auto;padding:5px 13px;border:1.5px solid var(--shop);border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--shop);opacity:0}
+#day.done{background:var(--shop);color:#fff}
 /* the cups that hop in: each a filled box of that same card, drawn larger (see pass()) */
 #open .cup{position:absolute;left:0;top:0;border-radius:50%;opacity:0}
 /* 16:9: words on the left, the phones on the right */
@@ -90,6 +93,7 @@ html.land,.land body{width:960px;height:540px}
   <div class="cap" id="cap-visits"><div class="d">A half-full card brings them back.</div></div>
   <div class="cap" id="cap-full"><div class="d">Full card. On the house.</div><small id="fullSub"></small></div>
   <div class="glow"></div>
+  <div id="day"></div>
   <div id="st"><div class="k"><iframe id="demo"></iframe></div></div>
 </div>
 
@@ -155,9 +159,22 @@ function demoBeats(need) {
 function cut(name) {
   var B = demoBeats(StampCard.settings(Object.fromEntries(SHOPQ)).stamps), v = B.visits, last = v[v.length - 1];
   if (name === 'short' || name === 'feed') {
-    var feed = name === 'feed', L = feed ? 4.0 : 2.0, skip = L + v[0].end, endIn = skip + 2.2 + 2.0;   // the full card lands, the reward is given
+    var feed = name === 'feed', L = feed ? 4.0 : 2.0, skip = L + v[0].end;
+    // the feed's week: the demo's clock stands still for `hold` once the card is full, so it rests there
+    var hold = feed ? 1.0 : 0, endIn = skip + 2.2 + hold + 2.0;   // the full card lands, (rests,) the reward is given
     var c = { dur: endIn + 4.0, hook: [0, 0.4, 0.8], hookOut: 1.8, loop: L, endIn: endIn, skip: skip,
       caps: [[L, L + 6.4, 'scan', L + 2.8], [L + 6.4, skip, 'stamp', L + v[0].land], [skip, endIn, 'full', skip + 2.0]] };
+    if (feed) {
+      // The week, fast-forwarded (owner, 2026-12-07): the short cut's jump from one stamp to a full
+      // card read as a glitch. Stamps 2 on land one by one on the customer's phone, `gap` apart from
+      // `first` after the skip, a day word ticking past, and the card lights as the last one settles.
+      var need = StampCard.settings(Object.fromEntries(SHOPQ)).stamps, w = { first: 0.2, gap: 0.2, need: need };
+      w.lit = w.first + w.gap * (need - 2) + 0.3;
+      c.week = w;
+      c.hold = [skip + 2.15, hold];   // after the light has come up (lit + its 0.45 s), before the till comes back
+      c.caps[1][1] = skip + w.lit;
+      c.caps[2] = [skip + w.lit, endIn, 'full', skip + 2.15 + hold];
+    }
     if (feed) {
       c.open = { rise: 0.35, line2: 2.0, out: 3.4, cups: [
         { from: [-0.22, -60], hops: [[0.34, 62, 52, 0], [0.76, 118, 38, 0.12]], drop: [1.42, 84] },
@@ -346,6 +363,77 @@ function aimStaff(u, T) {
   SF.aim.style.setProperty('--c', 'rgba(255,' + Math.round(255 - 41 * k) + ',' + Math.round(255 - 245 * k) + ',' + (0.87 + 0.13 * k) + ')');
 }
 
+// The feed cut's week (see cut()). render.mjs calls skipWeek() in place of the short cut's skip:
+// it clicks the demo on to its last visit, whose pass lands stamps from the third on over a card
+// that already shows three, then reworks that pass to start from one: the boxes for stamps 2 and 3
+// are painted back empty from the card as it stood before the click, and land like the rest, every
+// stamp on the week's beat, the card's light after them. week() keeps the count, the reward line,
+// the lock-screen note and the day word in step with what has landed.
+var WK = null;
+function day(i, need) { return ['Tue', 'Wed', 'Thu', 'Fri'][Math.min(3, Math.floor(i * 4 / need))]; }
+window.skipWeek = function () {
+  var w = CUT.week, doc = $('#demo').contentDocument, win = $('#demo').contentWindow;
+  var empty = doc.querySelector('#vWallet .strip canvas');   // before the click: the card's first visit, drawn as it was
+  var st = doc.getElementById('stage'), cap = doc.getElementById('caption');
+  for (var k = 0; cap.dataset.cap !== '4' && k < 20; k++) st.click();
+  var pass = doc.querySelector('#vWallet .pass'), strip = pass.querySelector('.strip'), base = strip.querySelector('canvas');
+  var P = win.PrintedCard, W = P.STRIP_WIDTH, H = P.STRIP_HEIGHT, b = P.boxes(w.need, W, H, false), r = b.radius + 2;
+  var have = w.need - strip.querySelectorAll('.land').length;   // stamps the base already shows (3 for an 8-stamp card)
+  var one = doc.createElement('canvas'), g = one.getContext('2d');
+  one.width = W; one.height = H;
+  g.drawImage(base, 0, 0);
+  var lands = [];
+  for (var i = 1; i < have; i++) {
+    var c = b.centres[i], land = doc.createElement('canvas');
+    land.width = land.height = Math.ceil(2 * r);
+    land.getContext('2d').drawImage(base, c[0] - r, c[1] - r, 2 * r, 2 * r, 0, 0, 2 * r, 2 * r);
+    g.clearRect(c[0] - r, c[1] - r, 2 * r, 2 * r);
+    g.drawImage(empty, c[0] - r, c[1] - r, 2 * r, 2 * r, c[0] - r, c[1] - r, 2 * r, 2 * r);
+    land.className = 'land';
+    land.style.cssText = 'left:' + (c[0] - r) / W * 100 + '%;top:' + (c[1] - r) / H * 100 + '%;width:' + 2 * r / W * 100 + '%;height:' + 2 * r / H * 100 + '%';
+    lands.push(land);
+  }
+  one.className = base.className;
+  strip.replaceChild(one, base);
+  var rest = strip.querySelectorAll('.land'), after = rest[0] || null;
+  lands.forEach(function (l) { strip.insertBefore(l, after); });
+  strip.querySelectorAll('.land').forEach(function (l, i) { l.style.animationDelay = w.first + w.gap * i + 's'; });
+  var lit = strip.querySelector('.lit');
+  if (lit) {
+    lit.classList.remove('on');
+    lit.style.transition = 'opacity .45s ease-out ' + w.lit + 's';
+    void lit.offsetWidth;
+    lit.classList.add('on');
+  }
+  // the note from the first stamp stays up and counts: the demo would drop it and bring it back
+  doc.getElementById('note').classList.add('show');
+  var count = pass.querySelector('.pass-count span'), reward = pass.querySelector('.pass-field span'), wide = 0;
+  // as on the opening's card: the count keeps its widest width, so the shop's name never rewraps
+  // mid-week. Measured untransformed: the phone is still scaling back from the till's turn here.
+  for (var n = 1; n <= w.need; n++) { count.textContent = n + ' of ' + w.need; count.parentNode.style.minWidth = ''; wide = Math.max(wide, count.parentNode.offsetWidth); }
+  count.parentNode.style.minWidth = Math.ceil(wide) + 'px';
+  WK ={ count: count, reward: reward, full: reward.textContent, note: doc.getElementById('noteText') };
+};
+// u: seconds since the skip. A stamp counts once its press is home, 0.15 s into its landing.
+function week(u, w) {
+  var day$ = $('#day');
+  if (!WK || u < 0) { day$.style.opacity = 0; return; }
+  var n = 1;
+  for (var i = 1; i < w.need; i++) if (u >= w.first + w.gap * (i - 1) + 0.15) n = i + 1;
+  if (u < w.lit + 0.5) {
+    WK.count.textContent = n + ' of ' + w.need;
+    WK.reward.textContent = n < w.need ? (w.need - n) + ' more for a ' + REWARD + '.' : WK.full;
+    WK.note.textContent = n + ' of ' + w.need + ' stamps';
+  }
+  var d = n > 1 ? day(n - 2, w.need - 1) : '', since = u - (w.first + w.gap * (n - 2) + 0.15);
+  if (d !== day$.textContent && d) day$.textContent = d;
+  var fade = CUT.hold ? 1 - clamp((u + CUT.skip - CUT.hold[0] - CUT.hold[1] + 0.1) / 0.25) : 1;
+  day$.style.opacity = d ? fade : 0;
+  var fresh = n > 1 && (n === 2 || day(n - 2, w.need - 1) !== day(n - 3, w.need - 1)) ? clamp(since / 0.18) : 1;
+  day$.style.transform = 'scale(' + (1.18 - 0.18 * out3(fresh)) + ')';
+  day$.classList.toggle('done', n === w.need);
+}
+
 function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 function out3(x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }
 function show(el, t, t0, t1, rise) {
@@ -464,6 +552,7 @@ window.render = function (t) {
     opening(t, c);
     aim(t - c.loop);
     aimStaff(t - c.staff[0], c.staff[1]);
+    week(t - c.skip, c.week);
     document.documentElement.style.setProperty('--night', clamp((t - c.endIn) / 0.4));
     document.querySelectorAll('#cap-stamp .d span').forEach(function (el, i) { show(el, t, c.words[i], null, 10); });
   }

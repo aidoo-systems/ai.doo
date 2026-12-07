@@ -5,16 +5,17 @@ Change the captions here first, and get them signed off again, before changing t
 `stamps.html`.
 
 For a feed, not an inbox: it names no real shop (the demo's made-up Little Gull Coffee),
-opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut feed`;
+opens lighter than the 1:1 cuts, and runs 24 seconds at 9:16. Rendered as `--cut feed`;
 `short` and `full` stay as they were.
 
 | # | Seconds | On screen | Caption | Cut |
 |---|---|---|---|---|
 | 1 | 0.0-4.0 | Warm cream page. A small tag at the top. A takeaway coffee cup hops in from the left, already moving in the first half second, as the first line arrives. Little Gull's empty stamp card rises under it; the cup drops into the first box and becomes the first stamp. Two more cups follow, quicker, and land as stamps two and three as the second line arrives | Tag: "ISLAND CAFÉS". Line: "First coffee today." / "Regular by Friday." | Card slides down and out |
 | 2 | 4.0-10.4 | Phone rises in on its Camera app: a counter seen through the lens, Little Gull's sign standing framed on it. The phone comes round to face the sign, iOS's yellow corners lock onto the code, the yellow link pill comes up and is tapped. Then the card page, the card in Wallet | "A card they can't leave at home." Sub-line: "They scan the sign by your till. No app, no sign-up." | Caption swaps |
-| 3 | 10.4-14.8 | The staff phone slides in over the customer's card. Through its camera, the customer's phone held up with their Wallet card; the till's corners close on the card's code and turn yellow. Then the stamp buttons, a thumb taps, the first stamp lands | "Scan. Tap. Stamped." (each word as its moment happens) Sub-line: "With the phone you already have." | Skips ahead to the full card |
-| 4 | 14.8-19.0 | The full card, then the reward given | "Full card. On the house." Sub-line: "One tap gives the free coffee." | Page darkens into the end card |
-| 5 | 19.0-23.0 | Dark studio frame, ai.doo mark, type only | "Your paper stamp card, in their Wallet." / "Free until your 50th customer. No payment details." / "aidoo.biz/stamps" | Ends |
+| 3 | 10.4-14.8 | The staff phone slides in over the customer's card. Through its camera, the customer's phone held up with their Wallet card; the till's corners close on the card's code and turn yellow. Then the stamp buttons, a thumb taps, the first stamp lands | "Scan. Tap. Stamped." (each word as its moment happens) Sub-line: "With the phone you already have." | Runs on |
+| 3b | 14.8-16.5 | The week, fast-forwarded: stamps 2 to 8 land one by one on the customer's card, 0.2 s apart, the count and the lock-screen note keeping up. Under the phone a small day pill ticks Tue, Wed, Thu, Fri, and fills in the shop's colour as the card lights | Beat 3's caption stays | Caption swaps as the card lights |
+| 4 | 16.5-20.0 | The full card, resting a second, then the reward given | "Full card. On the house." Sub-line: "One tap gives the free coffee." | Page darkens into the end card |
+| 5 | 20.0-24.0 | Dark studio frame, ai.doo mark, type only | "Your paper stamp card, in their Wallet." / "Free until your 50th customer. No payment details." / "aidoo.biz/stamps" | Ends |
 
 ## Agreed with the wording
 
@@ -58,12 +59,14 @@ opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut
   `out/stamps-feed-9x16-sound.mp4`. Not yet heard by the owner. Music is the owner's pick, mixed
   under it later.
 
-## Next (owner, 2026-12-07)
-
-- **The week, fast-forwarded.** Beat 3 jumps from the first stamp to a full card, which reads as
+- **The week, fast-forwarded (owner, 2026-12-07; built the same day):** beat 3 jumped from the first stamp to a full card, which reads as
   a glitch. Agreed direction: after "Stamped.", stamps 2 to 8 land quickly on the customer's
   phone (about a quarter second each), a small day word ticking past ("Tue", "Wed", "Thu"...)
   and the cup pop on each, paying off "Regular by Friday." About 1.5 to 2 s: the cut grows or
   the full-card beat is trimmed. Rejected: starting the scan at 7 of 8 (breaks beat 1's fresh
-  card) and an "A week later" caption (words doing the picture's job). Update `stamps_sfx.py`'s
-  times with it.
+  card) and an "A week later" caption (words doing the picture's job). Built as beat 3b above:
+  `skipWeek()` and `week()` in `stamps.html` rework the demo's last visit to land every stamp
+  from the second on the week's beat (two a day from Wednesday, so Friday fills it), and the
+  demo's clock stands still for a second on the full card, so the cut grew to 24 s rather than
+  trimming the reward. `stamps_sfx.py` pops each stamp, a little higher each time. Not yet
+  watched by the owner.

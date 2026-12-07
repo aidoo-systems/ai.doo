@@ -2,7 +2,8 @@
 
 The video stays silent-first (feeds autoplay muted); this adds a track for anyone who turns it
 up: a pop as each cup lands, a chime as each camera locks on, a tap for each press, a thud as the
-stamp lands, a ding as the reward is given. No music: that is the owner's pick, mixed in later.
+stamp lands, a quicker pop for each stamp of the fast-forwarded week, rising as the card fills, a
+ding as the reward is given. No music: that is the owner's pick, mixed in later.
 
     python stamps_sfx.py            # out/stamps-feed-9x16.mp4 -> out/stamps-feed-9x16-sound.mp4
 
@@ -17,7 +18,7 @@ import wave
 from pathlib import Path
 
 RATE = 44100
-DUR = 23.0
+DUR = 24.0
 OUT = Path(__file__).parent / "out"
 
 
@@ -25,8 +26,8 @@ def env(t, attack, decay):
     return min(1.0, t / attack) * math.exp(-t / decay) if t >= 0 else 0.0
 
 
-def pop(t):  # a soft, rounded pop: a falling sine blip
-    f = 520 * math.exp(-t * 18) + 260
+def pop(t, up=1.0):  # a soft, rounded pop: a falling sine blip; up raises its pitch
+    f = up * (520 * math.exp(-t * 18) + 260)
     return 0.55 * env(t, 0.002, 0.05) * math.sin(2 * math.pi * f * t)
 
 
@@ -65,6 +66,8 @@ def ding(t):  # a warm bell for the free coffee
 
 
 L = 4.0  # the demo's loop starts here
+SKIP = L + 6.4 + 4.4  # the first stamp is home; the week starts
+HOLD = 1.0  # the full card rests this long before the till comes back
 EVENTS = [
     (1.42, pop),
     (2.38, pop),
@@ -74,8 +77,13 @@ EVENTS = [
     (L + 6.4 + 0.60, chime),  # the staff camera locks onto the card
     (L + 6.4 + 1.35, tap),  # +1
     (L + 6.4 + 2.2 + 0.2, thud),  # the stamp lands on the customer's phone
-    (L + 6.4 + 4.4 + 2.2 + 1.0, tap),  # Give free item
-    (L + 6.4 + 4.4 + 2.2 + 1.25, ding),  # free coffee given
+    # the week: stamps 2 to 8, 0.2 s apart from 0.2 s after the skip, each home 0.15 s in
+    *[
+        (SKIP + 0.2 + 0.2 * i + 0.15, lambda t, i=i: 0.7 * pop(t, 1 + 0.06 * i))
+        for i in range(7)
+    ],
+    (SKIP + 2.2 + HOLD + 1.0, tap),  # Give free item
+    (SKIP + 2.2 + HOLD + 1.25, ding),  # free coffee given
 ]
 
 
