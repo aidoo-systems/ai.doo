@@ -345,8 +345,11 @@ function holdUp() {
   for (var i = 0; i < to.length; i++) to[i].getContext('2d').drawImage(from[i], 0, 0);
   SF.cam.insertBefore(held, SF.aim);
   SF.cam.insertAdjacentHTML('beforeend', '<div class="shade"></div>');
-  var code = held.querySelector('.code'), hr = held.getBoundingClientRect(), cr = code.getBoundingClientRect(), z = 262 / hr.width;
-  SF.qx = (cr.left - hr.left + cr.width / 2) * z; SF.qy = (cr.top - hr.top + cr.height / 2) * z; SF.qw = cr.width * z;
+  // where the pass's code sits in the held phone, measured untransformed: the till is still
+  // turning in here, and a bounding box would put the code off the corners' centre
+  var code = held.querySelector('.code'), x = 0, y = 0;
+  for (var el = code; el && el !== held; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+  SF.qx = x + code.offsetWidth / 2; SF.qy = y + code.offsetHeight / 2; SF.qw = code.offsetWidth;
   held.style.left = SF.cam.clientWidth / 2 - SF.qx + 'px';
   held.style.top = SF.cam.clientHeight / 2 - SF.qy + 'px';
   held.style.transformOrigin = SF.qx + 'px ' + SF.qy + 'px';
