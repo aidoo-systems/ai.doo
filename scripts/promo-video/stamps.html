@@ -45,6 +45,9 @@ html.feed,.feed body{background:color-mix(in srgb,#141312 calc(var(--night,0)*10
 .feed #st iframe{top:-44px}
 .feed #end{color:#f4f1ea}
 .feed #end .url{margin-top:34px}
+/* the feed's end card leads with the offer (owner's pick 1, 2026-12-07) */
+.feed #end #endTitle{color:#f5b544}
+.feed #end .amber{color:#f4f1ea}
 #open{padding:150px 44px 0}
 #open .tag{display:inline-block;margin-bottom:16px;padding:5px 11px;border:1.5px solid;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#6b655e}
 #open .d{font-size:48px;line-height:1.06}
@@ -209,6 +212,8 @@ if (CUT.open) {
   $('#cap-stamp .d').innerHTML = '<span>Scan.</span> <span>Tap.</span> <span>Stamped.</span>';
   $('#stampSub').textContent = 'With the phone you already have.';
   $('#fullSub').textContent = 'One tap gives the ' + REWARD + '.';
+  $('#endTitle').textContent = 'Free until your 50th customer.';
+  $('#end .amber').textContent = 'Your paper stamp card, in their Wallet. No payment details.';
 }
 
 // The feed cut's scan (storyboard beat 2, the owner's pick A of 2026-12-07): the demo's camera

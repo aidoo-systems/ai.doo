@@ -15,7 +15,7 @@ opens lighter than the 1:1 cuts, and runs 24 seconds at 9:16. Rendered as `--cut
 | 3 | 10.4-14.8 | The staff phone slides in over the customer's card. Through its camera, the customer's phone held up with their Wallet card; the till's corners close on the card's code and turn yellow. Then the stamp buttons, a thumb taps, the first stamp lands | "Scan. Tap. Stamped." (each word as its moment happens) Sub-line: "With the phone you already have." | Runs on |
 | 3b | 14.8-16.5 | The week, fast-forwarded: stamps 2 to 8 land one by one on the customer's card, 0.2 s apart, the count and the lock-screen note keeping up. Under the phone a small day pill ticks Tue, Wed, Thu, Fri, and fills in the shop's colour as the card lights | Beat 3's caption stays | Caption swaps as the card lights |
 | 4 | 16.5-20.0 | The full card, resting a second, then the reward given | "Full card. On the house." Sub-line: "One tap gives the free coffee." | Page darkens into the end card |
-| 5 | 20.0-24.0 | Dark studio frame, ai.doo mark, type only | "Your paper stamp card, in their Wallet." / "Free until your 50th customer. No payment details." / "aidoo.biz/stamps" | Ends |
+| 5 | 20.0-24.0 | Dark studio frame, ai.doo mark, type only | Headline, amber: "Free until your 50th customer." / "Your paper stamp card, in their Wallet. No payment details." / "aidoo.biz/stamps" | Ends |
 
 ## Agreed with the wording
 
@@ -59,6 +59,12 @@ opens lighter than the 1:1 cuts, and runs 24 seconds at 9:16. Rendered as `--cut
   `out/stamps-feed-9x16-sound.mp4`. Not yet heard by the owner. Music is the owner's pick, mixed
   under it later.
 
+- **The offer leads the end card (owner, 2026-12-07):** the free-until-50 line was easy to miss
+  under the Wallet headline. Three end cards were mocked as stills (1: the offer as the amber
+  headline; 2: "Your first 50 cards are on us." with the price; 3: a badge in the shop's colour;
+  in `internal/prototypes/stamps-video/end-card/`, not committed) and the owner chose **1**. Same
+  words, swapped: the offer is the headline, the Wallet line under it. Kept off the opening: a
+  price or "free" early turns the story into an ad.
 - **The week, fast-forwarded (owner, 2026-12-07; built the same day):** beat 3 jumped from the first stamp to a full card, which reads as
   a glitch. Agreed direction: after "Stamped.", stamps 2 to 8 land quickly on the customer's
   phone (about a quarter second each), a small day word ticking past ("Tue", "Wed", "Thu"...)
