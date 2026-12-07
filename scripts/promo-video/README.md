@@ -57,7 +57,7 @@ python encode.py out/submarine-full-9x16        # -> out/submarine-full-9x16.mp4
 | pour board | 15s | for players, not venues: "Can you pour a perfect pint?" → pour → the live board (spotlight) → `aidoo.biz/play/pour`. Not in `all` |
 | stamps full | 34s | the demo's whole loop; 30.6s for a card of 4 to 8 stamps, which fills in one visit fewer |
 | stamps short | 21s | skips from the first stamp to the full card |
-| stamps feed | 23s | for strangers in a feed, 9:16 only: a cream opening (three cups hop in and land as stamps on Little Gull's card; each cup is the card's own stamp, drawn larger by `stamps/printed.js`), short's footage on the light ground, a three-line end card. Wording is `stamps-feed-storyboard.md`, signed off: change it there first. Not in `all` |
+| stamps feed | 23s | for strangers in a feed, 9:16 only: a cream opening (three cups hop in and land as stamps on Little Gull's card; each cup is the card's own stamp, drawn larger by `stamps/printed.js`), short's footage on the light ground with the sign seen through a Camera app (the lock-on, then the pill), a three-line end card. Wording is `stamps-feed-storyboard.md`, signed off: change it there first. Not in `all` |
 
 `--shop` takes the demo's own link query (see the stamps emails in
 `docs/design/2026-10-22-second-outreach-emails.md`); the end card then asks

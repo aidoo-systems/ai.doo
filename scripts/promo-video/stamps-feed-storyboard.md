@@ -11,7 +11,7 @@ opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut
 | # | Seconds | On screen | Caption | Cut |
 |---|---|---|---|---|
 | 1 | 0.0-4.0 | Warm cream page. A small tag at the top. A takeaway coffee cup hops in from the left, already moving in the first half second, as the first line arrives. Little Gull's empty stamp card rises under it; the cup drops into the first box and becomes the first stamp. Two more cups follow, quicker, and land as stamps two and three as the second line arrives | Tag: "ISLAND CAFÉS". Line: "First coffee today." / "Regular by Friday." | Card slides down and out |
-| 2 | 4.0-10.4 | Phone rises in: the counter sign, the card page, the card in Wallet | "A card they can't leave at home." Sub-line: "They scan the sign by your till. No app, no sign-up." | Caption swaps |
+| 2 | 4.0-10.4 | Phone rises in on its Camera app: a counter seen through the lens, Little Gull's sign standing framed on it. The phone comes round to face the sign, iOS's yellow corners lock onto the code, the yellow link pill comes up and is tapped. Then the card page, the card in Wallet | "A card they can't leave at home." Sub-line: "They scan the sign by your till. No app, no sign-up." | Caption swaps |
 | 3 | 10.4-14.8 | The staff phone slides in over the customer's card, a thumb taps, the first stamp lands | "Scan. Tap. Stamped." (each word as its moment happens) Sub-line: "With the phone you already have." | Skips ahead to the full card |
 | 4 | 14.8-19.0 | The full card, then the reward given | "Full card. On the house." Sub-line: "One tap gives the free coffee." | Page darkens into the end card |
 | 5 | 19.0-23.0 | Dark studio frame, ai.doo mark, type only | "Your paper stamp card, in their Wallet." / "Free until your 50th customer. No payment details." / "aidoo.biz/stamps" | Ends |
@@ -37,4 +37,14 @@ opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut
 - The tag: "ISLAND CAFÉS" fits the coffee demo; "ISLAND SHOPS" would take in Davison's kind of shop.
 - Beat 1 shows three stamps, then beat 2 adds an empty card to Wallet. Judge the join in the render.
 - "Regular by Friday." promises a speed; "Back again by Friday?" is the softer line.
-- **The scan beat (owner, 2026-12-07, watching the feed cut):** beat 2's counter sign reads as a phone showing the sign, not a camera scanning it. No scene behind it, no viewfinder, no lock-on before the yellow link pill. Mock three stills before building: (A) a camera viewfinder over a photo of the counter sign, angled, with corner brackets and a lock-on box, then the pill (Claude's lean: renderable and crisp); (B) over the shoulder, a hand holding the phone up to the printed sign; (C) the owner films his iPhone camera on the printed sign. Re-rendered 2026-12-07 with no change from 2026-12-02's; the two render faults above still stand.
+
+## Settled since
+
+- **The scan beat (owner, 2026-12-07, watching the feed cut):** beat 2's counter sign read as a
+  phone showing a sign, not a camera scanning it. Three stills were mocked (A: a viewfinder over
+  the counter, B: over the shoulder, C: the owner's own iPhone footage; in
+  `internal/prototypes/stamps-video/scan-beat/`, not committed) and the owner chose **A**. Built
+  the same day: the demo's own sign, QR and pill moved into a drawn Camera-app scene (`viewfinder()`
+  and `aim()` in `stamps.html`), so the pill still shows and is pressed on the demo's clock. The
+  counter is drawn, not a photo; C (a real screen recording) can replace the scene later on the
+  same timing. Only the feed cut changes; `short` and `full` keep the flat sign.

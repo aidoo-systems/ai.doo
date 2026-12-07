@@ -185,10 +185,106 @@ if (CUT.open) {
     var css = this.contentDocument.createElement('style');
     css.textContent = '.stagewrap{overflow:visible !important;padding-top:44px !important}';
     this.contentDocument.head.appendChild(css);
+    viewfinder(this.contentDocument);
   };
   $('#cap-stamp .d').innerHTML = '<span>Scan.</span> <span>Tap.</span> <span>Stamped.</span>';
   $('#stampSub').textContent = 'With the phone you already have.';
   $('#fullSub').textContent = 'One tap gives the ' + REWARD + '.';
+}
+
+// The feed cut's scan (storyboard beat 2, the owner's pick A of 2026-12-07): the demo's camera
+// screen showed the sign flat on a brown blur, which read as a phone showing a sign. Here it is
+// a Camera app: a counter seen through the lens, the demo's own sign standing framed on it at an
+// angle, the phone coming round to face it, iOS's yellow corners locking onto the code, then the
+// demo's own pill, restyled as iOS's. The sign, its QR, the shop's name and the pill are the
+// demo's elements moved into the scene, so the demo still shows and presses the pill on its own
+// clock. Drawn at 232x484 and scaled to the demo's 278-wide screen; aim() moves it each frame.
+var VF = null;
+function viewfinder(doc) {
+  var cam = doc.getElementById('vCamera'), sign = cam && cam.querySelector('.sign'), pill = doc.getElementById('pill');
+  if (!sign || !pill) return;
+  var css = doc.createElement('style');
+  css.textContent = [
+    "@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}",
+    '#vCamera{padding:0;background:#000}',
+    '.fc{position:absolute;left:0;top:0;width:232px;height:484px;transform:scale(1.1983);transform-origin:0 0;overflow:hidden}',
+    '.fc .sc{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#d9cbb6 0%,#c8b59c 45%,#b49d82 62%)}',
+    '.fc .lt{position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 10%,rgba(255,240,215,.45),transparent 70%)}',
+    '.fc .shelf{position:absolute;left:-10%;right:-10%;top:17%;height:9px;background:#7a5a40;filter:blur(2.5px);box-shadow:0 6px 10px rgba(60,40,20,.25)}',
+    '.fc .jar{position:absolute;border-radius:6px 6px 4px 4px;filter:blur(3px)}',
+    '.fc .counter{position:absolute;left:0;right:0;top:56%;bottom:0;background:linear-gradient(180deg,#8a6446 0%,#6e4c33 8%,#5a3d29 100%)}',
+    '.fc .counter::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,230,200,.35)}',
+    '.fc .blur{position:absolute;filter:blur(2.2px)}',
+    ".fc .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>\")}",
+    '.fc .stand{position:absolute;left:50%;top:56%;width:0;height:0}',
+    '.fc .shadow{position:absolute;left:-58px;top:-6px;width:126px;height:16px;border-radius:50%;background:rgba(30,18,8,.55);filter:blur(6px)}',
+    // the demo's sign, framed: the frame is a border, the sign itself the mat
+    '.fc .sign{position:absolute;left:-59px;bottom:-2px;width:118px !important;height:162px;margin:0;border:6px solid #2b2420;border-radius:3px;background:#fbfaf7;overflow:visible;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;padding:6px 6px 0;color:var(--brand);box-shadow:0 8px 14px rgba(30,18,8,.35)}',
+    '.fc .sign::before{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--brand) 45%,#fff);border-radius:3px;pointer-events:none}',
+    ".fc .sign-top{background:none;color:var(--brand);padding:0;font:800 9.5px/1.1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.01em}",
+    '.fc .sign-top .icon{width:22px;height:22px;margin:0 auto 3px;border-radius:50%;background:var(--brand);color:var(--brandInk);font-size:12px;line-height:22px;overflow:hidden}',
+    '.fc .qw{position:relative;width:58px;height:58px;margin-top:6px}',
+    '.fc .qw svg{width:100%;height:100%;margin:0;display:block}',
+    '.fc .sign small{padding:0;margin-top:6px;font-size:5.6px;line-height:1.3;color:#555}',
+    '.fc .brk{position:absolute;inset:-6px;opacity:0}',
+    '.fc .brk i{position:absolute;width:12px;height:12px;border:2.4px solid #ffd60a}',
+    '.fc .brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:4px}',
+    '.fc .brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:4px}',
+    '.fc .brk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:4px}',
+    '.fc .brk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:4px}',
+    // the Camera app's own chrome
+    '.fc .top{position:absolute;left:0;right:0;top:0;height:46px;background:rgba(0,0,0,.55)}',
+    '.fc .top b{position:absolute;bottom:9px;width:16px;height:16px;border-radius:50%;border:1.6px solid rgba(255,255,255,.85)}',
+    '.fc .top b.l{left:16px}.fc .top b.r{right:16px}',
+    '.fc .bot{position:absolute;left:0;right:0;bottom:0;height:118px;background:#000}',
+    '.fc .modes{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:14px;font:600 9.5px Inter,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.75)}',
+    '.fc .y{color:#ffd60a}',
+    '.fc .shut{position:absolute;left:89px;top:36px;width:54px;height:54px;border-radius:50%;border:3.5px solid #fff;padding:3px}',
+    '.fc .shut::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff}',
+    '.fc .last{position:absolute;left:22px;top:48px;width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#a58a6c,#4b3626)}',
+    '.fc .flip{position:absolute;right:22px;top:48px;width:30px;height:30px;border-radius:50%;background:#2a2a2a}',
+    '.fc .zoom{position:absolute;left:76px;bottom:128px;display:flex;gap:5px;padding:3px;border-radius:999px;background:rgba(0,0,0,.3)}',
+    '.fc .zoom span{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:700 8.5px/24px Inter,sans-serif;text-align:center}',
+    '.fc .zoom span.y{color:#ffd60a;font-size:9.5px}',
+    // the demo's pill, as iOS draws it over a code it has found
+    '.fc .pill{position:absolute;left:0;right:0;bottom:166px;width:max-content;margin:auto;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 8px;font-size:11px;white-space:nowrap}',
+    '.fc .pill::before{content:"";width:15px;height:15px;border-radius:50%;background:#111;box-shadow:inset 0 0 0 3.5px #111,inset 0 0 0 5px #ffd60a}'
+  ].join('\n');
+  doc.head.appendChild(css);
+  var fc = doc.createElement('div');
+  fc.className = 'fc';
+  fc.innerHTML = '<div class="sc"><div class="lt"></div><div class="shelf"></div>' +
+    '<div class="jar" style="left:8%;top:6%;width:22px;height:30px;background:#e9dcc6"></div>' +
+    '<div class="jar" style="left:20%;top:8%;width:18px;height:26px;background:#5a7a6a"></div>' +
+    '<div class="jar" style="left:74%;top:5%;width:26px;height:34px;background:#f1e6d3"></div>' +
+    '<div class="counter"></div>' +
+    '<svg class="blur" style="left:72%;top:45%;width:42px;height:58px" viewBox="0 0 42 58"><path d="M5 6h32l-4 50H9z" fill="#f4efe6"/><rect x="3" y="1" width="36" height="8" rx="3" fill="#2a2320"/><rect x="8" y="22" width="26" height="16" fill="var(--brand)"/></svg>' +
+    '<svg class="blur" style="left:6%;top:49%;width:52px;height:30px" viewBox="0 0 52 30"><ellipse cx="26" cy="24" rx="26" ry="6" fill="#efe9df"/><rect x="6" y="2" width="40" height="20" rx="8" fill="#c9884f"/></svg>' +
+    '<div class="stand"><div class="shadow"></div></div><div class="grain"></div></div>' +
+    '<div class="top"><b class="l"></b><b class="r"></b></div>' +
+    '<div class="zoom"><span>.5</span><span class="y">1×</span><span>2</span></div>' +
+    '<div class="bot"><div class="modes"><span>VIDEO</span><span class="y">PHOTO</span><span>PORTRAIT</span></div><div class="last"></div><div class="shut"></div><div class="flip"></div></div>';
+  var qr = sign.querySelector('svg'), qw = doc.createElement('div');
+  qw.className = 'qw';
+  qr.parentNode.insertBefore(qw, qr);
+  qw.appendChild(qr);
+  qw.insertAdjacentHTML('beforeend', '<div class="brk"><i></i><i></i><i></i><i></i></div>');
+  fc.querySelector('.stand').appendChild(sign);
+  fc.insertBefore(pill, fc.querySelector('.bot'));
+  cam.appendChild(fc);
+  VF = { sc: fc.querySelector('.sc'), sign: sign, brk: qw.querySelector('.brk') };
+}
+// u: seconds into the demo's camera beat. The phone comes round to face the sign in its first
+// 0.9 s, a little soft while it moves; the corners lock on at 0.7, before the demo shows the pill
+// at 0.9; the hand never quite stops.
+function aim(u) {
+  if (!VF) return;
+  var a = out3(u / 0.9), k = out3((u - 0.7) / 0.16), w = Math.max(0, u);
+  VF.sign.style.transform = 'translate(' + ((1 - a) * 16 + 1.2 * Math.sin(w * 2.1)) + 'px,' + (0.8 * Math.sin(w * 2.9 + 1)) + 'px) ' +
+    'perspective(520px) rotateY(' + (-26 + 9 * a) + 'deg) rotateZ(' + (-2.6 + 1.6 * a) + 'deg) scale(' + (0.86 + 0.14 * a) + ')';
+  VF.sc.style.filter = 'blur(' + (1.1 * (1 - a)) + 'px)';
+  VF.brk.style.opacity = k;
+  VF.brk.style.transform = 'scale(' + (1.3 - 0.3 * k) + ')';
 }
 
 function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -307,6 +403,7 @@ window.render = function (t) {
   var c = CUT;
   if (c.open) {
     opening(t, c);
+    aim(t - c.loop);
     document.documentElement.style.setProperty('--night', clamp((t - c.endIn) / 0.4));
     document.querySelectorAll('#cap-stamp .d span').forEach(function (el, i) { show(el, t, c.words[i], null, 10); });
   }
