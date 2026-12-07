@@ -53,3 +53,17 @@ opens lighter than the 1:1 cuts, and runs 23 seconds at 9:16. Rendered as `--cut
   (`staffcam()` and `aimStaff()` in `stamps.html`): the customer's phone held up, their own
   Wallet pass cloned from the customer phone, the corners locking on in yellow as beat 2's do.
   The demo's own timing is unchanged; the camera is a copy laid over it.
+- **Sound (owner, 2026-12-07):** `stamps_sfx.py` lays synthesised effects on the beats (cup pops,
+  a chime at each lock-on, taps, the stamp's thud, a ding for the reward) into
+  `out/stamps-feed-9x16-sound.mp4`. Not yet heard by the owner. Music is the owner's pick, mixed
+  under it later.
+
+## Next (owner, 2026-12-07)
+
+- **The week, fast-forwarded.** Beat 3 jumps from the first stamp to a full card, which reads as
+  a glitch. Agreed direction: after "Stamped.", stamps 2 to 8 land quickly on the customer's
+  phone (about a quarter second each), a small day word ticking past ("Tue", "Wed", "Thu"...)
+  and the cup pop on each, paying off "Regular by Friday." About 1.5 to 2 s: the cut grows or
+  the full-card beat is trimmed. Rejected: starting the scan at 7 of 8 (breaks beat 1's fresh
+  card) and an "A week later" caption (words doing the picture's job). Update `stamps_sfx.py`'s
+  times with it.
