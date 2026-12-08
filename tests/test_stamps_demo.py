@@ -498,7 +498,10 @@ def test_the_week_runs_on_the_beat_clock_so_a_tap_or_pause_stops_it():
     assert "transitionDelay" not in script
     assert "StampCard.weekAt(" in script and "StampCard.loop(" in script
     html = _text("stamps/index.html")
-    assert ".stage.paused *{animation-play-state:paused" in html
+    # Pause holds a landing stamp mid-press, and nothing else: a view's own entrance held at its
+    # first frame would leave a tap while paused on a blank screen
+    assert ".stage.paused .strip .land{animation-play-state:paused}" in html
+    assert ".stage.paused *" not in html
     assert 'id="day"' in html
     # the page's scripts are versioned so phones fetch the new loop
     assert 'src="card.js?v=8"' in html
