@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-08: the stamps demo's three scenes, picked from stills (P2.1r)
+
+P2.1r starts with stills, and they are done: the feed cut's three scenes (the sign scanned through a Camera app, the till's camera held until it locks onto the card, the week fast-forwarded) mocked inside the real `/stamps/` demo, three options each beside the demo as it is. Not drawings: `internal/prototypes/stamps-demo/options.js` lays each option's code over the real page and `shots.mjs` plays it on the promo renderer's virtual clock, most of it lifted from `stamps.html` on `item/stamps-video-look` (#161). **The owner picked B, A, A on 2026-12-08:** the scan is the video's counter scene cropped closer with the Camera's shutter row gone (at 390 wide that row takes a quarter of the screen and the sign's QR stops reading, so the crop belongs to the demo, not to `stamps.html`); the till is the customer's phone held up with the corners closing yellow; the week is the day pill under the phone, ticking Tue to Fri. Internal only on `item/P2.1r-demo-stills` (#168), gates PASS, nothing on `/stamps/` changed. **Next action: the owner** merges #168 (and #167, the roadmap row), then the build runs in its own session (`/next P2.1r`). Left open by the stills: the loop gets longer (the till's camera wants about 1.2 s against 0.8 s today, the week about 1.7 s), a tap still has to clear the week's CSS delays, the demo's own progress dots read as part of the Camera app, and #161 needs re-rendering once the demo does these scenes itself.
 
 ## 2026-12-05: stamp cards free until 50 (P2.1q, D-047)
 
