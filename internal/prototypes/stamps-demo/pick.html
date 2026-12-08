@@ -1,0 +1,239 @@
+<title>Stamps Demo Scenes</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+  /* The page wears the stamps page's own colours: cream, ink, the demo shop's teal, and the
+     yellow iOS draws when a camera locks onto a code, which is what two of the three changes are. */
+  :root{
+    --bg:#f7f4ef; --panel:#fff; --ink:#1f1d1b; --muted:#6b655e; --line:#e6dfd6;
+    --brand:#1f4e5a; --onBrand:#fdfcfa; --lock:#ffd60a; --lockInk:#7a5600; --shade:rgba(31,29,27,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#141312; --panel:#1c1a18; --ink:#f2ece3; --muted:#a79f95; --line:#2f2b26;
+      --brand:#7cb3ab; --onBrand:#10201f; --lock:#ffd60a; --lockInk:#ffd60a; --shade:rgba(255,255,255,.05);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141312; --panel:#1c1a18; --ink:#f2ece3; --muted:#a79f95; --line:#2f2b26;
+    --brand:#7cb3ab; --onBrand:#10201f; --lock:#ffd60a; --lockInk:#ffd60a; --shade:rgba(255,255,255,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:46px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.025em;text-wrap:balance;margin:0}
+  h1{font-size:clamp(1.7rem,5.4vw,2.45rem);line-height:1.08}
+  h2{font-size:clamp(1.25rem,3.6vw,1.6rem);line-height:1.15}
+  h3{font-size:1.02rem;font-weight:800;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .lede{color:var(--muted);max-width:62ch}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  header{display:flex;flex-direction:column;gap:12px;padding-bottom:4px}
+  header .meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13.5px;color:var(--muted)}
+  header .meta b{color:var(--ink);font-weight:600}
+
+  section{display:flex;flex-direction:column;gap:18px}
+  .head{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:18px}
+  .head .ask{color:var(--muted);max-width:60ch}
+
+  /* Now sits apart from the three: it is the thing being replaced, not a candidate. */
+  .now{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;
+    background:var(--shade);border-radius:14px;padding:14px}
+  .now figure{margin:0}
+  .now .why{display:flex;flex-direction:column;gap:5px;padding-top:2px}
+
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
+  .opt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
+    display:flex;flex-direction:column;gap:9px}
+  .opt .top{display:flex;align-items:baseline;gap:9px}
+  .letter{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lock);color:#1f1d1b;
+    font:800 14px/26px Inter,sans-serif;text-align:center;letter-spacing:0}
+  .opt p{color:var(--muted);font-size:14.5px}
+  .opt img,.now img{display:block;width:100%;border-radius:10px;background:var(--bg)}
+  .pick{margin-top:auto;font-size:13px;font-weight:700;color:var(--lockInk);
+    display:flex;align-items:center;gap:7px}
+  .pick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lock);flex:none}
+
+  /* The week is motion: two rows of frames, today's jump above the week playing out. */
+  .strip{display:flex;flex-direction:column;gap:14px}
+  .run{display:flex;flex-direction:column;gap:9px}
+  .frames{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+  .frames figure{margin:0;flex:0 0 150px;display:flex;flex-direction:column;gap:6px}
+  .frames figcaption{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+  .after{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+  .after ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;color:var(--muted);max-width:66ch}
+  .after li b{color:var(--ink);font-weight:600}
+  .reply{background:var(--brand);color:var(--onBrand);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+  .reply .eyebrow{color:inherit;opacity:.8}
+  .reply p{max-width:58ch}
+
+  a.full{text-decoration:none;display:block}
+  a.full:focus-visible{outline:3px solid var(--lock);outline-offset:3px;border-radius:12px}
+  @media (max-width:560px){.now{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">ai.doo · P2.1r · stills, nothing built</p>
+    <h1>The stamps demo borrows the video's three scenes</h1>
+    <p class="lede">The feed cut gained three things the demo on <b>/stamps/</b> hasn't got: the sign scanned
+      through a Camera app, the till's camera held until it locks onto the card, and the week fast-forwarded.
+      Each one is mocked below inside the real demo, at phone size. Pick A, B or C for each, or say none.</p>
+    <div class="meta">
+      <span><b>Shot at</b> 390×844, the demo as a phone draws it</span>
+      <span><b>Shop</b> Little Gull Coffee, the plain link</span>
+      <span><b>Tap a still</b> for it full size</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Change one</p>
+      <h2>The customer scans the sign by your till</h2>
+      <p class="ask">The demo shows the sign flat on a brown blur. The video made it a counter seen through
+        a Camera app, with iOS's yellow corners locking onto the code. How much of that comes to the page?</p>
+    </div>
+    <div class="now">
+      <a class="full" href="scan-now.png"><figure><img src="scan-now.png" alt="The demo today: the sign flat on a brown background, with the yellow link pill under it."></figure></a>
+      <div class="why">
+        <p class="eyebrow">Now</p>
+        <p class="lede">Nothing in the picture says a camera is looking at the sign. It could be a photo of
+          a sign on a phone.</p>
+      </div>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <div class="top"><span class="letter">A</span><h3>The video's scene</h3></div>
+        <p>The feed cut's Camera app as it is: the counter, the framed sign at an angle, the corners, the pill.
+          The page and the video stay identical.</p>
+        <a class="full" href="scan-A.png"><img src="scan-A.png" alt="Option A: the full iOS Camera app on the demo phone, the sign standing on a counter at an angle with yellow corners on its code."></a>
+      </div>
+      <div class="opt">
+        <div class="top"><span class="letter">B</span><h3>The same, closer in</h3></div>
+        <p>The same shot cropped tighter, with the Camera's shutter row gone. On a page the phone is smaller
+          than in a 9:16 frame, and this is what makes the QR read.</p>
+        <a class="full" href="scan-B.png"><img src="scan-B.png" alt="Option B: the same counter scene cropped closer, the sign filling most of the screen, no camera shutter row."></a>
+        <p class="pick">My pick</p>
+      </div>
+      <div class="opt">
+        <div class="top"><span class="letter">C</span><h3>Today's sign, locked on</h3></div>
+        <p>Today's picture with only the yellow corners and iOS's pill added. The smallest change, and no
+          counter: the sign still floats.</p>
+        <a class="full" href="scan-C.png"><img src="scan-C.png" alt="Option C: the demo's existing flat sign with yellow corners around its code and an iOS-style link pill."></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Change two</p>
+      <h2>Staff scan it with the shop's own phone</h2>
+      <p class="ask">Today the till's camera is on screen for 0.8 s, most of it while the staff phone is still
+        sliding in, so the scan never reads. The video holds the camera until the corners close on the card.</p>
+    </div>
+    <div class="now">
+      <a class="full" href="till-now.png"><figure><img src="till-now.png" alt="The demo today: a white card with a code in the till's dark camera, with static white corners."></figure></a>
+      <div class="why">
+        <p class="eyebrow">Now</p>
+        <p class="lede">A white card in the dark and four white corners that never move. It isn't clear it is
+          the customer's phone being scanned.</p>
+      </div>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <div class="top"><span class="letter">A</span><h3>The video's scene</h3></div>
+        <p>The customer's phone held up with their own card on it, and the till's corners closing on the code
+          and turning yellow, as the sign's did.</p>
+        <a class="full" href="till-A.png"><img src="till-A.png" alt="Option A: the till's camera showing the customer's phone held up with their Wallet card, yellow corners tight on the card's code."></a>
+        <p class="pick">My pick</p>
+      </div>
+      <div class="opt">
+        <div class="top"><span class="letter">B</span><h3>The card fills the view</h3></div>
+        <p>The same lock-on with the phone's body gone, so the card is twice the size. Bigger, but it stops
+          saying <i>their phone</i>.</p>
+        <a class="full" href="till-B.png"><img src="till-B.png" alt="Option B: the same scan with the phone body removed, the Wallet card filling the till's camera view."></a>
+      </div>
+      <div class="opt">
+        <div class="top"><span class="letter">C</span><h3>Today's card, locked on</h3></div>
+        <p>Today's card, with only the corners closing in and turning yellow. The smallest change, and it
+          still reads as scanning a bit of paper.</p>
+        <a class="full" href="till-C.png"><img src="till-C.png" alt="Option C: the demo's existing white card in the till camera, with yellow corners closed tight on it."></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Change three</p>
+      <h2>The week, fast-forwarded</h2>
+      <p class="ask">The demo fills the card in visits of one, then two, then four. Four stamps landing at
+        once reads as a jump rather than a week of coming back. The video lands them one by one instead.</p>
+    </div>
+    <div class="strip">
+      <div class="run">
+        <p class="eyebrow">Now · a visit, then four at once</p>
+        <div class="frames">
+          <figure><a class="full" href="week-m-now1.png"><img src="week-m-now1.png" alt="The card at three of eight stamps."></a><figcaption>Before: 3 of 8</figcaption></figure>
+          <figure><a class="full" href="week-m-now2.png"><img src="week-m-now2.png" alt="The card jumping to seven of eight as four stamps land together."></a><figcaption>The +4 lands</figcaption></figure>
+        </div>
+      </div>
+      <div class="run">
+        <p class="eyebrow">The week · a stamp every fifth of a second</p>
+        <div class="frames">
+          <figure><a class="full" href="week-m-a1.png"><img src="week-m-a1.png" alt="Tuesday: the card at two of eight."></a><figcaption>Tue</figcaption></figure>
+          <figure><a class="full" href="week-m-a2.png"><img src="week-m-a2.png" alt="Thursday: the card at six of eight."></a><figcaption>Thu</figcaption></figure>
+          <figure><a class="full" href="week-m-a3.png"><img src="week-m-a3.png" alt="Friday: the card full at eight of eight and lit, a free coffee ready."></a><figcaption>Fri</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="head" style="border:0;padding-top:4px">
+      <h3>So where does the day show?</h3>
+      <p class="ask">That is the part to pick. The landing is the same in all three.</p>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <div class="top"><span class="letter">A</span><h3>A day under the phone</h3></div>
+        <p>A small pill below the phone ticking Tue, Wed, Thu, Fri, filling in the shop's colour as the card
+          lights. The video's own.</p>
+        <a class="full" href="week-A.png"><img src="week-A.png" alt="Option A: the card at six of eight with a teal outlined pill reading THU under the phone."></a>
+        <p class="pick">My pick</p>
+      </div>
+      <div class="opt">
+        <div class="top"><span class="letter">B</span><h3>The day on the note</h3></div>
+        <p>The day joins the lock-screen note the demo already shows: <i>Thu · 6 of 8 stamps</i>. Nothing new
+          on the page, but it is small.</p>
+        <a class="full" href="week-B.png"><img src="week-B.png" alt="Option B: the same card with the lock-screen note reading Thu, six of eight stamps."></a>
+      </div>
+      <div class="opt">
+        <div class="top"><span class="letter">C</span><h3>No day at all</h3></div>
+        <p>Just the landing, and the speed says the week. Honest, and it leaves <i>Regular by Friday</i>
+          with nothing to point at.</p>
+        <a class="full" href="week-C.png"><img src="week-C.png" alt="Option C: the same card with no day word anywhere."></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="after">
+    <h2>What a pick doesn't settle</h2>
+    <ul>
+      <li><b>The loop gets longer.</b> Holding the till's camera needs about 1.2 s against 0.8 s today, and the
+        week about 1.7 s. The demo loops, so a visitor waits longer to see it come round.</li>
+      <li><b>A tap still has to skip.</b> Every beat sets everything it shows, so a tap can cut it short. The
+        week's stamps land on CSS delays, which a tap would have to clear.</li>
+      <li><b>The video has to come back in step.</b> Once the demo does these itself, the feed cut's overlays
+        are drawing over something already there, and PR #161 gets re-rendered.</li>
+      <li><b>The demo's dots sit over the Camera chrome</b> in A. They're the demo's progress dots, not the
+        Camera's, and they read oddly there.</li>
+    </ul>
+    <div class="reply">
+      <p class="eyebrow">To reply</p>
+      <p>Three letters is enough — "B, A, A" — or "none" for any change you'd rather leave alone.
+        Then it gets built on a branch, played on your phone, and reviewed before anything goes live.</p>
+    </div>
+  </div>
+</div>
