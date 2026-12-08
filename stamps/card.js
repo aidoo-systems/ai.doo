@@ -139,7 +139,8 @@
   // through the Camera app, the page, Wallet, one visit at the till (its camera held on the
   // customer's card until it locks), that stamp landing, then the rest of the week fast-forwarded
   // and the card full, the reward given and the card starting again. `cap` is the caption each
-  // beat shows; the till's times are ms into its beat. scripts/promo-video/stamps.html copies it.
+  // beat shows; the till's times are ms into its beat. The feed cut (PR #161) copies this loop
+  // when it is next re-rendered.
   function loop(need) {
     return [
       { name: "scan", cap: 0, ms: 2800 },

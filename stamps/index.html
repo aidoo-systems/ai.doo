@@ -58,7 +58,7 @@
     /* The week's day, under the phone, filled in the shop's colour once the card is full */
     .day{position:absolute;left:0;right:0;bottom:2px;width:max-content;margin:auto;padding:4px 11px;border:1.5px solid var(--dayInk);border-radius:999px;font-size:13px;font-weight:700;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--dayInk);opacity:0;transition:opacity .25s}
     .day.show{opacity:1}
-    .day.done{background:var(--brand);color:var(--brandInk)}
+    .day.done{background:var(--brand);color:var(--dayDoneInk)}
     .day.pop{animation:pop .18s ease-out}
     @keyframes pop{from{transform:scale(1.18)}}
     .caption{text-align:center;font-weight:800;font-size:19px;letter-spacing:-.01em;min-height:29px;margin:14px 16px 0}
@@ -339,7 +339,7 @@
 
   <div class="bar" id="bar" aria-hidden="true"><span id="barText">Want this for your shop?</span><a class="mail" tabindex="-1" href="mailto:hello@aidoo.biz">Email us</a></div>
 
-  <script src="card.js?v=8"></script>
+  <script src="card.js?v=9"></script>
   <script src="printed.js?v=1"></script>
   <script>
     (function () {
@@ -356,8 +356,13 @@
 
       document.documentElement.style.setProperty("--brand", S.color);
       document.documentElement.style.setProperty("--brandInk", S.fg);
-      // the week's day sits on the page's cream: a pale shop colour won't read there, so it takes the ink
-      document.documentElement.style.setProperty("--dayInk", S.ink === "#ffffff" ? S.color : "var(--ink)");
+      // The week's day sits on the page's cream in the shop's colour, or the page's ink if that colour
+      // won't read there at the pill's 13px (4.5:1). Full, it's filled with the shop's colour: its
+      // writing is the card's if that reads at 4.5:1, else black or white, whichever reads better.
+      var CREAM = "#f7f4ef", C = StampCard.contrast;
+      document.documentElement.style.setProperty("--dayInk", C(S.color, CREAM) >= 4.5 ? S.color : "var(--ink)");
+      document.documentElement.style.setProperty("--dayDoneInk", C(S.fg, S.color) >= 4.5 ? S.fg :
+        C("#ffffff", S.color) >= C("#000000", S.color) ? "#ffffff" : "#000000");
       document.title = (S.shop ? S.shop + " stamp card" : "Stamp cards") + " | ai.doo";
       $("headline").textContent = "Buy " + NEED + ", get a " + REWARD;
       all(".shopname", function (e) { e.textContent = SHOP; });
@@ -473,7 +478,7 @@
           count.lastChild.className = "n";
           count.lastChild.innerHTML = '<span class="ghost"></span><span class="now"></span>';
           count.lastChild.firstChild.textContent = NEED + " of " + NEED;
-          count.lastChild.lastChild.textContent = (week ? popFrom : card.count) + " of " + NEED;
+          count.lastChild.lastChild.textContent = (landing ? popFrom : card.count) + " of " + NEED;
           top.appendChild(count);
 
           var st = document.createElement("div");
@@ -500,7 +505,7 @@
           codeBox.appendChild(document.createTextNode(code));
           drawQr(codeBox.firstChild, code);
           pass.appendChild(top); pass.appendChild(st);
-          pass.appendChild(field("pass-field", "Reward", rewardText(week ? popFrom : card.count)));
+          pass.appendChild(field("pass-field", "Reward", rewardText(landing ? popFrom : card.count)));
           pass.appendChild(codeBox);
         });
         if (full && !week) all(".strip .lit", function (e) { e.classList.add("on"); });
@@ -597,17 +602,14 @@
         held.style.top = cam.clientHeight / 2 - held.qy + "px";
         held.style.transformOrigin = held.qx + "px " + held.qy + "px";
       }
-      // u: seconds into the till's beat. The phone comes up into view in its first 0.75 s; the
-      // corners close on its code from 0.6 and turn yellow, and hold until the sheet.
+      // u: seconds into the till's beat. The phone comes up into view in its first 0.75 s and is
+      // held there until the sheet. The corners stay as the live scanner's are: white and still.
       function aimStaff(u) {
         if (!held) return;
-        var a = out3(u / 0.75), k = out3((u - 0.6) / 0.18), s = 0.62, cam = held.cam, aim = cam.querySelector(".aim");
+        var a = out3(u / 0.75);
         held.style.transform = "translate(" + ((1 - a) * -22 + 1.5 * Math.sin(u * 2.4)) + "px," + ((1 - a) * 40 + Math.sin(u * 3.1)) + "px) " +
-          "rotate(" + (-11 + 7 * a) + "deg) scale(" + s + ")";
+          "rotate(" + (-11 + 7 * a) + "deg) scale(.62)";
         held.style.filter = "blur(" + 1.2 * (1 - a) + "px)";
-        var wide = cam.clientWidth * 0.66, tight = held.qw * s + 22;
-        aim.style.width = wide + (tight - wide) * k + "px";
-        aim.style.setProperty("--c", "rgba(255," + Math.round(255 - 41 * k) + "," + Math.round(255 - 245 * k) + "," + (0.87 + 0.13 * k) + ")");
       }
 
       // The week's day under the phone
@@ -620,6 +622,12 @@
 
       // u: seconds into the week. Each stamp lands, the count, the reward line, the lock-screen
       // note and the day keep up with it, and the card lights after the last (card.js's weekAt).
+      // The pass's count and reward line, as `n` stamps
+      function counted(n) {
+        all(".passview .pass-count .now", function (e) { e.textContent = n + " of " + NEED; });
+        all(".passview .pass-field span", function (e) { e.textContent = rewardText(n); });
+      }
+
       function weekAt(u) {
         var w = StampCard.weekAt(NEED, u);
         all(".passview .strip", function (st) {
@@ -627,11 +635,12 @@
           for (var i = 0; i < w.landed && i < lands.length; i++) lands[i].classList.remove("wait");
         });
         if (w.lit) all(".passview .lit.week", function (e) { e.classList.add("on"); });
-        all(".passview .pass-count .now", function (e) { e.textContent = w.count + " of " + NEED; });
-        all(".passview .pass-field span", function (e) { e.textContent = rewardText(w.count); });
+        counted(w.count);
         $("noteText").textContent = w.count + " of " + NEED + " stamps";
         day(w.day, w.count === NEED);
       }
+
+      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       var CAPTIONS = [
         "Customers scan the sign by your till",
@@ -675,8 +684,13 @@
             card.stamp(1);
             staff(false);
             renderPasses(0);
-            // The pass's own change message, as the live Apple pass sends it: "1 of 8 stamps"
-            later(200, function () { note(card.count + " of " + NEED + " stamps"); });
+            // As the stamp lands (its CSS delay, .25 s), the count and the pass's own change message,
+            // as the live Apple pass sends it: "1 of 8 stamps". On the beat's clock, so a pause
+            // holds all three together.
+            later(still ? 0 : 250, function () {
+              counted(card.count);
+              note(card.count + " of " + NEED + " stamps");
+            });
           },
           week: function () {
             // The rest of the week, fast-forwarded: the first stamp's note stays up and counts
@@ -701,7 +715,7 @@
             later(400, sheet);
             later(1000, function () { press($("tGive")); });
             later(1250, function () { done("Free item given", "0 of " + NEED + " now", false); });
-            // the till already has the card in view: its corners close straight away
+            // the card comes up into the till's view a little quicker this time
             return function (u) { aimStaff(u + 0.6); };
           },
           again: function () {
@@ -712,20 +726,28 @@
           },
         };
         return StampCard.loop(NEED).map(function (b) {
-          return { cap: b.cap, ms: b.ms, run: function () { return run[b.name](b); } };
+          // Reduced motion: the week is its end, the full card, so it needn't stand for its time
+          return { cap: b.cap, ms: still && b.name === "week" ? 300 : b.ms, run: function () { return run[b.name](b); } };
         });
       }
 
       var beats, at = -1, next = null, smalls = [], paused = false, loops = 0;
-      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       // A beat's motion runs on its own clock, which stands still while paused or hidden, so the
       // motion holds where it is with the beat's timed moves. Reduced motion: the end pose only.
       var anim = null, animT = 0, lastFrame = 0, ticking = false;
+      // Paused or hidden, the frames stop, and Play (or a tap) starts them again.
       function frame(now) {
-        if (!anim) { ticking = false; return; }
-        if (!paused && !document.hidden) { animT += Math.max(0, Math.min(now - lastFrame, 100)) / 1000; anim(animT); }
+        if (!anim || paused || document.hidden) { ticking = false; return; }
+        animT += Math.max(0, Math.min(now - lastFrame, 100)) / 1000;
+        anim(animT);
         lastFrame = now;
+        requestAnimationFrame(frame);
+      }
+      function tick() {
+        if (!anim || ticking) return;
+        lastFrame = performance.now();
+        ticking = true;
         requestAnimationFrame(frame);
       }
       function animate(fn) {
@@ -734,8 +756,7 @@
         if (still) { fn(60); return; }
         fn(0);
         anim = fn;
-        lastFrame = performance.now();
-        if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+        if (!paused && !document.hidden) tick();
       }
 
       // Timed moves (the beat's end and its small moves) keep their time left, so Pause, or
@@ -750,9 +771,15 @@
       function resume(t) {
         if (t && t.left !== undefined) { var ms = t.left; delete t.left; arm(t, ms); }
       }
-      function later(ms, fn) { var t = { fn: fn }; smalls.push(t); arm(t, ms); }
+      // A beat shown while paused (a tap) holds its small moves from the start, as it does its end.
+      function later(ms, fn) {
+        var t = { fn: fn };
+        smalls.push(t);
+        if (paused) t.left = ms;
+        else arm(t, ms);
+      }
       function stop() { hold(next); smalls.forEach(hold); }
-      function start() { resume(next); smalls.forEach(resume); }
+      function start() { resume(next); smalls.forEach(resume); tick(); }
 
       function clearAll() {
         if (next) clearTimeout(next.id);

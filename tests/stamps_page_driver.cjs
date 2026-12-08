@@ -245,10 +245,13 @@ function look(label) {
     seen: $("vCamera").classList.contains("seen"),
     held: held ? { transform: held.style.transform || "", count: (held.querySelector(".pass-count .now") || {}).textContent || null } : null,
     aimColour: (body.querySelector("#tCam .aim").style.props["--c"]) || null,
+    aimWidth: body.querySelector("#tCam .aim").style.width || null,
+    frames: frames.length,
     pause: $("pause").textContent,
     paused: $("stage").classList.contains("paused"),
     bar: $("bar").classList.contains("show"),
     dayInk: document.documentElement.style.props["--dayInk"],
+    dayDoneInk: document.documentElement.style.props["--dayDoneInk"],
   };
 }
 

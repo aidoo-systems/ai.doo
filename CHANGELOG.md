@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- **The stamp card demo plays like the video** (P2.1r, D-048): the sign is scanned through the Camera app on the counter, the till's camera holds on the customer's own card until its corners lock, and after one visit the week fast-forwards, the stamps landing one by one as a day under the phone ticks Tue to Fri. A tap still skips ahead, and Pause holds the week
+- **The stamp card demo plays like the video** (P2.1r, D-048): the sign is scanned through the Camera app on the counter, the till's camera holds on the customer's own card until the stamp sheet comes up, and after one visit the week fast-forwards, the stamps landing one by one as a day under the phone ticks Tue to Fri. A tap still skips ahead, and Pause holds the week
 - **Pomodorable's new look**: its homepage card shows the app's new art, with the tomato drawn as a round, soft character
 - **The café looks like a café** (P2.1h, D-034): every coffee stands on a cream saucer and steams once poured; the cappuccinos have a glass handle and cocoa dusted on the foam. A skin can now give a serve a handle and steam, a saucer wider than the glass, and a fine dust finish
 - **The pub and the café change drinks each round** (P2.0v): the pub pours a lager, an ale and a cider; the café a flat white, a latte and a cappuccino, each in its own colour and with its own head or foam
