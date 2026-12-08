@@ -402,3 +402,103 @@ def test_get_stuffed_stamps_with_a_flame():
     assert settings["stamps"] == 5
     assert settings["color"] == "#000000"
     assert settings["fg"] == "#7b7fe0"
+
+
+# --- the loop: the feed cut's three scenes (P2.1r, D-048) -------------------------
+
+
+def _script():
+    return _text("stamps/index.html").split("<script>")[-1]
+
+
+def _camera():
+    html = _text("stamps/index.html")
+    start = html.index('id="vCamera"')
+    return html[start : html.index('id="vPage"', start)]
+
+
+def test_the_loop_is_a_scan_one_visit_then_the_week():
+    # The owner's picks B, A, A (2026-12-08): the sign scanned, one visit at the till, then the
+    # week fast-forwarded, in place of visits of 1, 2 and 4
+    loop = run()["loop"]
+    assert [b["name"] for b in loop] == [
+        "scan",
+        "page",
+        "wallet",
+        "till",
+        "stamp",
+        "week",
+        "full",
+        "give",
+        "again",
+    ]
+    assert [b["cap"] for b in loop] == [0, 1, 1, 2, 3, 3, 4, 4, 4]
+    till = loop[3]
+    # the till's camera is held on the customer's card about 1.2 s before the sheet (0.8 s before)
+    assert till["held"] >= 1200
+    assert till["held"] < till["tap"] < till["done"] < till["ms"]
+    for beat in loop:
+        assert 1000 <= beat["ms"] <= 3500, beat
+
+
+@pytest.mark.parametrize("stamps", list(range(4, 13)))
+def test_the_week_lands_the_stamps_one_by_one_tue_to_fri(stamps):
+    out = run({"stamps": str(stamps)})
+    week, loop = out["week"], out["loop"]
+    assert week[0] == {
+        "count": 1,
+        "day": "",
+        "landed": 0,
+        "lit": False,
+    }  # the visit's one stamp
+    counts = [w["count"] for w in week]
+    assert all(0 <= b - a <= 1 for a, b in zip(counts, counts[1:])), counts
+    assert counts[-1] == stamps
+    days = [w["day"] for w in week if w["day"]]
+    order = ["Tue", "Wed", "Thu", "Fri"]
+    assert days[0] == "Tue" and days[-1] == "Fri"
+    assert [order.index(d) for d in days] == sorted(order.index(d) for d in days)
+    # the card lights after the last stamp, and the beat waits for the light (0.45 s)
+    lit_at = next(i for i, w in enumerate(week) if w["lit"]) * 0.05
+    last_at = next(i for i, w in enumerate(week) if w["count"] == stamps) * 0.05
+    assert lit_at > last_at
+    assert loop[5]["ms"] >= (lit_at + 0.45) * 1000
+    # about 1.7 s for the plain card's week
+    if stamps == 8:
+        assert 1.5 <= lit_at <= 1.9
+
+
+def test_the_scan_is_the_counter_scene_cropped_closer():
+    # B: the video's counter scene, with the Camera app's shutter and modes row gone. The crop
+    # is the demo's own: the video keeps its full chrome
+    camera = _camera()
+    for part in ('class="fc"', 'class="counter"', 'class="brk"', 'id="pill"'):
+        assert part in camera, part
+    for chrome in ("shut", "modes", "PHOTO", "zoom"):
+        assert chrome not in camera, chrome
+    html = _text("stamps/index.html")
+    assert "url('/fonts/bricolage-grotesque-latin.woff2')" in html
+    # the demo's dots read as Camera chrome over the viewfinder, so they wait for the page
+    assert '$("dots").hidden = id === "vCamera"' in _script()
+
+
+def test_the_till_holds_up_the_customers_own_card():
+    # A: the customer's phone held up with their Wallet pass; the corners close and turn yellow
+    html = _text("stamps/index.html")
+    assert 'class="seen"' not in html and "cardqr" not in html
+    script = _script()
+    assert "function holdUp()" in script and '"#vWallet .pass"' in script
+    assert "function aimStaff(u)" in script
+
+
+def test_the_week_runs_on_the_beat_clock_so_a_tap_or_pause_stops_it():
+    # Every stamp of the week lands on the beat's own clock, never a CSS delay, so a tap moves
+    # on to a whole card and Pause holds the week where it is
+    script = _script()
+    assert "transitionDelay" not in script
+    assert "StampCard.weekAt(" in script and "StampCard.loop(" in script
+    html = _text("stamps/index.html")
+    assert ".stage.paused *{animation-play-state:paused" in html
+    assert 'id="day"' in html
+    # the page's scripts are versioned so phones fetch the new loop
+    assert 'src="card.js?v=8"' in html
