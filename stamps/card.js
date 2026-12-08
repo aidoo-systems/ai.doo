@@ -135,6 +135,51 @@
     return card;
   }
 
+  // The demo's loop, one beat at a time (the owner's picks of 2026-12-08, D-048): the sign scanned
+  // through the Camera app, the page, Wallet, one visit at the till (its camera held on the
+  // customer's card until it locks), that stamp landing, then the rest of the week fast-forwarded
+  // and the card full, the reward given and the card starting again. `cap` is the caption each
+  // beat shows; the till's times are ms into its beat. The feed cut (PR #161) copies this loop
+  // when it is next re-rendered.
+  function loop(need) {
+    return [
+      { name: "scan", cap: 0, ms: 2800 },
+      { name: "page", cap: 1, ms: 1700 },
+      { name: "wallet", cap: 1, ms: 1900 },
+      { name: "till", cap: 2, ms: 2600, held: 1200, tap: 1750, done: 2050 },
+      { name: "stamp", cap: 3, ms: 2200 },
+      { name: "week", cap: 3, ms: Math.round((week(need).lit + 0.75) * 1000) },
+      { name: "full", cap: 4, ms: 1800 },
+      { name: "give", cap: 4, ms: 2000 },
+      { name: "again", cap: 4, ms: 3200 },
+    ];
+  }
+
+  // The week, fast-forwarded: stamps 2 to `need` land `gap` seconds apart from `first`, and the
+  // card lights once the last has settled. A stamp counts once its press is home, 0.15 s in.
+  var DAYS = ["Tue", "Wed", "Thu", "Fri"];
+  function week(need) {
+    var lands = [], first = 0.2, gap = 0.2;
+    for (var i = 0; i < need - 1; i++) lands.push(first + gap * i);
+    return { lands: lands, lit: lands[lands.length - 1] + 0.3 };
+  }
+  // Where the week stands `u` seconds into its beat: the count, the day under the phone (Tue for
+  // the second stamp, Fri for the last), how many stamps have started to land, and the light.
+  function weekAt(need, u) {
+    var w = week(need), landed = 0, count = 1;
+    w.lands.forEach(function (t) {
+      if (u >= t) landed += 1;
+      if (u >= t + 0.15) count += 1;
+    });
+    var m = w.lands.length;
+    return {
+      count: count,
+      day: count > 1 ? DAYS[Math.floor(((count - 2) * 3) / (m - 1))] : "",
+      landed: landed,
+      lit: u >= w.lit,
+    };
+  }
+
   return {
     ICONS: ICONS,
     LOGOS: LOGOS,
@@ -147,5 +192,8 @@
     possessive: possessive,
     cardCode: cardCode,
     createCard: createCard,
+    loop: loop,
+    week: week,
+    weekAt: weekAt,
   };
 });

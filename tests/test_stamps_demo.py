@@ -402,3 +402,475 @@ def test_get_stuffed_stamps_with_a_flame():
     assert settings["stamps"] == 5
     assert settings["color"] == "#000000"
     assert settings["fg"] == "#7b7fe0"
+
+
+# --- the loop: the feed cut's three scenes (P2.1r, D-048) -------------------------
+
+
+def _script():
+    return _text("stamps/index.html").split("<script>")[-1]
+
+
+def _camera():
+    html = _text("stamps/index.html")
+    start = html.index('id="vCamera"')
+    return html[start : html.index('id="vPage"', start)]
+
+
+def test_the_loop_is_a_scan_one_visit_then_the_week():
+    # The owner's picks B, A, A (2026-12-08): the sign scanned, one visit at the till, then the
+    # week fast-forwarded, in place of visits of 1, 2 and 4
+    loop = run()["loop"]
+    assert [b["name"] for b in loop] == [
+        "scan",
+        "page",
+        "wallet",
+        "till",
+        "stamp",
+        "week",
+        "full",
+        "give",
+        "again",
+    ]
+    assert [b["cap"] for b in loop] == [0, 1, 1, 2, 3, 3, 4, 4, 4]
+    till = loop[3]
+    # the till's camera is held on the customer's card about 1.2 s before the sheet (0.8 s before)
+    assert till["held"] >= 1200
+    assert till["held"] < till["tap"] < till["done"] < till["ms"]
+    for beat in loop:
+        assert 1000 <= beat["ms"] <= 3500, beat
+
+
+@pytest.mark.parametrize("stamps", list(range(4, 13)))
+def test_the_week_lands_the_stamps_one_by_one_tue_to_fri(stamps):
+    out = run({"stamps": str(stamps)})
+    week, loop = out["week"], out["loop"]
+    assert week[0] == {
+        "count": 1,
+        "day": "",
+        "landed": 0,
+        "lit": False,
+    }  # the visit's one stamp
+    counts = [w["count"] for w in week]
+    assert all(0 <= b - a <= 1 for a, b in zip(counts, counts[1:])), counts
+    assert counts[-1] == stamps
+    days = [w["day"] for w in week if w["day"]]
+    order = ["Tue", "Wed", "Thu", "Fri"]
+    assert days[0] == "Tue" and days[-1] == "Fri"
+    assert [order.index(d) for d in days] == sorted(order.index(d) for d in days)
+    # the card lights after the last stamp, and the beat waits for the light (0.45 s)
+    lit_at = next(i for i, w in enumerate(week) if w["lit"]) * 0.05
+    last_at = next(i for i, w in enumerate(week) if w["count"] == stamps) * 0.05
+    assert lit_at > last_at
+    assert loop[5]["ms"] >= (lit_at + 0.45) * 1000
+    # about 1.7 s for the plain card's week
+    if stamps == 8:
+        assert 1.5 <= lit_at <= 1.9
+
+
+def test_the_scan_is_the_counter_scene_cropped_closer():
+    # B: the video's counter scene, with the Camera app's shutter and modes row gone. The crop
+    # is the demo's own: the video keeps its full chrome
+    camera = _camera()
+    for part in ('class="fc"', 'class="counter"', 'class="brk"', 'id="pill"'):
+        assert part in camera, part
+    for chrome in ("shut", "modes", "PHOTO", "zoom"):
+        assert chrome not in camera, chrome
+    html = _text("stamps/index.html")
+    assert "url('/fonts/bricolage-grotesque-latin.woff2')" in html
+    # the demo's dots read as Camera chrome over the viewfinder, so they wait for the page
+    assert '$("dots").hidden = id === "vCamera"' in _script()
+
+
+def test_the_till_holds_up_the_customers_own_card():
+    # A: the customer's phone held up with their Wallet pass, under the live scanner's still white corners
+    html = _text("stamps/index.html")
+    assert 'class="seen"' not in html and "cardqr" not in html
+    script = _script()
+    assert "function holdUp()" in script and '"#vWallet .pass"' in script
+    assert "function aimStaff(u)" in script
+
+
+def test_the_week_runs_on_the_beat_clock_so_a_tap_or_pause_stops_it():
+    # Every stamp of the week lands on the beat's own clock, never a CSS delay, so a tap moves
+    # on to a whole card and Pause holds the week where it is
+    script = _script()
+    assert "transitionDelay" not in script
+    assert "StampCard.weekAt(" in script and "StampCard.loop(" in script
+    html = _text("stamps/index.html")
+    # Pause holds a landing stamp mid-press, and nothing else: a view's own entrance held at its
+    # first frame would leave a tap while paused on a blank screen
+    assert ".stage.paused .strip .land{animation-play-state:paused}" in html
+    assert ".stage.paused *" not in html
+    assert 'id="day"' in html
+    # the page's scripts are versioned so phones fetch the new loop
+    assert 'src="card.js?v=9"' in html
+
+
+# --- the page's loop, run on a stand-in page (tests/stamps_page_driver.cjs) --------------------
+
+PAGE_DRIVER = REPO_ROOT / "tests" / "stamps_page_driver.cjs"
+# beat starts for the plain card (8 stamps): scan 0, page 2.8, wallet 4.5, till 6.4, stamp 9.0,
+# week 11.2 (2.45 s), full 13.65, give 15.45, again 17.45, and round again at 20.65
+TILL, STAMP, WEEK, FULL, GIVE, AGAIN, ROUND = (
+    6400,
+    9000,
+    11200,
+    13650,
+    15450,
+    17450,
+    20650,
+)
+
+
+def page(steps, query=None, still=False):
+    node = shutil.which("node")
+    assert node, "Node.js is needed to run the stamps page in the tests"
+    done = subprocess.run(
+        [
+            node,
+            str(PAGE_DRIVER),
+            json.dumps(query or {}),
+            json.dumps(steps),
+            json.dumps({"still": still}),
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    return {look["label"]: look for look in json.loads(done.stdout)["looks"]}
+
+
+def test_the_page_plays_the_three_scenes_in_order():
+    seen = page(
+        [
+            ["tick", 1000],
+            ["look", "scan"],
+            ["tick", TILL + 300 - 1000],
+            ["look", "till aiming"],
+            ["tick", 1300],
+            ["look", "till held"],
+            ["tick", 600],
+            ["look", "till done"],
+            ["tick", WEEK + 1000 - (TILL + 2200)],
+            ["look", "week"],
+            ["tick", FULL + 100 - (WEEK + 1000)],
+            ["look", "full"],
+            ["tick", GIVE + 1500 - (FULL + 100)],
+            ["look", "given"],
+        ]
+    )
+    scan = seen["scan"]
+    assert (scan["view"], scan["dots"], scan["cap"]) == ("vCamera", False, 0)
+    # the till: the customer's own card, as it is now, held up. The corners are the live
+    # scanner's (loyalty's scan.html): white and still, so the page never sets them
+    aiming, held, done = seen["till aiming"], seen["till held"], seen["till done"]
+    assert (
+        aiming["staffIn"]
+        and aiming["till"] == "tCam"
+        and aiming["held"]["count"] == "0 of 8"
+    )
+    for look in (aiming, held, done):
+        assert look["aimColour"] is None and look["aimWidth"] is None
+    assert held["till"] == "tSheet"
+    assert done["till"] == "tDone" and done["tBig"] == "★ 1 of 8"
+    week = seen["week"]
+    assert week["note"] == week["count"] + " stamps" and week["count"] not in (
+        "1 of 8",
+        "8 of 8",
+    )
+    assert week["day"] in ("Tue", "Wed", "Thu", "Fri") and not week["dayDone"]
+    full = seen["full"]
+    assert (full["count"], full["note"], full["day"], full["dayDone"]) == (
+        "8 of 8",
+        "8 of 8 stamps",
+        "Fri",
+        True,
+    )
+    assert full["lit"] == 1 and full["waiting"] == 0
+    # the reward is given from the customer's full card, held up to the till
+    given = seen["given"]
+    assert given["held"]["count"] == "8 of 8" and given["tBig"] == "Free item given"
+
+
+def test_a_tap_in_the_week_moves_on_to_the_whole_card():
+    seen = page(
+        [
+            ["tick", WEEK + 300],
+            ["look", "mid"],
+            ["tap"],
+            ["look", "after"],
+            ["tick", 3000],
+            ["look", "later"],
+        ]
+    )
+    assert seen["mid"]["waiting"] > 0
+    after = seen["after"]
+    assert (after["cap"], after["count"], after["day"], after["dayDone"]) == (
+        4,
+        "8 of 8",
+        "Fri",
+        True,
+    )
+    assert after["waiting"] == 0 and after["lit"] == 1
+    # nothing left over from the week lands on the card after the tap
+    assert seen["later"]["count"] == "8 of 8"
+
+
+def test_pause_holds_the_week_where_it_is_and_play_carries_on():
+    seen = page(
+        [
+            ["tick", WEEK + 700],
+            ["pause"],
+            ["look", "paused"],
+            ["tick", 5000],
+            ["look", "still paused"],
+            ["pause"],
+            ["tick", 3000],
+            ["look", "played"],
+        ]
+    )
+    paused, still_paused = seen["paused"], seen["still paused"]
+    assert paused["cap"] == still_paused["cap"] == 3
+    for key in ("count", "day", "note", "waiting", "lit"):
+        assert paused[key] == still_paused[key], key
+    assert paused["count"] != "8 of 8"
+    assert seen["played"]["count"] == "8 of 8" and seen["played"]["pause"] == "Pause"
+
+
+def test_a_hidden_tab_holds_the_till_and_a_paused_one_stays_paused():
+    seen = page(
+        [
+            ["tick", TILL + 400],
+            ["hide"],
+            ["look", "hidden"],
+            ["tick", 4000],
+            ["look", "still hidden"],
+            ["show"],
+            ["tick", 1000],
+            ["look", "shown"],
+            ["pause"],
+            ["hide"],
+            ["show"],
+            ["look", "paused"],
+            ["tick", 5000],
+            ["look", "still paused"],
+        ]
+    )
+    hidden, still_hidden = seen["hidden"], seen["still hidden"]
+    assert hidden["till"] == still_hidden["till"] == "tCam"
+    assert hidden["held"]["transform"] == still_hidden["held"]["transform"]
+    assert seen["shown"]["till"] == "tSheet"
+    assert seen["paused"]["paused"]
+    assert seen["paused"]["till"] == seen["still paused"]["till"]
+    assert seen["paused"]["cap"] == seen["still paused"]["cap"]
+
+
+def test_a_tap_while_paused_shows_the_next_beat_and_holds_it():
+    # Paused, a tap moves on one beat: the beat sets everything it shows, then holds. Its timed
+    # moves (the till's sheet at 1.2 s, the +1 at 2.05 s) wait for Play like the beat's end does.
+    seen = page(
+        [
+            ["tick", TILL - 500],
+            ["pause"],
+            ["tap"],
+            ["look", "tapped"],
+            ["tick", 3000],
+            ["look", "paused"],
+            ["pause"],
+            ["tick", 1300],
+            ["look", "played"],
+        ]
+    )
+    tapped, paused = seen["tapped"], seen["paused"]
+    assert tapped["cap"] == 2 and tapped["staffIn"] and tapped["till"] == "tCam"
+    assert paused["cap"] == 2
+    assert paused["till"] == "tCam", "the till's sheet came up while paused"
+    assert paused["held"]["transform"] == tapped["held"]["transform"]
+    assert seen["played"]["till"] == "tSheet"
+
+
+def test_a_tap_while_paused_into_the_stamp_keeps_the_count_with_the_stamp():
+    # The landing stamp waits out its CSS delay while paused; the count, the reward line and the
+    # lock-screen note wait with it, and all three come on Play
+    seen = page(
+        [
+            ["tick", STAMP - 500],
+            ["pause"],
+            ["tap"],
+            ["look", "tapped"],
+            ["tick", 3000],
+            ["look", "paused"],
+            ["pause"],
+            ["tick", 400],
+            ["look", "played"],
+        ]
+    )
+    for label in ("tapped", "paused"):
+        look = seen[label]
+        assert look["cap"] in (3, "3") and look["landing"] == 1, label
+        assert look["count"] == "0 of 8" and look["note"] is None, label
+        assert look["reward"] == "8 more for a free coffee.", label
+    played = seen["played"]
+    assert played["count"] == "1 of 8" and played["note"] == "1 of 8 stamps"
+    assert played["reward"] == "7 more for a free coffee."
+
+
+def test_pausing_as_the_stamp_lands_holds_the_count_with_it():
+    seen = page([["tick", STAMP + 100], ["pause"], ["tick", 2000], ["look", "paused"]])
+    assert seen["paused"]["count"] == "0 of 8" and seen["paused"]["note"] is None
+
+
+def test_paused_the_page_asks_for_no_frames_and_play_starts_them():
+    seen = page(
+        [
+            ["tick", 300],
+            ["look", "running"],
+            ["pause"],
+            ["tick", 100],
+            ["look", "paused"],
+            ["pause"],
+            ["tick", TILL - 500 - 400],
+            ["pause"],
+            ["tap"],
+            ["tick", 100],
+            ["look", "tapped"],
+            ["pause"],
+            ["look", "played"],
+            ["tick", 100],
+            ["look", "playing"],
+        ]
+    )
+    assert seen["running"]["frames"] == 1
+    assert seen["paused"]["frames"] == 0 and seen["tapped"]["frames"] == 0
+    assert seen["played"]["frames"] == 1 and seen["playing"]["frames"] == 1
+
+
+def test_a_tap_at_the_till_cancels_its_moves():
+    seen = page(
+        [
+            ["tick", TILL + 500],
+            ["tap"],
+            ["look", "stamp"],
+            ["tick", 2000],
+            ["look", "later"],
+        ]
+    )
+    stamp, later = seen["stamp"], seen["later"]
+    assert stamp["cap"] == 3 and not stamp["staffIn"] and stamp["count"] == "0 of 8"
+    assert later["count"] == "1 of 8"
+    # the till's sheet and +1 were cancelled with its beat: the staff phone never says "1 of 8"
+    assert later["tBig"] == "" and later["till"] == "tCam"
+
+
+def test_reduced_motion_shows_each_beats_end_pose():
+    seen = page(
+        [
+            ["tick", TILL + 50],
+            ["look", "till"],
+            ["tick", WEEK + 50 - (TILL + 50)],
+            ["look", "week"],
+        ],
+        still=True,
+    )
+    assert seen["till"]["aimColour"] is None
+    week = seen["week"]
+    assert (
+        week["count"],
+        week["day"],
+        week["dayDone"],
+        week["waiting"],
+        week["lit"],
+    ) == ("8 of 8", "Fri", True, 0, 1)
+
+
+def test_reduced_motion_doesnt_hold_the_full_card_for_the_weeks_time():
+    # the week's beat is its end pose, so it stands for a moment, not the ~2.5 s of the motion
+    seen = page([["tick", WEEK + 400], ["look", "after"]], still=True)
+    assert seen["after"]["cap"] == "4" or seen["after"]["cap"] == 4
+    assert (
+        seen["after"]["count"] == "8 of 8" and seen["after"]["note"] == "8 of 8 stamps"
+    )
+
+
+@pytest.mark.parametrize("stamps", [4, 12])
+def test_the_loop_comes_round_to_a_fresh_card(stamps):
+    total = sum(b["ms"] for b in run({"stamps": str(stamps)})["loop"])
+    till = sum(b["ms"] for b in run({"stamps": str(stamps)})["loop"][:3])
+    week = sum(b["ms"] for b in run({"stamps": str(stamps)})["loop"][:6])
+    seen = page(
+        [
+            ["tick", week - 50],
+            ["look", "end of week"],
+            ["tick", total - week + 100],
+            ["look", "round"],
+            ["tick", till + 2200 - 100],
+            ["look", "till again"],
+        ],
+        {"stamps": str(stamps)},
+    )
+    assert seen["end of week"]["count"] == f"{stamps} of {stamps}"
+    assert seen["end of week"]["dayDone"]
+    rnd = seen["round"]
+    assert (
+        rnd["cap"] == 0
+        and rnd["view"] == "vCamera"
+        and rnd["count"] == f"0 of {stamps}"
+    )
+    assert rnd["bar"] and rnd["day"] is None and rnd["note"] is None
+    assert seen["till again"]["tBig"] == f"★ 1 of {stamps}"
+
+
+def _contrast(a, b):
+    def lum(c):
+        ch = [int(c[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        ch = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in ch]
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+@pytest.mark.parametrize(
+    "color",
+    ["1f4e5a", "d74000", "000000", "296260", "ffe066", "ffffff", "7f7f7f", "777777"],
+)
+def test_the_week_day_reads_on_the_page_in_any_shop_colour(color):
+    # D-048: the day sits on the page's cream in the shop's colour, or the page's ink if that won't read
+    html = _text("stamps/index.html")
+    root = re.search(r":root\{([^}]*)\}", html).group(1)
+    cream = re.search(r"--bg:(#[0-9a-f]{6})", root).group(1)
+    ink = re.search(r"--ink:(#[0-9a-f]{6})", root).group(1)
+    s = run({"shop": "x", "color": color})["settings"]
+    shown = page([["look", "x"]], {"shop": "x", "color": color})["x"]["dayInk"]
+    used = ink if shown == "var(--ink)" else shown
+    assert used in (s["color"], ink)
+    # the pill's words are 13px bold: normal text, so 4.5:1 (WCAG AA)
+    assert _contrast(used, cream) >= 4.5, (color, used)
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        {"color": "ffe066"},
+        {"color": "d74000"},
+        {"color": "7f7f7f"},
+        {"color": "ffffff"},
+        {"color": "1f4e5a", "fg": "4a8a99"},
+        {},
+    ],
+)
+def test_the_full_days_pill_reads_on_the_shops_colour(query):
+    # Full, the pill is filled with the shop's colour: its words read on that at 4.5:1, and a pale
+    # fill keeps the pill's outline, in a colour that reads on the cream
+    shown = page([["look", "x"]], {"shop": "x", **query})["x"]
+    s = run({"shop": "x", **query})["settings"]
+    assert _contrast(shown["dayDoneInk"], s["color"]) >= 4.5, (
+        query,
+        shown["dayDoneInk"],
+    )
+    html = _text("stamps/index.html")
+    assert ".day.done{background:var(--brand);color:var(--dayDoneInk)}" in html
+    assert "border:1.5px solid var(--dayInk)" in html

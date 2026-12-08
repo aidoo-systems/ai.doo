@@ -21,12 +21,14 @@
   <meta name="twitter:image" content="https://aidoo.biz/stamps/og.png?v=2">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
   <style>
-    /* The stamp card, playing itself in a loop on one phone: sign, page, Wallet, the staff
-       phone slides in and stamps, the stamp lands, full card, free item. A tap skips ahead.
+    /* The stamp card, playing itself in a loop on one phone: the sign scanned through the Camera
+       app, page, Wallet, the staff phone slides in and stamps, the stamp lands, the week
+       fast-forwarded, full card, free item. A tap skips ahead.
        Everything is simulated: nothing is stored or sent. The shop's name, icon, colour,
        reward and stamp count come from the link; card.js checks them. */
     :root{--bg:#f7f4ef;--panel:#fff;--ink:#1f1d1b;--muted:#6b655e;--line:#e6dfd6;--phone:#16161a;--ok:#1f8a4c;--full:#f2b01e;--brand:#2f6f5e;--brandInk:#fff;--k:.8}
     @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2')}
+    @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
     *{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%}
     body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -45,13 +47,20 @@
     .intro p{margin:0 auto;color:var(--muted);font-size:15px;line-height:1.4;max-width:30em;text-wrap:balance}
 
     /* One stage: the customer's phone, and the staff phone that slides in over it */
-    .stagewrap{overflow:hidden;padding:4px 0}
+    .stagewrap{overflow:hidden;padding:4px 0 34px;position:relative}
     .stage{position:relative;margin:0 auto;width:calc(300px*var(--k));height:calc(600px*var(--k));cursor:pointer}
     .device{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
     .device>.phone{transform:scale(var(--k));transform-origin:0 0}
     .stage.staffin .device.cust{transform:translateX(-12%) scale(.94)}
     .device.staff{transform:translateX(130%) rotate(6deg);opacity:0}
     .stage.staffin .device.staff{transform:translateX(14%) translateY(3%) rotate(2deg);opacity:1}
+    .stage.paused .strip .land{animation-play-state:paused}
+    /* The week's day, under the phone, filled in the shop's colour once the card is full */
+    .day{position:absolute;left:0;right:0;bottom:2px;width:max-content;margin:auto;padding:4px 11px;border:1.5px solid var(--dayInk);border-radius:999px;font-size:13px;font-weight:700;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--dayInk);opacity:0;transition:opacity .25s}
+    .day.show{opacity:1}
+    .day.done{background:var(--brand);color:var(--dayDoneInk)}
+    .day.pop{animation:pop .18s ease-out}
+    @keyframes pop{from{transform:scale(1.18)}}
     .caption{text-align:center;font-weight:800;font-size:19px;letter-spacing:-.01em;min-height:29px;margin:14px 16px 0}
     .caption span{display:inline-block;animation:enter .35s ease-out}
     /* cut 6's captions take two lines on a narrow phone: keep room for both, so nothing below moves */
@@ -73,14 +82,42 @@
     .press{animation:press .45s ease-out}
     @keyframes press{40%{transform:scale(.93);filter:brightness(.85)}}
 
-    /* The camera, pointed at the counter sign */
-    .camera{background:radial-gradient(120% 80% at 50% 40%,#5b4a3c,#1e1813);align-items:center;justify-content:center;gap:18px}
-    .sign{width:78%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.45);transform:rotate(-2deg);text-align:center;color:#111}
-    .sign-top{background:var(--brand);color:var(--brandInk);padding:10px 8px 8px;font-weight:800;font-size:15px;line-height:1.25}
-    .sign-top .icon{font-size:22px;display:block;width:30px;height:30px;margin:0 auto 3px;line-height:30px}
-    .sign svg{width:96px;height:96px;margin:10px auto 2px;display:block}
-    .sign small{display:block;padding:0 10px 12px;font-size:11px;line-height:1.35;color:#444}
-    .pill{border-radius:999px;background:#ffd60a;color:#111;font-weight:700;font-size:14px;padding:9px 16px;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+    /* The Camera app, pointed at the counter sign (the feed cut's scene, scripts/promo-video/stamps.html,
+       cropped closer: at phone size the Camera's shutter and modes row took a quarter of the screen
+       and the QR stopped reading, so the page leaves it out and the video keeps it, D-048) */
+    .camera{padding:0;background:#000}
+    .fc{position:absolute;left:0;top:0;width:232px;height:484px;transform:scale(1.1983);transform-origin:0 0;overflow:hidden}
+    .fc .sc{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#d9cbb6 0%,#c8b59c 45%,#b49d82 62%);transform:scale(1.46);transform-origin:50% 39%}
+    .fc .lt{position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 10%,rgba(255,240,215,.45),transparent 70%)}
+    .fc .shelf{position:absolute;left:-10%;right:-10%;top:17%;height:9px;background:#7a5a40;filter:blur(2.5px);box-shadow:0 6px 10px rgba(60,40,20,.25)}
+    .fc .jar{position:absolute;border-radius:6px 6px 4px 4px;filter:blur(3px)}
+    .fc .counter{position:absolute;left:0;right:0;top:56%;bottom:0;background:linear-gradient(180deg,#8a6446 0%,#6e4c33 8%,#5a3d29 100%)}
+    .fc .counter::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,230,200,.35)}
+    .fc .blur{position:absolute;filter:blur(2.2px)}
+    .fc .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+    .fc .stand{position:absolute;left:50%;top:56%;width:0;height:0}
+    .fc .shadow{position:absolute;left:-58px;top:-6px;width:126px;height:16px;border-radius:50%;background:rgba(30,18,8,.55);filter:blur(6px)}
+    /* the shop's sign in its frame: the frame is a border, the sign itself the mat */
+    .sign{position:absolute;left:-59px;bottom:-2px;width:118px;height:162px;border:6px solid #2b2420;border-radius:3px;background:#fbfaf7;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;padding:6px 6px 0;color:var(--brand);text-align:center;box-shadow:0 8px 14px rgba(30,18,8,.35)}
+    .sign::before{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--brand) 45%,#fff);border-radius:3px;pointer-events:none}
+    .sign-top{font:800 9.5px/1.1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.01em}
+    .sign-top .icon{display:grid;place-items:center;width:22px;height:22px;margin:0 auto 3px;border-radius:50%;background:var(--brand);color:var(--brandInk);font-size:12px;line-height:1;overflow:hidden}
+    .qw{position:relative;width:58px;height:58px;margin-top:6px}
+    .qw svg{width:100%;height:100%;display:block}
+    .sign small{display:block;margin-top:6px;font-size:5.6px;line-height:1.3;color:#555}
+    /* iOS's own lock-on: four yellow corners hugging the code */
+    .brk{position:absolute;inset:-6px;opacity:0}
+    .brk i{position:absolute;width:12px;height:12px;border:2.4px solid #ffd60a}
+    .brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:4px}
+    .brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:4px}
+    .brk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:4px}
+    .brk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:4px}
+    .fc .top{position:absolute;left:0;right:0;top:0;height:46px;background:rgba(0,0,0,.55)}
+    .fc .top b{position:absolute;bottom:9px;width:16px;height:16px;border-radius:50%;border:1.6px solid rgba(255,255,255,.85)}
+    .fc .top b.l{left:16px}.fc .top b.r{right:16px}
+    /* the pill iOS draws over a code it has found */
+    .pill{position:absolute;left:0;right:0;bottom:46px;width:max-content;margin:auto;display:flex;align-items:center;gap:6px;border-radius:999px;background:#ffd60a;color:#111;font-weight:700;font-size:11px;white-space:nowrap;padding:7px 12px 7px 8px;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+    .pill::before{content:"";width:15px;height:15px;border-radius:50%;background:#111;box-shadow:inset 0 0 0 3.5px #111,inset 0 0 0 5px #ffd60a}
     .camera.seen .pill{opacity:1;transform:none}
 
     /* The page the sign opens */
@@ -105,13 +142,20 @@
     .pass-top b{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
     .pass-count{text-align:right;flex:none;line-height:1.15}
     .pass-count small,.pass-field small{display:block;font-size:9px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
-    .pass-count span{font-size:16px;text-transform:uppercase;word-spacing:.18em}
+    .pass-count span{font-size:16px;text-transform:uppercase;word-spacing:.18em;font-variant-numeric:tabular-nums}
+    /* the count keeps the width of its fullest, so the shop's name never rewraps as stamps land */
+    .pass-count .n{display:grid}
+    .pass-count .n>*{grid-area:1/1}
+    .pass-count .ghost{visibility:hidden}
     .strip{position:relative;aspect-ratio:375/144}
     .strip canvas{position:absolute;left:0;top:0;width:100%;height:100%}
     .strip .land{border-radius:50%;animation:land .42s cubic-bezier(.3,1.5,.55,1) backwards}
     @keyframes land{0%{opacity:0;transform:scale(1.55) rotate(-9deg)}55%{opacity:1}}
     .strip .lit{opacity:0;transition:opacity 1s ease-out}
     .strip .lit.on{opacity:1}
+    /* the week's stamps wait for their beat, and its card lights faster */
+    .strip .land.wait{visibility:hidden;animation:none}
+    .strip .lit.week{transition-duration:.45s}
     .pass-field{padding:7px 12px 0}
     .pass-field span{font-size:14px;line-height:1.25}
     .code{background:#fff;color:#111;border-radius:4px;padding:8px 8px 5px;margin:12px auto 0;width:126px;text-align:center;font:500 12px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:.02em}
@@ -134,9 +178,11 @@
     .till button,.till .btn{border:0;border-radius:11px;padding:9px 10px;min-height:40px;background:#333;color:#fff;font:inherit;font-size:14px;text-align:center;display:grid;place-items:center}
     .till .primary{background:#fff;color:#111;font-weight:700}
     .till .go{background:#15803d;color:#fff;font-weight:700}
-    .cam{flex:1;min-height:0;border-radius:13px;background:radial-gradient(110% 80% at 50% 45%,#3a332c,#0d0c0b);position:relative;overflow:hidden;display:grid;place-items:center}
-    .cam .seen{width:58%;aspect-ratio:1;background:#fff;border-radius:6px;padding:6%;transform:rotate(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.5)}
-    .cam .seen svg{width:100%;height:100%;display:block}
+    .cam{flex:1;min-height:0;border-radius:13px;background:radial-gradient(110% 80% at 50% 45%,#3a332c,#0d0c0b);position:relative;overflow:hidden}
+    /* the customer's phone held up to the till's camera, with their own card on it */
+    .held{position:absolute;left:0;top:0;width:262px;height:540px;padding:46px 8px 0;background:#0c0c0e;border-radius:38px;box-shadow:0 0 0 5px #1d1d20,0 14px 30px rgba(0,0,0,.6)}
+    .held .pass{width:246px}
+    .cam .shade{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.45))}
     .aim{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);--c:#ffffffdd;--l:22%;--t:4px;
       background:linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t),linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l),
       linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t),linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l),
@@ -193,12 +239,26 @@
           <div class="note" id="note"><div class="icon"></div><div><b class="shopname"></b><br><span id="noteText"></span></div></div>
 
           <div class="view camera" id="vCamera">
-            <div class="sign">
-              <div class="sign-top"><span class="icon"></span><span class="shopname"></span> stamp card</div>
-              <svg class="qr" viewBox="0 0 25 25"></svg>
-              <small>Scan with your camera.<br>No app, no sign-up.</small>
+            <div class="fc">
+              <div class="sc"><div class="lt"></div><div class="shelf"></div>
+                <div class="jar" style="left:8%;top:6%;width:22px;height:30px;background:#e9dcc6"></div>
+                <div class="jar" style="left:20%;top:8%;width:18px;height:26px;background:#5a7a6a"></div>
+                <div class="jar" style="left:74%;top:5%;width:26px;height:34px;background:#f1e6d3"></div>
+                <div class="counter"></div>
+                <svg class="blur" style="left:72%;top:45%;width:42px;height:58px" viewBox="0 0 42 58"><path d="M5 6h32l-4 50H9z" fill="#f4efe6"/><rect x="3" y="1" width="36" height="8" rx="3" fill="#2a2320"/><rect x="8" y="22" width="26" height="16" fill="var(--brand)"/></svg>
+                <svg class="blur" style="left:6%;top:49%;width:52px;height:30px" viewBox="0 0 52 30"><ellipse cx="26" cy="24" rx="26" ry="6" fill="#efe9df"/><rect x="6" y="2" width="40" height="20" rx="8" fill="#c9884f"/></svg>
+                <div class="stand"><div class="shadow"></div>
+                  <div class="sign">
+                    <div class="sign-top"><span class="icon"></span><span class="shopname"></span> stamp card</div>
+                    <div class="qw"><svg class="qr" viewBox="0 0 25 25"></svg><div class="brk"><i></i><i></i><i></i><i></i></div></div>
+                    <small>Scan with your camera.<br>No app, no sign-up.</small>
+                  </div>
+                </div>
+                <div class="grain"></div>
+              </div>
+              <div class="top"><b class="l"></b><b class="r"></b></div>
+              <div class="pill" id="pill">stamps.aidoo.biz ›</div>
             </div>
-            <div class="pill" id="pill">stamps.aidoo.biz ›</div>
           </div>
 
           <div class="view page" id="vPage" hidden>
@@ -226,7 +286,7 @@
         <div class="phone"><div class="screen">
           <div class="island"></div>
           <div class="view till" id="tCam">
-            <div class="cam"><div class="seen"><svg class="cardqr" viewBox="0 0 25 25"></svg></div><div class="aim"></div></div>
+            <div class="cam"><div class="aim"></div></div>
             <div class="shopline shopname"></div>
             <div class="status" id="tStatus"></div>
             <div class="row"><span class="btn primary">Type code</span><span class="btn">Shop</span></div>
@@ -250,6 +310,7 @@
         </div></div>
       </div>
     </div>
+    <div class="day" id="day" aria-hidden="true"></div>
   </div>
 
   <p class="caption" id="caption" aria-hidden="true"></p>
@@ -278,7 +339,7 @@
 
   <div class="bar" id="bar" aria-hidden="true"><span id="barText">Want this for your shop?</span><a class="mail" tabindex="-1" href="mailto:hello@aidoo.biz">Email us</a></div>
 
-  <script src="card.js?v=7"></script>
+  <script src="card.js?v=9"></script>
   <script src="printed.js?v=1"></script>
   <script>
     (function () {
@@ -295,6 +356,13 @@
 
       document.documentElement.style.setProperty("--brand", S.color);
       document.documentElement.style.setProperty("--brandInk", S.fg);
+      // The week's day sits on the page's cream in the shop's colour, or the page's ink if that colour
+      // won't read there at the pill's 13px (4.5:1). Full, it's filled with the shop's colour: its
+      // writing is the card's if that reads at 4.5:1, else black or white, whichever reads better.
+      var CREAM = "#f7f4ef", C = StampCard.contrast;
+      document.documentElement.style.setProperty("--dayInk", C(S.color, CREAM) >= 4.5 ? S.color : "var(--ink)");
+      document.documentElement.style.setProperty("--dayDoneInk", C(S.fg, S.color) >= 4.5 ? S.fg :
+        C("#ffffff", S.color) >= C("#000000", S.color) ? "#ffffff" : "#000000");
       document.title = (S.shop ? S.shop + " stamp card" : "Stamp cards") + " | ai.doo";
       $("headline").textContent = "Buy " + NEED + ", get a " + REWARD;
       all(".shopname", function (e) { e.textContent = SHOP; });
@@ -391,35 +459,43 @@
         return f;
       }
 
+      function rewardText(count) {
+        return count >= NEED ? "A " + REWARD + " is ready. Show this card to staff." : (NEED - count) + " more for a " + REWARD + ".";
+      }
+
       // `popFrom`: the count before this visit. The new stamps land one by one over the card as it
-      // was, and a card that fills lights up after them.
-      function renderPasses(popFrom) {
+      // was. `week`: they wait, hidden, for the week's beat to land each (and light the card) on its
+      // own clock, so Pause holds them and a tap moves on to the whole card.
+      function renderPasses(popFrom, week) {
         var landing = popFrom !== undefined && card.count > popFrom, full = card.full();
-        var b = PrintedCard.boxes(NEED, W, H, false), r = b.radius + 2, after = 0;
+        var b = PrintedCard.boxes(NEED, W, H, false), r = b.radius + 2;
         all(".passview", function (pass) {
           pass.textContent = "";
           var top = document.createElement("div"), m = document.createElement("span"), name = document.createElement("b");
           top.className = "pass-top"; m.className = "mark"; mark(m); name.textContent = SHOP;
           top.appendChild(m); top.appendChild(name);
-          top.appendChild(field("pass-count", "Stamps", card.count + " of " + NEED));
+          var count = field("pass-count", "Stamps", "");
+          count.lastChild.className = "n";
+          count.lastChild.innerHTML = '<span class="ghost"></span><span class="now"></span>';
+          count.lastChild.firstChild.textContent = NEED + " of " + NEED;
+          count.lastChild.lastChild.textContent = (landing ? popFrom : card.count) + " of " + NEED;
+          top.appendChild(count);
 
           var st = document.createElement("div");
           st.className = "strip";
           st.appendChild(copy(strip(landing ? popFrom : card.count, false), 0, 0, W, H));
           if (landing) for (var i = popFrom; i < card.count; i++) {
             var c = b.centres[i], land = copy(strip(card.count, false), c[0] - r, c[1] - r, 2 * r, 2 * r);
-            land.className = "land";
+            land.className = week ? "land wait" : "land";
             land.style.left = (c[0] - r) / W * 100 + "%"; land.style.top = (c[1] - r) / H * 100 + "%";
             land.style.width = 2 * r / W * 100 + "%"; land.style.height = 2 * r / H * 100 + "%";
-            after = 0.25 + (i - popFrom) * 0.14;
-            land.style.animationDelay = after + "s";
+            if (!week) land.style.animationDelay = 0.25 + (i - popFrom) * 0.14 + "s";
             st.appendChild(land);
           }
           if (full) {
             var lit = copy(strip(card.count, true), 0, 0, W, H);
-            lit.className = "lit";
-            if (landing) lit.style.transitionDelay = after + 0.35 + "s";
-            else lit.style.transition = "none";
+            lit.className = week ? "lit week" : "lit";
+            if (!week) lit.style.transition = "none";
             st.appendChild(lit);
           }
 
@@ -429,15 +505,10 @@
           codeBox.appendChild(document.createTextNode(code));
           drawQr(codeBox.firstChild, code);
           pass.appendChild(top); pass.appendChild(st);
-          pass.appendChild(field("pass-field", "Reward", full
-            ? "A " + REWARD + " is ready. Show this card to staff."
-            : (NEED - card.count) + " more for a " + REWARD + "."));
+          pass.appendChild(field("pass-field", "Reward", rewardText(landing ? popFrom : card.count)));
           pass.appendChild(codeBox);
         });
-        if (full) {
-          void document.body.offsetWidth;
-          all(".strip .lit", function (e) { e.classList.add("on"); });
-        }
+        if (full && !week) all(".strip .lit", function (e) { e.classList.add("on"); });
       }
 
       // Draw every count ahead, a little at a time, so no stamp waits on its drawing
@@ -479,15 +550,97 @@
         press(document.querySelectorAll("#tGrid .btn")[add - 1]);
       }
 
-      function press(el) {
-        el.classList.remove("press"); void el.offsetWidth; el.classList.add("press");
+      function press(el, cls) {
+        cls = cls || "press";
+        el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
       }
 
       function view(id) {
         ["vCamera", "vPage", "vWallet"].forEach(function (v) { $(v).hidden = v !== id; });
+        // over the viewfinder the demo's dots read as the Camera's own controls: they wait for the page
+        $("dots").hidden = id === "vCamera";
       }
 
       function staff(on) { stage.classList.toggle("staffin", on); }
+
+      function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+      function out3(x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }
+
+      // u: seconds into the scan. The phone comes round to face the sign in its first 0.9 s, the
+      // corners lock on at 0.7, before the pill at 0.9, and the hand never quite stops.
+      var sign = document.querySelector(".fc .sign"), scene = document.querySelector(".fc .sc"), brk = document.querySelector(".fc .brk");
+      function aimScan(u) {
+        var a = out3(u / 0.9), k = out3((u - 0.7) / 0.16);
+        sign.style.transform = "translate(" + ((1 - a) * 16 + 1.2 * Math.sin(u * 2.1)) + "px," + (0.8 * Math.sin(u * 2.9 + 1)) + "px) " +
+          "perspective(520px) rotateY(" + (-26 + 9 * a) + "deg) rotateZ(" + (-2.6 + 1.6 * a) + "deg) scale(" + (0.86 + 0.14 * a) + ")";
+        scene.style.filter = "blur(" + 1.1 * (1 - a) + "px)";
+        brk.style.opacity = k;
+        brk.style.transform = "scale(" + (1.3 - 0.3 * k) + ")";
+      }
+
+      // The customer holds their phone up to the till's camera, their Wallet pass on it as it is
+      // now. Placed so the pass's code sits in the middle of the camera.
+      var held = null;
+      function holdUp() {
+        var cam = document.querySelector("#tCam .cam"), pass = document.querySelector("#vWallet .pass");
+        Array.prototype.forEach.call(cam.querySelectorAll(".held,.shade"), function (e) { e.remove(); });
+        held = document.createElement("div");
+        held.className = "held";
+        held.appendChild(pass.cloneNode(true));
+        held.firstChild.classList.remove("passview");
+        // a clone keeps no canvas pixels: copy the printed strip across
+        var from = pass.querySelectorAll("canvas"), to = held.querySelectorAll("canvas");
+        for (var i = 0; i < to.length; i++) to[i].getContext("2d").drawImage(from[i], 0, 0);
+        cam.insertBefore(held, cam.querySelector(".aim"));
+        cam.insertAdjacentHTML("beforeend", '<div class="shade"></div>');
+        // where the code sits on the held phone, measured untransformed
+        var codeBox = held.querySelector(".code"), x = 0, y = 0;
+        for (var el = codeBox; el && el !== held; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+        held.qx = x + codeBox.offsetWidth / 2; held.qy = y + codeBox.offsetHeight / 2; held.qw = codeBox.offsetWidth;
+        held.cam = cam;
+        held.style.left = cam.clientWidth / 2 - held.qx + "px";
+        held.style.top = cam.clientHeight / 2 - held.qy + "px";
+        held.style.transformOrigin = held.qx + "px " + held.qy + "px";
+      }
+      // u: seconds into the till's beat. The phone comes up into view in its first 0.75 s and is
+      // held there until the sheet. The corners stay as the live scanner's are: white and still.
+      function aimStaff(u) {
+        if (!held) return;
+        var a = out3(u / 0.75);
+        held.style.transform = "translate(" + ((1 - a) * -22 + 1.5 * Math.sin(u * 2.4)) + "px," + ((1 - a) * 40 + Math.sin(u * 3.1)) + "px) " +
+          "rotate(" + (-11 + 7 * a) + "deg) scale(.62)";
+        held.style.filter = "blur(" + 1.2 * (1 - a) + "px)";
+      }
+
+      // The week's day under the phone
+      function day(text, full) {
+        var d = $("day");
+        if (text && d.textContent !== text) { d.textContent = text; press(d, "pop"); }
+        d.classList.toggle("show", !!text);
+        d.classList.toggle("done", !!full);
+      }
+
+      // u: seconds into the week. Each stamp lands, the count, the reward line, the lock-screen
+      // note and the day keep up with it, and the card lights after the last (card.js's weekAt).
+      // The pass's count and reward line, as `n` stamps
+      function counted(n) {
+        all(".passview .pass-count .now", function (e) { e.textContent = n + " of " + NEED; });
+        all(".passview .pass-field span", function (e) { e.textContent = rewardText(n); });
+      }
+
+      function weekAt(u) {
+        var w = StampCard.weekAt(NEED, u);
+        all(".passview .strip", function (st) {
+          var lands = st.querySelectorAll(".land");
+          for (var i = 0; i < w.landed && i < lands.length; i++) lands[i].classList.remove("wait");
+        });
+        if (w.lit) all(".passview .lit.week", function (e) { e.classList.add("on"); });
+        counted(w.count);
+        $("noteText").textContent = w.count + " of " + NEED + " stamps";
+        day(w.day, w.count === NEED);
+      }
+
+      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       var CAPTIONS = [
         "Customers scan the sign by your till",
@@ -497,78 +650,114 @@
         "Full card: " + REWARD,
       ];
 
-      // The visits speed up so the card fills in a few beats: 1, then 2, then 4 at a time, the
-      // sheet's biggest button (scripts/promo-video/stamps.html's demoBeats() keeps the same pace).
-      function visits() {
-        var pace = [1, 2, 4], out = [], count = 0;
-        while (count < NEED) {
-          var add = Math.min(pace[Math.min(out.length, pace.length - 1)], NEED - count);
-          out.push(add); count += add;
-        }
-        return out;
-      }
-
-      // The loop, one beat at a time. Each beat sets everything it shows, so a tap can cut
-      // any beat short; `later` runs a beat's small moves and a skip cancels them.
+      // The loop (card.js's loop()), one beat at a time. Each beat sets everything it shows, so a
+      // tap can cut any beat short; `later` runs a beat's small moves, `anim` its motion on the
+      // beat's own clock, and a skip cancels both.
       function timeline() {
-        var beats = [];
-        beats.push({ cap: 0, ms: 2800, run: function () {
-          code = StampCard.cardCode();
-          card = StampCard.createCard(NEED);
-          drawQr(document.querySelector(".cardqr"), code);
-          staff(false); note(""); view("vCamera");
-          $("vCamera").classList.remove("seen");
-          renderPasses();
-          later(900, function () { $("vCamera").classList.add("seen"); });
-          later(2100, function () { press($("pill")); });
-        } });
-        beats.push({ cap: 1, ms: 1700, run: function () {
-          view("vPage");
-          later(1000, function () { press($("addWallet")); });
-        } });
-        beats.push({ cap: 1, ms: 1900, run: function () { view("vWallet"); } });
-
-        var adds = visits();
-        adds.forEach(function (add, i) {
-          var first = i === 0, willFill = i === adds.length - 1;
-          beats.push({ cap: 2, ms: first ? 2200 : 1700, run: function () {
-            note(""); scanning(first ? "Point the camera at the card" : "");
+        var run = {
+          scan: function () {
+            code = StampCard.cardCode();
+            card = StampCard.createCard(NEED);
+            staff(false); note(""); view("vCamera");
+            $("vCamera").classList.remove("seen");
+            renderPasses();
+            later(900, function () { $("vCamera").classList.add("seen"); });
+            later(2100, function () { press($("pill")); });
+            return aimScan;
+          },
+          page: function () {
+            view("vPage");
+            later(1000, function () { press($("addWallet")); });
+          },
+          wallet: function () { view("vWallet"); },
+          till: function (b) {
+            note(""); scanning("Point the camera at the card");
             staff(true);
-            var t = first ? [800, 1350, 1650] : [400, 900, 1150];
-            later(t[0], sheet);
-            later(t[1], function () { tapDelta(add); });
-            later(t[2], function () {
-              var after = card.count + add;
-              done("★ " + after + " of " + NEED, "+" + add + (after >= NEED ? " · Free item ready" : ""), after >= NEED);
-            });
-          } });
-          beats.push({ cap: willFill ? 4 : 3, ms: willFill || first ? 2200 : 1700, run: function () {
-            var before = card.count;
-            card.stamp(add);
+            holdUp();
+            later(b.held, sheet);
+            later(b.tap, function () { tapDelta(1); });
+            later(b.done, function () { done("★ " + (card.count + 1) + " of " + NEED, "+1", false); });
+            return aimStaff;
+          },
+          stamp: function () {
+            card = StampCard.createCard(NEED);
+            card.stamp(1);
             staff(false);
-            renderPasses(before);
-            // The pass's own change message, as the live Apple pass sends it: "4 of 8 stamps"
-            later(200, function () { note(card.count + " of " + NEED + " stamps"); });
-          } });
+            renderPasses(0);
+            // As the stamp lands (its CSS delay, .25 s), the count and the pass's own change message,
+            // as the live Apple pass sends it: "1 of 8 stamps". On the beat's clock, so a pause
+            // holds all three together.
+            later(still ? 0 : 250, function () {
+              counted(card.count);
+              note(card.count + " of " + NEED + " stamps");
+            });
+          },
+          week: function () {
+            // The rest of the week, fast-forwarded: the first stamp's note stays up and counts
+            card = StampCard.createCard(NEED);
+            card.stamp(1);
+            card.stamp(NEED - 1);
+            staff(false);
+            renderPasses(1, true);
+            note("1 of " + NEED + " stamps");
+            return weekAt;
+          },
+          full: function () {
+            staff(false);
+            renderPasses();
+            note(NEED + " of " + NEED + " stamps");
+            day("Fri", true);
+          },
+          give: function () {
+            note(""); scanning("");
+            staff(true);
+            holdUp();
+            later(400, sheet);
+            later(1000, function () { press($("tGive")); });
+            later(1250, function () { done("Free item given", "0 of " + NEED + " now", false); });
+            // the card comes up into the till's view a little quicker this time
+            return function (u) { aimStaff(u + 0.6); };
+          },
+          again: function () {
+            card.redeem();
+            staff(false);
+            renderPasses();
+            later(200, function () { note("0 of " + NEED + " stamps"); });
+          },
+        };
+        return StampCard.loop(NEED).map(function (b) {
+          // Reduced motion: the week is its end, the full card, so it needn't stand for its time
+          return { cap: b.cap, ms: still && b.name === "week" ? 300 : b.ms, run: function () { return run[b.name](b); } };
         });
-
-        beats.push({ cap: 4, ms: 2000, run: function () {
-          note(""); scanning("");
-          staff(true);
-          later(400, sheet);
-          later(1000, function () { press($("tGive")); });
-          later(1250, function () { done("Free item given", "0 of " + NEED + " now", false); });
-        } });
-        beats.push({ cap: 4, ms: 3200, run: function () {
-          card.redeem();
-          staff(false);
-          renderPasses();
-          later(200, function () { note("0 of " + NEED + " stamps"); });
-        } });
-        return beats;
       }
 
       var beats, at = -1, next = null, smalls = [], paused = false, loops = 0;
+
+      // A beat's motion runs on its own clock, which stands still while paused or hidden, so the
+      // motion holds where it is with the beat's timed moves. Reduced motion: the end pose only.
+      var anim = null, animT = 0, lastFrame = 0, ticking = false;
+      // Paused or hidden, the frames stop, and Play (or a tap) starts them again.
+      function frame(now) {
+        if (!anim || paused || document.hidden) { ticking = false; return; }
+        animT += Math.max(0, Math.min(now - lastFrame, 100)) / 1000;
+        anim(animT);
+        lastFrame = now;
+        requestAnimationFrame(frame);
+      }
+      function tick() {
+        if (!anim || ticking) return;
+        lastFrame = performance.now();
+        ticking = true;
+        requestAnimationFrame(frame);
+      }
+      function animate(fn) {
+        anim = null; animT = 0;
+        if (!fn) return;
+        if (still) { fn(60); return; }
+        fn(0);
+        anim = fn;
+        if (!paused && !document.hidden) tick();
+      }
 
       // Timed moves (the beat's end and its small moves) keep their time left, so Pause, or
       // a hidden tab, holds them where they are and Play resumes them.
@@ -582,9 +771,15 @@
       function resume(t) {
         if (t && t.left !== undefined) { var ms = t.left; delete t.left; arm(t, ms); }
       }
-      function later(ms, fn) { var t = { fn: fn }; smalls.push(t); arm(t, ms); }
+      // A beat shown while paused (a tap) holds its small moves from the start, as it does its end.
+      function later(ms, fn) {
+        var t = { fn: fn };
+        smalls.push(t);
+        if (paused) t.left = ms;
+        else arm(t, ms);
+      }
       function stop() { hold(next); smalls.forEach(hold); }
-      function start() { resume(next); smalls.forEach(resume); }
+      function start() { resume(next); smalls.forEach(resume); tick(); }
 
       function clearAll() {
         if (next) clearTimeout(next.id);
@@ -597,7 +792,8 @@
         if (i >= beats.length) { i = 0; loops += 1; showBar(); }
         at = i;
         var beat = beats[at];
-        beat.run();
+        day("");
+        animate(beat.run());
         var cap = $("caption");
         if (cap.dataset.cap !== String(beat.cap)) {
           cap.dataset.cap = beat.cap;
