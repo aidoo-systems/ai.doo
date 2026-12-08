@@ -104,13 +104,13 @@ background:
 
 | Section id | Content |
 |-----------|---------|
-| `#hero` | Headline, tagline, CTA buttons |
-| `#what` | Three feature cards (document intelligence, automation, self-hosted delivery) |
-| `#why` | Six self-hosting benefit cards (data never leaves, hardware, air-gap, cost, compliance, auditability) |
-| `#how` | Four-step engagement process |
-| `#pricing` | Three tiers: Discovery (free), Pilot (from £3,000), Production (custom) |
-| `#products` | PIKA, VERA, Hub product cards |
-| `#contact` | CTA band + footer |
+| `.hero.studioHero` (no id) | Headline "Small games and apps, made with care.", tagline linking to `#promo` and `#stamps` |
+| `#games` | Games shelf: six game tiles (Submarine Panic, Kitchen Panic, Reactor Panic, Thunee, Orbital Panic, Tea Tower), each with store links and a privacy link |
+| `#promo` | Promo band: branded mini-game pitch for businesses/events, CTA to play the demo (`play/pour/`) and to `promo-games/` (how it works and the price) |
+| `#stamps` | Stamp card band: digital stamp card pitch for shops/cafés, CTA to `stamps/` (see it work) |
+| `#apps` | Apps & web toys grid: Pomodorable, Reality Check: News Bluff, SPICE, Pipes 98 |
+| `#also` | One-line mention of PIKA and VERA (self-hosted AI tools), linking to `pika/`, `vera/` and the docs site |
+| `#contact` | CTA line (email) + footer |
 
 ## Conventions
 - Dark theme only — no light mode
