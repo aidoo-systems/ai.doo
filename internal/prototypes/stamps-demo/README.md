@@ -30,6 +30,19 @@ Edge instead of Playwright's own Chromium. Shot at 390x844 at 2x — the demo as
 `sheet-week-motion.png` is the week itself rather than the choice: today's jump (3 of 8, then four
 stamps at once) beside the week playing out (Tue 2 of 8, Thu 6 of 8, Fri full and lit).
 
+## The owner's pick (2026-12-08): B, A, A
+
+- **Scan: B**, the video's counter scene cropped closer, with the Camera's shutter row gone. The
+  page can't just copy the video here: at 390 wide that row takes a quarter of the screen and the
+  sign's QR stops reading. The video keeps its own full-chrome version (A); only `/stamps/` crops.
+- **Till: A**, the customer's phone held up with their own card, the corners closing on its code
+  and turning yellow.
+- **Week: A**, the day pill under the phone, ticking Tue to Fri and filling as the card lights.
+
+So two of the three are the feed cut's scenes unchanged, and the scan is the one place the page
+and the video differ on purpose. Build that difference where it can be seen: the crop belongs to
+the demo, not to `stamps.html`.
+
 ## What the stills already showed
 
 - The video's scene fits the demo's phone unchanged: it was drawn at 232x484 and scaled to the
