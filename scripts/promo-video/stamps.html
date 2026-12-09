@@ -4,6 +4,7 @@
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
 @font-face{font-family:'Inter';font-weight:100 900;src:url('/fonts/inter-latin.woff2') format('woff2')}
+:root{--shop:#1f4e5a}
 *{box-sizing:border-box}
 html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#141312;color:#f4f1ea;font-family:Inter,sans-serif}
 .d{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
@@ -17,6 +18,7 @@ html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#141312;c
 .cap{position:absolute;left:44px;right:72px;top:128px;opacity:0}
 .cap .d{font-size:36px;line-height:1.05;text-wrap:balance}
 .cap small{display:block;margin-top:10px;font-size:18px;font-weight:500;color:#b3aca2;line-height:1.4;opacity:0;text-wrap:balance}
+.glow{position:absolute;left:270px;top:513px;width:540px;height:620px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--shop) 72%,#fff) 0%,transparent 70%);opacity:.26;filter:blur(26px);pointer-events:none}
 /* the demo's stage, cut out of its page: the stage is 279x558 in an iframe 760 wide */
 #st{position:absolute;left:144.5px;top:262px;width:251px;height:502px}
 #st .k{position:absolute;left:0;top:0;width:279px;height:558px;transform:scale(.9);transform-origin:0 0}
@@ -28,6 +30,36 @@ html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#141312;c
 #end .act{margin-top:34px;font-size:18px;font-weight:600;color:#b3aca2}
 #end .url{margin-top:4px;font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;letter-spacing:-.015em}
 #end .mail{margin-top:8px;font-size:19px;color:#b3aca2}
+/* The feed cut (stamps-feed-storyboard.md) sits on the demo page's own cream, ink and muted
+   grey until the end card: --night runs 0 to 1 as the ground darkens into it */
+html.feed,.feed body{background:color-mix(in srgb,#141312 calc(var(--night,0)*100%),#f7f4ef);color:#1f1d1b}
+.feed .mark{color:color-mix(in srgb,#f4f1ea calc(var(--night,0)*100%),#1f1d1b)}
+.feed #hook,.feed #end .plain,.feed #end .act,.feed #end .mail{display:none}
+.feed .cap small{color:#6b655e}
+.feed .cap .d span{display:inline-block}
+/* on cream the shop's colour is a tint, not a light: nothing glows on a pale ground */
+.feed .glow{top:531px;background:radial-gradient(closest-side,var(--shop) 0%,var(--shop) 38%,transparent 78%);opacity:.24}
+/* the phones sit 18px lower, clear of the two-line sub-line, and the demo's page gets 40px of
+   room above its stage (see the feed lines in the script) for the shadows the pale ground shows */
+.feed #st{top:280px}
+.feed #st iframe{top:-44px}
+.feed #end{color:#f4f1ea}
+.feed #end .url{margin-top:34px}
+/* the feed's end card leads with the offer (owner's pick 1, 2026-12-07) */
+.feed #end #endTitle{color:#f5b544}
+.feed #end .amber{color:#f4f1ea}
+#open{padding:150px 44px 0}
+#open .tag{display:inline-block;margin-bottom:16px;padding:5px 11px;border:1.5px solid;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#6b655e}
+#open .d{font-size:48px;line-height:1.06}
+#open .o2{color:var(--shop)}
+/* the demo's pass, 246 wide as in its phone, shown larger */
+#card{position:absolute;left:61px;top:372px;filter:drop-shadow(0 18px 30px rgba(40,30,20,.2))}
+#card iframe{display:block;width:246px;height:190px;border:0;background:transparent;transform:scale(1.7);transform-origin:0 0}
+/* the week's day word, ticking under the phones as the stamps land; filled once the card is */
+#day{position:absolute;left:0;right:0;top:796px;width:max-content;margin:auto;padding:5px 13px;border:1.5px solid var(--shop);border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--shop);opacity:0}
+#day.done{background:var(--shop);color:#fff}
+/* the cups that hop in: each a filled box of that same card, drawn larger (see pass()) */
+#open .cup{position:absolute;left:0;top:0;border-radius:50%;opacity:0}
 /* 16:9: words on the left, the phones on the right */
 html.land,.land body{width:960px;height:540px}
 .land .mark{left:64px;top:38px;font-size:24px}
@@ -36,6 +68,7 @@ html.land,.land body{width:960px;height:540px}
 .land .cap{left:64px;right:auto;width:450px;top:170px}
 .land .cap .d{font-size:42px}
 .land .cap small{font-size:20px;margin-top:16px}
+.land .glow{left:auto;right:264px;top:270px;width:430px;height:500px;transform:translate(50%,-50%)}
 .land #st{left:auto;right:150px;top:41px;width:229px;height:458px}
 .land #st .k{transform:scale(.82)}
 .land #end{padding:0 64px}
@@ -45,23 +78,32 @@ html.land,.land body{width:960px;height:540px}
 <div class="mark">ai<span class="ball"></span>doo</div>
 
 <div class="layer" id="hook">
-  <div class="d h1">Paper stamp card?</div>
-  <div class="d h2">Put it in their Wallet.</div>
+  <div class="d h1">They came in once.</div>
+  <div class="d h2">Will they come back?</div>
   <div class="d h3 amber">No app. No sign-up.</div>
 </div>
 
+<div class="layer" id="open">
+  <div class="tag">ISLAND CAFÉS</div>
+  <div class="d">First coffee today.</div>
+  <div class="d o2">Regular by Friday.</div>
+  <div id="card"><iframe id="pass"></iframe></div>
+</div>
+
 <div class="layer" id="shots">
-  <div class="cap" id="cap-scan"><div class="d">Customers scan the sign by your till.</div><small>One tap and the card's in their Wallet.</small></div>
-  <div class="cap" id="cap-stamp"><div class="d">Staff scan it with the shop's own phone.</div><small id="stampSub">The stamp lands on their phone, with a note on the lock screen.</small></div>
-  <div class="cap" id="cap-visits"><div class="d">Every visit, another stamp.</div></div>
-  <div class="cap" id="cap-full"><div class="d">Full card? The till says so.</div><small id="fullSub"></small></div>
+  <div class="cap" id="cap-scan"><div class="d">A card they can't leave at home.</div><small>They scan the sign by your till. No app, no sign-up.</small></div>
+  <div class="cap" id="cap-stamp"><div class="d">One tap, on the phone you already have.</div><small id="stampSub">The stamp lands on their phone, with a note on the lock screen.</small></div>
+  <div class="cap" id="cap-visits"><div class="d">A half-full card brings them back.</div></div>
+  <div class="cap" id="cap-full"><div class="d">Full card. On the house.</div><small id="fullSub"></small></div>
+  <div class="glow"></div>
+  <div id="day"></div>
   <div id="st"><div class="k"><iframe id="demo"></iframe></div></div>
 </div>
 
 <div class="layer" id="end">
   <div class="d" id="endTitle">Your paper stamp card, in their Wallet.</div>
-  <div class="amber">A free pilot for a few Island shops, alongside your paper cards.</div>
-  <div class="plain">No customer data. No marketing. No new kit.</div>
+  <div class="amber">Free until your 50th customer. No payment details.</div>
+  <div class="plain">Runs alongside your paper cards. No customer data, no marketing, no new kit.</div>
   <div class="act" id="endAct">See the demo</div>
   <div class="url" id="endUrl">aidoo.biz/stamps</div>
   <div class="mail">hello@aidoo.biz</div>
@@ -79,6 +121,10 @@ var $ = function (s) { return document.querySelector(s); };
 var SHOPQ = new URLSearchParams();
 ['shop', 'icon', 'reward', 'color', 'stamps'].forEach(function (k) { if (q.has(k)) SHOPQ.set(k, q.get(k)); });
 var SHOP = q.get('shop'), REWARD = q.get('reward') || 'free coffee';
+// the shop's own colour lights the frame behind the phone, so each render is theirs, not a recoloured card
+var COLOR = q.get('color');
+if (COLOR && /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(COLOR.trim()))
+  document.documentElement.style.setProperty('--shop', '#' + COLOR.trim().replace(/^#/, ''));
 $('#demo').src = '/stamps/' + (SHOPQ.toString() ? '?' + SHOPQ : '');
 $('#fullSub').textContent = 'One tap gives the ' + REWARD + ', and the card starts again.';
 if (SHOP) {
@@ -99,7 +145,7 @@ function demoBeats(need) {
   adds.forEach(function (add, i) {
     var first = i === 0, fill = i === adds.length - 1;
     var staff = first ? 2.2 : 1.7, land = first || fill ? 2.2 : 1.7;
-    visits.push({ start: t, land: t + staff, end: t + staff + land });
+    visits.push({ start: t, tap: t + (first ? 1.35 : 0.9), land: t + staff, end: t + staff + land });   // tap: the thumb on +N
     t += staff + land;
   });
   return { visits: visits, give: t, end: t + 2.0 + 3.2 };   // give the reward, the card starts again
@@ -107,13 +153,41 @@ function demoBeats(need) {
 
 // Times in seconds. loop: when the demo's loop starts on the video's clock. caps: [from, to,
 // caption, sub-line time]. short skips from the first stamp to the full card and leaves out
-// the card starting again; full plays the whole loop.
+// the card starting again; full plays the whole loop. feed is short's footage after a longer
+// opening of its own (open: the card rising, the second line, each cup's hops, the card
+// leaving), with beat 3's three words timed to the staff phone, the tap and the stamp (words).
+// A cup is {from: [time, x] where it leaves the ground, off the page's left edge; hops: [landing
+// time, x, height, seconds it crouches there]; drop: [the time it lands in its box, height]}.
+// The first cup's `from` is before 0, so it is in the air and on the page in the first frame.
 function cut(name) {
   var B = demoBeats(StampCard.settings(Object.fromEntries(SHOPQ)).stamps), v = B.visits, last = v[v.length - 1];
-  if (name === 'short') {
-    var L = 2.0, skip = L + v[0].end, endIn = skip + 2.2 + 2.0;   // the full card lands, the reward is given
-    return { dur: endIn + 4.0, hook: [0, 0.4, 0.8], hookOut: 1.8, loop: L, endIn: endIn, skip: skip,
+  if (name === 'short' || name === 'feed') {
+    var feed = name === 'feed', L = feed ? 4.0 : 2.0, skip = L + v[0].end;
+    // the feed's week: the demo's clock stands still for `hold` once the card is full, so it rests there
+    var hold = feed ? 1.0 : 0, endIn = skip + 2.2 + hold + 2.0;   // the full card lands, (rests,) the reward is given
+    var c = { dur: endIn + 4.0, hook: [0, 0.4, 0.8], hookOut: 1.8, loop: L, endIn: endIn, skip: skip,
       caps: [[L, L + 6.4, 'scan', L + 2.8], [L + 6.4, skip, 'stamp', L + v[0].land], [skip, endIn, 'full', skip + 2.0]] };
+    if (feed) {
+      // The week, fast-forwarded (owner, 2026-12-07): the short cut's jump from one stamp to a full
+      // card read as a glitch. Stamps 2 on land one by one on the customer's phone, `gap` apart from
+      // `first` after the skip, a day word ticking past, and the card lights as the last one settles.
+      var need = StampCard.settings(Object.fromEntries(SHOPQ)).stamps, w = { first: 0.2, gap: 0.2, need: need };
+      w.lit = w.first + w.gap * (need - 2) + 0.3;
+      c.week = w;
+      c.hold = [skip + 2.15, hold];   // after the light has come up (lit + its 0.45 s), before the till comes back
+      c.caps[1][1] = skip + w.lit;
+      c.caps[2] = [skip + w.lit, endIn, 'full', skip + 2.15 + hold];
+    }
+    if (feed) {
+      c.open = { rise: 0.35, line2: 2.0, out: 3.4, cups: [
+        { from: [-0.22, -60], hops: [[0.34, 62, 52, 0], [0.76, 118, 38, 0.12]], drop: [1.42, 84] },
+        { from: [1.52, -80], hops: [[1.88, 120, 48, 0]], drop: [2.38, 88] },
+        { from: [2.06, -80], hops: [[2.42, 170, 50, 0]], drop: [2.92, 88] }] };
+      c.words = [L + v[0].start, L + v[0].tap, L + v[0].land + 0.2];   // the stamp itself lands a quarter second into its beat
+      c.staff = [L + v[0].start, v[0].tap - v[0].start];   // the staff scan, from the visit's start to the thumb's tap
+      c.caps[1][3] = L + v[0].land + 0.7;   // the sub-line waits for the third word
+    }
+    return c;
   }
   var L = 2.8;
   var caps = [[L, L + 6.4, 'scan', L + 2.8], [L + v[0].start, L + v[1].end, 'stamp', L + v[0].land]];
@@ -123,6 +197,250 @@ function cut(name) {
 }
 var CUT = window.CUT = cut(q.get('cut') || 'full');
 if (q.get('cut') === 'short') $('#stampSub').textContent = 'The stamp lands on their phone.';
+if (CUT.open) {
+  // the feed cut's look and its signed-off wording: change stamps-feed-storyboard.md first
+  document.documentElement.classList.add('feed');
+  $('#pass').src = '/stamps/';
+  // the demo clips its stage, which on a dark ground hid nothing: on cream it cuts the phones' shadows off in a line
+  $('#demo').onload = function () {
+    var css = this.contentDocument.createElement('style');
+    css.textContent = '.stagewrap{overflow:visible !important;padding-top:44px !important}';
+    this.contentDocument.head.appendChild(css);
+    viewfinder(this.contentDocument);
+    staffcam(this.contentDocument);
+  };
+  $('#cap-stamp .d').innerHTML = '<span>Scan.</span> <span>Tap.</span> <span>Stamped.</span>';
+  $('#stampSub').textContent = 'With the phone you already have.';
+  $('#fullSub').textContent = 'One tap gives the ' + REWARD + '.';
+  $('#endTitle').textContent = 'Free until your 50th customer.';
+  $('#end .amber').textContent = 'Your paper stamp card, in their Wallet. No payment details.';
+}
+
+// The feed cut's scan (storyboard beat 2, the owner's pick A of 2026-12-07): the demo's camera
+// screen showed the sign flat on a brown blur, which read as a phone showing a sign. Here it is
+// a Camera app: a counter seen through the lens, the demo's own sign standing framed on it at an
+// angle, the phone coming round to face it, iOS's yellow corners locking onto the code, then the
+// demo's own pill, restyled as iOS's. The sign, its QR, the shop's name and the pill are the
+// demo's elements moved into the scene, so the demo still shows and presses the pill on its own
+// clock. Drawn at 232x484 and scaled to the demo's 278-wide screen; aim() moves it each frame.
+var VF = null;
+function viewfinder(doc) {
+  var cam = doc.getElementById('vCamera'), sign = cam && cam.querySelector('.sign'), pill = doc.getElementById('pill');
+  if (!sign || !pill) return;
+  var css = doc.createElement('style');
+  css.textContent = [
+    "@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}",
+    '#vCamera{padding:0;background:#000}',
+    '.fc{position:absolute;left:0;top:0;width:232px;height:484px;transform:scale(1.1983);transform-origin:0 0;overflow:hidden}',
+    '.fc .sc{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#d9cbb6 0%,#c8b59c 45%,#b49d82 62%)}',
+    '.fc .lt{position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 10%,rgba(255,240,215,.45),transparent 70%)}',
+    '.fc .shelf{position:absolute;left:-10%;right:-10%;top:17%;height:9px;background:#7a5a40;filter:blur(2.5px);box-shadow:0 6px 10px rgba(60,40,20,.25)}',
+    '.fc .jar{position:absolute;border-radius:6px 6px 4px 4px;filter:blur(3px)}',
+    '.fc .counter{position:absolute;left:0;right:0;top:56%;bottom:0;background:linear-gradient(180deg,#8a6446 0%,#6e4c33 8%,#5a3d29 100%)}',
+    '.fc .counter::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,230,200,.35)}',
+    '.fc .blur{position:absolute;filter:blur(2.2px)}',
+    ".fc .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>\")}",
+    '.fc .stand{position:absolute;left:50%;top:56%;width:0;height:0}',
+    '.fc .shadow{position:absolute;left:-58px;top:-6px;width:126px;height:16px;border-radius:50%;background:rgba(30,18,8,.55);filter:blur(6px)}',
+    // the demo's sign, framed: the frame is a border, the sign itself the mat
+    '.fc .sign{position:absolute;left:-59px;bottom:-2px;width:118px !important;height:162px;margin:0;border:6px solid #2b2420;border-radius:3px;background:#fbfaf7;overflow:visible;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;padding:6px 6px 0;color:var(--brand);box-shadow:0 8px 14px rgba(30,18,8,.35)}',
+    '.fc .sign::before{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--brand) 45%,#fff);border-radius:3px;pointer-events:none}',
+    ".fc .sign-top{background:none;color:var(--brand);padding:0;font:800 9.5px/1.1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.01em}",
+    '.fc .sign-top .icon{width:22px;height:22px;margin:0 auto 3px;border-radius:50%;background:var(--brand);color:var(--brandInk);font-size:12px;line-height:22px;overflow:hidden}',
+    '.fc .qw{position:relative;width:58px;height:58px;margin-top:6px}',
+    '.fc .qw svg{width:100%;height:100%;margin:0;display:block}',
+    '.fc .sign small{padding:0;margin-top:6px;font-size:5.6px;line-height:1.3;color:#555}',
+    '.fc .brk{position:absolute;inset:-6px;opacity:0}',
+    '.fc .brk i{position:absolute;width:12px;height:12px;border:2.4px solid #ffd60a}',
+    '.fc .brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:4px}',
+    '.fc .brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:4px}',
+    '.fc .brk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:4px}',
+    '.fc .brk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:4px}',
+    // the Camera app's own chrome
+    '.fc .top{position:absolute;left:0;right:0;top:0;height:46px;background:rgba(0,0,0,.55)}',
+    '.fc .top b{position:absolute;bottom:9px;width:16px;height:16px;border-radius:50%;border:1.6px solid rgba(255,255,255,.85)}',
+    '.fc .top b.l{left:16px}.fc .top b.r{right:16px}',
+    '.fc .bot{position:absolute;left:0;right:0;bottom:0;height:118px;background:#000}',
+    '.fc .modes{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:14px;font:600 9.5px Inter,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.75)}',
+    '.fc .y{color:#ffd60a}',
+    '.fc .shut{position:absolute;left:89px;top:36px;width:54px;height:54px;border-radius:50%;border:3.5px solid #fff;padding:3px}',
+    '.fc .shut::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff}',
+    '.fc .last{position:absolute;left:22px;top:48px;width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#a58a6c,#4b3626)}',
+    '.fc .flip{position:absolute;right:22px;top:48px;width:30px;height:30px;border-radius:50%;background:#2a2a2a}',
+    '.fc .zoom{position:absolute;left:76px;bottom:128px;display:flex;gap:5px;padding:3px;border-radius:999px;background:rgba(0,0,0,.3)}',
+    '.fc .zoom span{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:700 8.5px/24px Inter,sans-serif;text-align:center}',
+    '.fc .zoom span.y{color:#ffd60a;font-size:9.5px}',
+    // the demo's pill, as iOS draws it over a code it has found
+    '.fc .pill{position:absolute;left:0;right:0;bottom:166px;width:max-content;margin:auto;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 8px;font-size:11px;white-space:nowrap}',
+    '.fc .pill::before{content:"";width:15px;height:15px;border-radius:50%;background:#111;box-shadow:inset 0 0 0 3.5px #111,inset 0 0 0 5px #ffd60a}'
+  ].join('\n');
+  doc.head.appendChild(css);
+  var fc = doc.createElement('div');
+  fc.className = 'fc';
+  fc.innerHTML = '<div class="sc"><div class="lt"></div><div class="shelf"></div>' +
+    '<div class="jar" style="left:8%;top:6%;width:22px;height:30px;background:#e9dcc6"></div>' +
+    '<div class="jar" style="left:20%;top:8%;width:18px;height:26px;background:#5a7a6a"></div>' +
+    '<div class="jar" style="left:74%;top:5%;width:26px;height:34px;background:#f1e6d3"></div>' +
+    '<div class="counter"></div>' +
+    '<svg class="blur" style="left:72%;top:45%;width:42px;height:58px" viewBox="0 0 42 58"><path d="M5 6h32l-4 50H9z" fill="#f4efe6"/><rect x="3" y="1" width="36" height="8" rx="3" fill="#2a2320"/><rect x="8" y="22" width="26" height="16" fill="var(--brand)"/></svg>' +
+    '<svg class="blur" style="left:6%;top:49%;width:52px;height:30px" viewBox="0 0 52 30"><ellipse cx="26" cy="24" rx="26" ry="6" fill="#efe9df"/><rect x="6" y="2" width="40" height="20" rx="8" fill="#c9884f"/></svg>' +
+    '<div class="stand"><div class="shadow"></div></div><div class="grain"></div></div>' +
+    '<div class="top"><b class="l"></b><b class="r"></b></div>' +
+    '<div class="zoom"><span>.5</span><span class="y">1×</span><span>2</span></div>' +
+    '<div class="bot"><div class="modes"><span>VIDEO</span><span class="y">PHOTO</span><span>PORTRAIT</span></div><div class="last"></div><div class="shut"></div><div class="flip"></div></div>';
+  var qr = sign.querySelector('svg'), qw = doc.createElement('div');
+  qw.className = 'qw';
+  qr.parentNode.insertBefore(qw, qr);
+  qw.appendChild(qr);
+  qw.insertAdjacentHTML('beforeend', '<div class="brk"><i></i><i></i><i></i><i></i></div>');
+  fc.querySelector('.stand').appendChild(sign);
+  fc.insertBefore(pill, fc.querySelector('.bot'));
+  cam.appendChild(fc);
+  VF = { sc: fc.querySelector('.sc'), sign: sign, brk: qw.querySelector('.brk') };
+}
+// u: seconds into the demo's camera beat. The phone comes round to face the sign in its first
+// 0.9 s, a little soft while it moves; the corners lock on at 0.7, before the demo shows the pill
+// at 0.9; the hand never quite stops.
+function aim(u) {
+  if (!VF) return;
+  var a = out3(u / 0.9), k = out3((u - 0.7) / 0.16), w = Math.max(0, u);
+  VF.sign.style.transform = 'translate(' + ((1 - a) * 16 + 1.2 * Math.sin(w * 2.1)) + 'px,' + (0.8 * Math.sin(w * 2.9 + 1)) + 'px) ' +
+    'perspective(520px) rotateY(' + (-26 + 9 * a) + 'deg) rotateZ(' + (-2.6 + 1.6 * a) + 'deg) scale(' + (0.86 + 0.14 * a) + ')';
+  VF.sc.style.filter = 'blur(' + (1.1 * (1 - a)) + 'px)';
+  VF.brk.style.opacity = k;
+  VF.brk.style.transform = 'scale(' + (1.3 - 0.3 * k) + ')';
+}
+
+// The feed cut's staff scan (beat 3's "Scan."): the demo's till shows its camera for 0.8 s, most
+// of it while the staff phone slides in, so the scan never read. The feed lays a copy of that
+// camera screen over the till until just before the thumb taps +1. Through it: the customer's
+// phone held up, their own Wallet pass (cloned from the customer phone), and the till's corners
+// closing on the pass's code and turning yellow, as the counter sign's did in beat 2.
+var SF = null;
+function staffcam(doc) {
+  var cam = doc.getElementById('tCam'), screen = cam && cam.parentNode;
+  if (!cam) return;
+  var css = doc.createElement('style');
+  css.textContent = '.sfc{z-index:5;opacity:0}.sfc .cam{display:block}' +
+    '.sfc .held{position:absolute;left:0;top:0;width:262px;padding:46px 8px 0;height:540px;background:#0c0c0e;border-radius:38px;box-shadow:0 0 0 5px #1d1d20,0 14px 30px rgba(0,0,0,.6)}' +
+    '.sfc .held .pass{width:246px}.sfc .shade{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.45))}';
+  doc.head.appendChild(css);
+  var ov = cam.cloneNode(true);
+  ov.removeAttribute('id');
+  ov.hidden = false;
+  ov.classList.add('sfc');
+  ov.querySelector('.seen').remove();
+  ov.querySelector('.status').textContent = 'Point the camera at the card';
+  screen.insertBefore(ov, screen.querySelector('.island'));
+  SF = { doc: doc, ov: ov, cam: ov.querySelector('.cam'), aim: ov.querySelector('.aim'), held: null };
+}
+function holdUp() {
+  var d = SF.doc, pass = d.querySelector('#vWallet .pass');
+  if (!pass) return false;
+  var held = d.createElement('div');
+  held.className = 'held';
+  held.appendChild(pass.cloneNode(true));
+  // a clone keeps no canvas pixels: copy the printed strip across
+  var from = pass.querySelectorAll('canvas'), to = held.querySelectorAll('canvas');
+  for (var i = 0; i < to.length; i++) to[i].getContext('2d').drawImage(from[i], 0, 0);
+  SF.cam.insertBefore(held, SF.aim);
+  SF.cam.insertAdjacentHTML('beforeend', '<div class="shade"></div>');
+  // where the pass's code sits in the held phone, measured untransformed: the till is still
+  // turning in here, and a bounding box would put the code off the corners' centre
+  var code = held.querySelector('.code'), x = 0, y = 0;
+  for (var el = code; el && el !== held; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+  SF.qx = x + code.offsetWidth / 2; SF.qy = y + code.offsetHeight / 2; SF.qw = code.offsetWidth;
+  held.style.left = SF.cam.clientWidth / 2 - SF.qx + 'px';
+  held.style.top = SF.cam.clientHeight / 2 - SF.qy + 'px';
+  held.style.transformOrigin = SF.qx + 'px ' + SF.qy + 'px';
+  SF.held = held;
+  return true;
+}
+// u: seconds into the first visit; T: when the thumb taps +1
+function aimStaff(u, T) {
+  if (!SF) return;
+  var on = u >= 0 && u < T;
+  SF.ov.style.opacity = on ? 1 - clamp((u - (T - 0.2)) / 0.12) : 0;
+  if (!on || (!SF.held && !holdUp())) return;
+  var a = out3(u / 0.75), k = out3((u - 0.6) / 0.18), s = 0.62;
+  SF.held.style.transform = 'translate(' + ((1 - a) * -22 + 1.5 * Math.sin(u * 2.4)) + 'px,' + ((1 - a) * 40 + Math.sin(u * 3.1)) + 'px) ' +
+    'rotate(' + (-11 + 7 * a) + 'deg) scale(' + s + ')';
+  SF.held.style.filter = 'blur(' + (1.2 * (1 - a)) + 'px)';
+  var full = SF.cam.clientWidth * 0.66, tight = SF.qw * s + 22;
+  SF.aim.style.width = full + (tight - full) * k + 'px';
+  SF.aim.style.setProperty('--c', 'rgba(255,' + Math.round(255 - 41 * k) + ',' + Math.round(255 - 245 * k) + ',' + (0.87 + 0.13 * k) + ')');
+}
+
+// The feed cut's week (see cut()). render.mjs calls skipWeek() in place of the short cut's skip:
+// it clicks the demo on to its last visit, whose pass lands stamps from the third on over a card
+// that already shows three, then reworks that pass to start from one: the boxes for stamps 2 and 3
+// are painted back empty from the card as it stood before the click, and land like the rest, every
+// stamp on the week's beat, the card's light after them. week() keeps the count, the reward line,
+// the lock-screen note and the day word in step with what has landed.
+var WK = null;
+function day(i, need) { return ['Tue', 'Wed', 'Thu', 'Fri'][Math.min(3, Math.floor(i * 4 / need))]; }
+window.skipWeek = function () {
+  var w = CUT.week, doc = $('#demo').contentDocument, win = $('#demo').contentWindow;
+  var empty = doc.querySelector('#vWallet .strip canvas');   // before the click: the card's first visit, drawn as it was
+  var st = doc.getElementById('stage'), cap = doc.getElementById('caption');
+  for (var k = 0; cap.dataset.cap !== '4' && k < 20; k++) st.click();
+  var pass = doc.querySelector('#vWallet .pass'), strip = pass.querySelector('.strip'), base = strip.querySelector('canvas');
+  var P = win.PrintedCard, W = P.STRIP_WIDTH, H = P.STRIP_HEIGHT, b = P.boxes(w.need, W, H, false), r = b.radius + 2;
+  var have = w.need - strip.querySelectorAll('.land').length;   // stamps the base already shows (3 for an 8-stamp card)
+  var one = doc.createElement('canvas'), g = one.getContext('2d');
+  one.width = W; one.height = H;
+  g.drawImage(base, 0, 0);
+  var lands = [];
+  for (var i = 1; i < have; i++) {
+    var c = b.centres[i], land = doc.createElement('canvas');
+    land.width = land.height = Math.ceil(2 * r);
+    land.getContext('2d').drawImage(base, c[0] - r, c[1] - r, 2 * r, 2 * r, 0, 0, 2 * r, 2 * r);
+    g.clearRect(c[0] - r, c[1] - r, 2 * r, 2 * r);
+    g.drawImage(empty, c[0] - r, c[1] - r, 2 * r, 2 * r, c[0] - r, c[1] - r, 2 * r, 2 * r);
+    land.className = 'land';
+    land.style.cssText = 'left:' + (c[0] - r) / W * 100 + '%;top:' + (c[1] - r) / H * 100 + '%;width:' + 2 * r / W * 100 + '%;height:' + 2 * r / H * 100 + '%';
+    lands.push(land);
+  }
+  one.className = base.className;
+  strip.replaceChild(one, base);
+  var rest = strip.querySelectorAll('.land'), after = rest[0] || null;
+  lands.forEach(function (l) { strip.insertBefore(l, after); });
+  strip.querySelectorAll('.land').forEach(function (l, i) { l.style.animationDelay = w.first + w.gap * i + 's'; });
+  var lit = strip.querySelector('.lit');
+  if (lit) {
+    lit.classList.remove('on');
+    lit.style.transition = 'opacity .45s ease-out ' + w.lit + 's';
+    void lit.offsetWidth;
+    lit.classList.add('on');
+  }
+  // the note from the first stamp stays up and counts: the demo would drop it and bring it back
+  doc.getElementById('note').classList.add('show');
+  var count = pass.querySelector('.pass-count span'), reward = pass.querySelector('.pass-field span'), wide = 0;
+  // as on the opening's card: the count keeps its widest width, so the shop's name never rewraps
+  // mid-week. Measured untransformed: the phone is still scaling back from the till's turn here.
+  for (var n = 1; n <= w.need; n++) { count.textContent = n + ' of ' + w.need; count.parentNode.style.minWidth = ''; wide = Math.max(wide, count.parentNode.offsetWidth); }
+  count.parentNode.style.minWidth = Math.ceil(wide) + 'px';
+  WK ={ count: count, reward: reward, full: reward.textContent, note: doc.getElementById('noteText') };
+};
+// u: seconds since the skip. A stamp counts once its press is home, 0.15 s into its landing.
+function week(u, w) {
+  var day$ = $('#day');
+  if (!WK || u < 0) { day$.style.opacity = 0; return; }
+  var n = 1;
+  for (var i = 1; i < w.need; i++) if (u >= w.first + w.gap * (i - 1) + 0.15) n = i + 1;
+  if (u < w.lit + 0.5) {
+    WK.count.textContent = n + ' of ' + w.need;
+    WK.reward.textContent = n < w.need ? (w.need - n) + ' more for a ' + REWARD + '.' : WK.full;
+    WK.note.textContent = n + ' of ' + w.need + ' stamps';
+  }
+  var d = n > 1 ? day(n - 2, w.need - 1) : '', since = u - (w.first + w.gap * (n - 2) + 0.15);
+  if (d !== day$.textContent && d) day$.textContent = d;
+  var fade = CUT.hold ? 1 - clamp((u + CUT.skip - CUT.hold[0] - CUT.hold[1] + 0.1) / 0.25) : 1;
+  day$.style.opacity = d ? fade : 0;
+  var fresh = n > 1 && (n === 2 || day(n - 2, w.need - 1) !== day(n - 3, w.need - 1)) ? clamp(since / 0.18) : 1;
+  day$.style.transform = 'scale(' + (1.18 - 0.18 * out3(fresh)) + ')';
+  day$.classList.toggle('done', n === w.need);
+}
 
 function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 function out3(x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }
@@ -132,8 +450,120 @@ function show(el, t, t0, t1, rise) {
   el.style.transform = 'translateY(' + ((1 - a) * (rise == null ? 24 : rise)) + 'px)';
 }
 
+// The feed cut's card is the demo's own Wallet pass, lifted out of a second copy of the demo
+// that never plays (render.mjs steps only #demo's clock): the product's card, not a drawing of
+// it. Its n stamps are the service's own (the demo's printed.js), cut out and laid over the
+// empty strip as the demo's renderPasses() does, each hidden until opening() shows it.
+// The cups that hop in are those same stamped boxes and nothing else: the card drawn again by
+// printed.js at three times the size, so a box is still sharp at CUP times its width, and each
+// box cut out as a disc. PASS.boxes says where each box sits on this page (centre x, centre y,
+// radius) while the card is at rest.
+var PASS = null, CUP = 2.3;
+function pass(n) {
+  if (PASS) return PASS;
+  var w = $('#pass').contentWindow, doc = w.document, el = doc.querySelector('#vWallet .pass'), logo = el && el.querySelector('.mark img');
+  if (!logo || !logo.complete || !el.querySelector('.strip canvas')) return null;   // the demo draws it once its logo has loaded
+  var css = doc.createElement('style');
+  css.textContent = 'html,body{background:transparent !important;overflow:hidden}body>:not(.pass),.pass .code{display:none !important}';
+  doc.head.appendChild(css);
+  doc.body.appendChild(el);
+  // "1 of 8" is narrower than "0 of 8", enough to let the shop's name back onto one line and shift
+  // the whole strip up: the count keeps its widest width, so the boxes stay where the cups land
+  var S = StampCard.settings({}), count = el.querySelector('.pass-count span'), wide = 0;
+  for (var k = 0; k <= n; k++) { count.textContent = k + ' of ' + S.stamps; wide = Math.max(wide, count.parentNode.getBoundingClientRect().width); }
+  count.parentNode.style.minWidth = wide + 'px';
+  $('#pass').style.height = el.offsetHeight + 'px';
+  function canvas(w, h, d) { var c = (d || doc).createElement('canvas'); c.width = w; c.height = h; return c; }
+  var P = w.PrintedCard, W = P.STRIP_WIDTH, H = P.STRIP_HEIGHT;
+  function printed(k) {
+    var c = canvas(k * W, k * H);
+    c.getContext('2d').putImageData(new ImageData(P.render({ bg: S.color, fg: S.fg, required: S.stamps, count: n, lit: false, logoKey: 'gull',
+      logo: function (k) { var g = canvas(k, k).getContext('2d'); g.drawImage(logo, 0, 0, k, k); return g.getImageData(0, 0, k, k).data; } }, k * W, k * H).data, k * W, k * H), 0, 0);
+    return c;
+  }
+  var b = P.boxes(S.stamps, W, H, false), r = b.radius + 2, strip = printed(1);
+  var B = P.boxes(S.stamps, 3 * W, 3 * H, false), R = Math.floor(B.radius), big = printed(3);
+  var at = el.querySelector('.strip').getBoundingClientRect(), zoom = 1.7, px = at.width * zoom / W;   // zoom: #card iframe's scale
+  PASS = { need: S.stamps, count: count, reward: el.querySelector('.pass-field span'), lands: [], cups: [], boxes: [] };
+  for (var i = 0; i < n; i++) {
+    var c = b.centres[i], land = canvas(Math.ceil(2 * r), Math.ceil(2 * r));
+    land.getContext('2d').drawImage(strip, c[0] - r, c[1] - r, 2 * r, 2 * r, 0, 0, 2 * r, 2 * r);
+    land.className = 'land';
+    land.style.cssText = 'animation:none;opacity:0;left:' + (c[0] - r) / W * 100 + '%;top:' + (c[1] - r) / H * 100 + '%;width:' + 2 * r / W * 100 + '%;height:' + 2 * r / H * 100 + '%';
+    el.querySelector('.strip').appendChild(land);
+    PASS.lands.push(land);
+    var C = B.centres[i], cup = canvas(2 * R, 2 * R, document), rad = b.radius * px;
+    cup.getContext('2d').drawImage(big, C[0] - R, C[1] - R, 2 * R, 2 * R, 0, 0, 2 * R, 2 * R);
+    cup.className = 'cup';
+    cup.style.width = cup.style.height = 2 * rad + 'px';
+    $('#open').appendChild(cup);
+    PASS.cups.push(cup);
+    PASS.boxes.push([$('#card').offsetLeft + at.left * zoom + c[0] * px, $('#card').offsetTop + at.top * zoom + c[1] * px, rad]);
+  }
+  return PASS;
+}
+
+// Where a cup is at t: null before it sets off, else its centre (x, y), size (s, in boxes), squash
+// (sx, sy) and lean (rot, degrees). It hops along the line the first row of boxes stands on,
+// squashing where it touches down and stretching in the air, then jumps and drops into its box,
+// shrinking to the box's size as it comes down; it presses in a little past that and springs back.
+function hop(t, cup, box) {
+  var F = box[1] + box[2], R = box[2] * CUP, ta = cup.from[0], xa = cup.from[1], g = 0, q = null;
+  if (t < ta) return null;
+  cup.hops.forEach(function (h) {
+    var d = t < h[0] ? h[0] - t : Math.max(0, t - h[0] - h[3]);
+    g = Math.max(g, Math.exp(-d * d / 0.0025));
+  });
+  cup.hops.forEach(function (h) {
+    if (!q && t < h[0]) {
+      var u = (t - ta) / (h[0] - ta), st = 0.1 * (1 - g) * Math.abs(2 * u - 1), sy = 1 + st - 0.22 * g;
+      q = { x: xa + (h[1] - xa) * u, y: F - h[2] * 4 * u * (1 - u) - R * sy, s: CUP, sx: 1 - 0.6 * st + 0.2 * g, sy: sy, rot: 8 * Math.sin(2 * Math.PI * u) };
+    } else if (!q && t < h[0] + h[3]) q = { x: h[1], y: F - R * 0.78, s: CUP, sx: 1.2, sy: 0.78, rot: 0 };
+    ta = h[0] + h[3]; xa = h[1];
+  });
+  if (q) return q;
+  var u = (t - ta) / (cup.drop[0] - ta), tau = t - cup.drop[0];
+  if (u >= 1) return { x: box[0], y: box[1], s: 1 - 0.15 * Math.exp(-8 * tau) * Math.sin(20 * tau), sx: 1, sy: 1, rot: 0 };
+  var st = 0.1 * (1 - g) * (u < 0.5 ? 1 - 2 * u : (2 * u - 1) * (1 - u) * 4), sy = 1 + st - 0.22 * g;
+  return { x: xa + (box[0] - xa) * u, y: (F - R * sy) * (1 - u) + box[1] * u - cup.drop[1] * 4 * u * (1 - u), s: CUP + (1 - CUP) * u * u,
+    sx: 1 - 0.6 * st + 0.2 * g, sy: sy, rot: 8 * Math.sin(2 * Math.PI * u) * (1 - u) };
+}
+
+// The feed cut's first beat: the cups hop in from the left, the card rises under the first, each
+// cup drops into its box and is the stamp there (the card's own count and reward lines keep up,
+// worded as the demo words them), the second line arrives with the last two, and the card slides
+// down and out. A cup that has landed gives way to the same stamp inside the pass, so the stamps
+// leave with the card.
+function opening(t, c) {
+  var o = c.open, p = pass(o.cups.length), x = clamp((t - o.out) / 0.55), n = 0;
+  $('#open').style.opacity = 1 - clamp((t - c.loop + 0.25) / 0.25);
+  show($('#open .o2'), t, o.line2);
+  $('#card').style.transform = 'translateY(' + ((1 - out3((t - o.rise) / 0.6)) * 640 + x * x * 720) + 'px)';
+  if (!p) return;
+  o.cups.forEach(function (cup, i) {
+    var el = p.cups[i], b = p.boxes[i], q = hop(t, cup, b), down = t - cup.drop[0];
+    if (down >= 0) n++;
+    p.lands[i].style.opacity = clamp((down - 0.24) / 0.06);
+    el.style.opacity = q ? 1 - clamp((down - 0.3) / 0.1) : 0;
+    if (!q) return;
+    var lift = clamp((q.s - 1) / (CUP - 1));
+    el.style.transform = 'translate(' + (q.x - b[2]) + 'px,' + (q.y - b[2]) + 'px) scale(' + q.s * q.sx + ',' + q.s * q.sy + ') rotate(' + q.rot + 'deg)';
+    el.style.filter = lift ? 'drop-shadow(0 ' + 5 * lift + 'px ' + 6 * lift + 'px rgba(40,30,20,' + 0.3 * lift + '))' : 'none';
+  });
+  p.count.textContent = n + ' of ' + p.need;
+  p.reward.textContent = (p.need - n) + ' more for a ' + REWARD + '.';
+}
+
 window.render = function (t) {
   var c = CUT;
+  if (c.open) {
+    opening(t, c);
+    aim(t - c.loop);
+    aimStaff(t - c.staff[0], c.staff[1]);
+    week(t - c.skip, c.week);
+    document.documentElement.style.setProperty('--night', clamp((t - c.endIn) / 0.4));
+    document.querySelectorAll('#cap-stamp .d span').forEach(function (el, i) { show(el, t, c.words[i], null, 10); });
+  }
   $('#hook').style.opacity = t < c.hookOut ? 1 : 1 - clamp((t - c.hookOut) / 0.25);
   show($('#hook .h1'), t, -1);
   show($('#hook .h2'), t, c.hook[1]);
