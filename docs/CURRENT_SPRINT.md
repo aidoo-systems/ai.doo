@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-09: the stamps feed cut, posted (owner, through Buffer; PR #161)
+
+The feed cut from `item/stamps-video-look` (#161, 24.0s, 9:16) went out through Buffer on 2026-12-08 at 19:00: Facebook, Instagram and TikTok, with the "Free until your 50th customer" words (D-047). Instagram post `6b17498db97aa26dc9092d97`, TikTok `6b17498d471145638bdc3498`, Facebook `6b17498c47d203cbe2c6548a`. No video title was set, so Facebook and TikTok show "Untitled Video" (Facebook's can't be changed once published). It was rendered before P2.1r, so its till still locks the corners yellow, which the page no longer does (D-048); the posted video stays as it is, and a re-render matters only if it is posted again. **Next:** Codex reviews #161 once its limit resets (2026-12-10 10:04 UTC), then the owner merges it so `main` holds the code behind the posted video.
 
 ## 2026-12-08: the stamps demo plays the three scenes (P2.1r, D-048)
 
