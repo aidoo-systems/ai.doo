@@ -3,3 +3,6 @@
 # Bump both together, in a PR, so CI proves the pair before deploy uses it.
 mkdocs==1.6.1
 mkdocs-material==9.7.6
+# Material pulls this in unpinned. 14.0 (2026-12-14) needs Pygments 2.20, and the
+# deploy runner's system Pygments is 2.19.2, so the docs build and the deploy failed.
+pymdown-extensions==13.1.2
