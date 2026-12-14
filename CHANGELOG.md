@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **The chat works on aidoo.im**: the site now answers on aidoo.im as well as aidoo.biz, and the chat on the homepage and the PIKA and VERA pages calls its API on whichever name the page was opened on. It used to call aidoo.biz by its full address, which the API turns away from an aidoo.im page
 - **No flash when a pour is let go** (P2.1i): the result's pop no longer pushes a scrollbar under the game on a desktop browser, and the scene repaints at once whenever its size changes, so it never shows a blank frame
 
 ### Changed
