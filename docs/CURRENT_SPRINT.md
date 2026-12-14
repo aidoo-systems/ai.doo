@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-09
+Last updated: 2026-12-14
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-14: the site answers on aidoo.im too (owner, on the VPS; PR #172)
+
+The owner bought aidoo.im at name.com and pointed it and `www.aidoo.im` at the VPS. Caddy's site block now lists all four names (aidoo.biz, www.aidoo.biz, aidoo.im, www.aidoo.im) over the same folder, and each has its own certificate. The same edit added the 404 rule (CLAUDE.md VPS step 7), so a missing page shows the 404 page on every name: P2.1l's Caddy step is done, and only the owner's look on a phone is left. aidoo.biz stays the official name (canonicals, Open Graph, sitemap); making aidoo.im the official one would be its own piece of work. `docs.`, `stamps.` and `board.` are aidoo.biz only, and aidoo.im has no mail records. #172 makes the chat call `/api/chat` by a relative path, since the API turns away an aidoo.im page calling aidoo.biz. **Next:** the owner merges #172, then asks the chat a question on aidoo.im/pika/.
 
 ## 2026-12-09: the stamps feed cut, posted (owner, through Buffer; PR #161)
 
