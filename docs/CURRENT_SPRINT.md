@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-09
+Last updated: 2026-12-14
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-14: Woodbourne Deli meeting booked; free-until-50 notes drafted (owner)
+
+The owner phoned Woodbourne Deli (#62) and has a demo meeting on Wednesday 2026-12-16. Their paper card (photos in `internal/woodbourne/source/card-photos/`, untracked): forest green front, taupe back, 9 stamps and the 10th cup of coffee free; `shop.json` still says 10 stamps, a Fire Island sauce and sage. **Next:** rebuild their pack to match (sign, staff guide, briefing, leaflet, free until 50), create the shop at stamps.aidoo.biz/owner and test the sign's QR before Wednesday. Notes telling past contacts about free until 50 are drafted in `internal/outreach/2026-12-09-free-until-50.md` (untracked): Roots by the Sea and Drewry's to send, Coffee Corner the owner's call, seven to pop in on; nothing sent.
 
 ## 2026-12-09: the stamps feed cut, posted (owner, through Buffer; PR #161)
 
