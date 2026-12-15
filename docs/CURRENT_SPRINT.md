@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-15: consulting goes under the owner's name; the studio site stays (D-050, owner)
+
+The owner asked whether to lean towards software consultancy, with a write-up from Codex proposing a reworked aidoo.biz. Decided in a plain chat (D-050): aidoo.biz stays the studio and gains one band for work made to order (P2.1t, Proposed); consulting is sold in the first person from a one-page site on a `.im` domain in the owner's own name, contracted through Aidoo Systems (a new project, captured as the idea `Ideas/personal-site`); on social, only the personal LinkedIn profile changes. Nothing built. **Next action: the owner** checks his employment terms allow outside work in the same field, then registers the domain. Then the LinkedIn profile is drafted, before either build.
 
 ## 2026-12-14: the site answers on aidoo.im too (owner, on the VPS; PR #172)
 
@@ -60,6 +64,7 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 
 ## Owner gates — waiting on a human
 
+- Consulting (D-050): check your employment terms allow outside work in the same field; then register a `.im` domain in your own name. After that, in this order: the personal LinkedIn profile (Claude can draft it), `/go personal-site` for the one-page site, and `/next P2.1t` for the homepage band.
 - P2.1r (the stamps demo's scenes): merge #169 (watch `/stamps/` on a phone first if you like: scan, till, week; tap to skip, Pause anywhere). Then re-render #161's feed cut against the new demo loop: its `demoBeats()`, `viewfinder()`, `staffcam()` and `skipWeek()` copy or overlay the old loop.
 - P2.1q: read the new deal on /stamps/ on a phone, then merge; tell Davison's they're free again until 50. Rebuild the untracked per-shop packs (`internal/davisons/`, `windsor/`, `woodbourne/`, `gelatory/`, `coffee-corner/`: their leaflet and briefing still say two weeks) with `internal/stamp-pack/make_pack.py`.
 - P2.0l (their name on the pour): open a `?name=` link on a phone and judge all three screens.
