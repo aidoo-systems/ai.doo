@@ -117,6 +117,37 @@ def test_text_on_every_game_card_meets_aa_contrast():
     assert ratio("#faeed6", quiet) >= 4.5, quiet
 
 
+def _webp_size(rel):
+    data = (REPO_ROOT / rel).read_bytes()
+    assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", rel
+    kind = data[12:16]
+    if kind == b"VP8 ":
+        return (
+            int.from_bytes(data[26:28], "little") & 0x3FFF,
+            int.from_bytes(data[28:30], "little") & 0x3FFF,
+        )
+    assert kind == b"VP8X", kind
+    return (
+        1 + int.from_bytes(data[24:27], "little"),
+        1 + int.from_bytes(data[27:30], "little"),
+    )
+
+
+def test_reality_checks_card_is_the_desk_in_the_new_art():
+    # P2.1s, D-051: the card is the desk's green, a dark solid card like Thunee's (no `light`),
+    # the art is the 1024x500 feature graphic, and the alt text says what it now draws
+    html = _text("index.html")
+    cards = dict(re.findall(r"\.w-([a-z]+)\{([^}]*)\}", html))
+    assert cards["reality"] == "--c:#3e4c42;--t:#f4ead9;--g:#8fb39b"
+    assert '<article class="work w-reality" id="reality-check">' in html
+    assert _webp_size("images/work/reality-check.webp") == (1024, 500)
+    assert (REPO_ROOT / "images/work/reality-check.webp").stat().st_size < 80_000
+    assert (
+        'alt="Reality Check: News Bluff, three newspaper clippings and a red '
+        '\'FAKE\' stamp on a green desk"'
+    ) in html
+
+
 # --- D-019: play on the studio pages -------------------------------------------------
 
 
@@ -476,7 +507,7 @@ def test_the_share_card_is_the_right_size_and_every_page_asks_for_the_new_one():
             want = (
                 "https://aidoo.biz/og-plain.jpg?v=1"
                 if rel.startswith(("pika/", "vera/"))
-                else "https://aidoo.biz/og-image.jpg?v=7"
+                else "https://aidoo.biz/og-image.jpg?v=8"
             )
             assert url == want, rel
             asked[rel] = asked.get(rel, 0) + 1
