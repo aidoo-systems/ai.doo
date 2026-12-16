@@ -144,7 +144,7 @@ def test_reality_checks_card_is_the_desk_in_the_new_art():
     assert (REPO_ROOT / "images/work/reality-check.webp").stat().st_size < 80_000
     assert (
         'alt="Reality Check: News Bluff, three newspaper clippings and a red '
-        '\'FAKE\' stamp on a green desk"'
+        "'FAKE' stamp on a green desk\""
     ) in html
 
 
