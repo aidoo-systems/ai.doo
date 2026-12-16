@@ -1,6 +1,6 @@
 # Current Sprint
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
 
@@ -64,6 +64,7 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 
 ## Owner gates — waiting on a human
 
+- P2.1s (Reality Check on the homepage, D-051): look at the card on a phone and on a desktop (stills in `internal/prototypes/asset-refresh-stills/rc-*.png`; the runner-up is `rc-newsprint-1200.png`), then merge the PR. Then upload the redrawn banners (the line below).
 - Consulting (D-050): check your employment terms allow outside work in the same field; then register a `.im` domain in your own name. After that, in this order: the personal LinkedIn profile (Claude can draft it), `/go personal-site` for the one-page site, and `/next P2.1t` for the homepage band.
 - P2.1r (the stamps demo's scenes): merge #169 (watch `/stamps/` on a phone first if you like: scan, till, week; tap to skip, Pause anywhere). Then re-render #161's feed cut against the new demo loop: its `demoBeats()`, `viewfinder()`, `staffcam()` and `skipWeek()` copy or overlay the old loop.
 - P2.1q: read the new deal on /stamps/ on a phone, then merge; tell Davison's they're free again until 50. Rebuild the untracked per-shop packs (`internal/davisons/`, `windsor/`, `woodbourne/`, `gelatory/`, `coffee-corner/`: their leaflet and briefing still say two weeks) with `internal/stamp-pack/make_pack.py`.
@@ -75,7 +76,7 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 - P2.1l (a 404 that plays): first add the Caddy `handle_errors` rule (CLAUDE.md, VPS step 7); aidoo.biz/nope returns an empty 404 today. Then flick the ball on a phone.
 - P2.0c (the live board): merged (#98) and live; the board answers since the VPS fix. Partly seen: the branch was played ("Love it."). Last check: play one game on aidoo.biz and see the given name on the week's board (`curl -s "https://aidoo.biz/api/pour/board?skin=wobbly-gull"` shows the row); then the row is Complete.
 - Upload `images/brand/ai-doo-avatar-1024.png` as the avatar on GitHub, LinkedIn, YouTube, TikTok and the store developer pages, and the matching `images/brand/ai-doo-banner-*.png` as each profile's background. Paste the homepage link into a chat to see the new share card.
-- Upload the redrawn profile banners (2026-11-12): `images/brand/ai-doo-banner-linkedin-company.png` and `-linkedin-personal.png` to LinkedIn, `-youtube.png` to YouTube, and `-header.png` wherever a 1500x500 header is used.
+- Upload the redrawn profile banners (2026-11-12): `images/brand/ai-doo-banner-linkedin-company.png` and `-linkedin-personal.png` to LinkedIn, `-youtube.png` to YouTube, and `-header.png` wherever a 1500x500 header is used. Redrawn again by P2.1s (2026-12-16, Reality Check's new art): after it merges, upload the Facebook cover (`ai-doo-banner-facebook.png`), `-linkedin-company.png` and `-youtube.png` again. The header and personal LinkedIn banners did not change.
 - Send the follow-ups on 2026-10-27, find a working Villa Gaiety address, and keep up the outreach (2–3 hours a week). Set up a Google Ads account for the Submarine Panic campaign (about £50, D-015) once its analytics release is live.
 - Fix the two stray DNS records.
 - The Pomodorable screen recordings in Downloads could become a 15-second clip for TikTok and Instagram, if wanted.
@@ -87,6 +88,9 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 - Stamp card walk-ins (packs in `internal/<shop>/`, printed): go back with the framed sign. Windsor Coffee Co: ask when the manager is in. Woodbourne Deli: its one follow-up went 2026-11-21 (email), unanswered, so it stops unless they write. Get Stuffed: its one follow-up went 2026-11-30; stop there. Gelatory and Coffee Corner both declined for now (2026-11-26): no visit unless they write. Each shop goes on `stamps.aidoo.biz/owner` with its exact slug (`windsor-coffee`, `gelatory`, `coffee-corner`, `woodbourne-deli`) before its sign is shown, so the QR works.
 
 ## Work log
+
+### 2026-12-16
+- **P2.1s built** (D-051, Ready For Test): Reality Check's homepage card is the desk's green (`#3e4c42`) with the feature graphic as its art, a dark solid card like Thunee's (no `light` class; nothing read it). New alt text. The paragraph is unchanged; it matches the store listing. The privacy page and the promo-games footer only name the game, so they needed nothing. The share image (`og-image.jpg?v=8`), the Facebook cover, and the YouTube and LinkedIn company banners are redrawn; the header and personal LinkedIn banners came out unchanged. Only the Reality Check tiles differ from the old files. Branch `item/P2.1s-reality-check-desk`; the owner merges.
 
 ### 2026-12-08
 - **P2.1r built** (D-048): the demo's three scenes on `/stamps/`, from the stills' picks B, A, A. `card.js` now holds the loop and the week (`loop()`, `weekAt()`), and the page plays them. Ready For Test; the owner judges it on a phone. #161 not touched.
