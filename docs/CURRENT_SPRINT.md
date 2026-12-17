@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-17: the personal page on keithn.aidoo.biz too; the socials link aidoo.im (D-050, D-049 amended, owner)
+
+D-050's gate is cleared: the owner registered his `.im` domain, and his employer is fine with the outside work (2026-12-15). Claude drafted the personal LinkedIn profile (`internal/linkedin/2026-12-15-profile-draft.md`, untracked: headline options, About, the Aidoo Systems entry, and seven facts for the owner to check), and the owner parked it. In a plain chat the owner wanted `keithn.aidoo.biz` after all, as a fun page about himself, so D-050 is amended: one page on both names, the `.im` the one anything lasting points at. The studio's socials stay about the studio, games and apps, not software first (owner). Their bios link aidoo.im from now on, for its trust on the Island (D-049 amended); aidoo.biz stays the official name. **Next action: the owner** changes the three bio links; then `/go personal-site` when he wants the page.
 
 ## 2026-12-16: Woodbourne Deli is live, the second shop on the stamp card (owner)
 
@@ -73,7 +77,8 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 ## Owner gates — waiting on a human
 
 - P2.1s (Reality Check on the homepage, D-051): look at the card on a phone and on a desktop (stills in `internal/prototypes/asset-refresh-stills/rc-*.png`; the runner-up is `rc-newsprint-1200.png`), then merge the PR. Then upload the redrawn banners (the line below).
-- Consulting (D-050): check your employment terms allow outside work in the same field; then register a `.im` domain in your own name. After that, in this order: the personal LinkedIn profile (Claude can draft it), `/go personal-site` for the one-page site, and `/next P2.1t` for the homepage band.
+- Consulting (D-050): `/go personal-site` for the page about you, at `keithn.aidoo.biz` and your `.im` domain (amended 2026-12-17); `/next P2.1t` for the homepage band. The LinkedIn profile is parked, with a first draft in `internal/linkedin/` for when you pick it up.
+- Socials (D-049, amended): change the Facebook, Instagram and TikTok bio links to aidoo.im.
 - P2.1r (the stamps demo's scenes): merge #169 (watch `/stamps/` on a phone first if you like: scan, till, week; tap to skip, Pause anywhere). Then re-render #161's feed cut against the new demo loop: its `demoBeats()`, `viewfinder()`, `staffcam()` and `skipWeek()` copy or overlay the old loop.
 - P2.1q: read the new deal on /stamps/ on a phone, then merge; tell Davison's they're free again until 50. Rebuild the untracked per-shop packs (`internal/davisons/`, `windsor/`, `gelatory/`, `coffee-corner/`: their leaflet and briefing still say two weeks) with `internal/stamp-pack/make_pack.py`; Woodbourne's is done.
 - P2.0l (their name on the pour): open a `?name=` link on a phone and judge all three screens.
