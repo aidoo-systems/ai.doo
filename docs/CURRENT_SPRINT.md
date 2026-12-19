@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-17
+Last updated: 2026-12-19
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-18: the Submarine Panic play video, on YouTube and the Play listing (owner)
+
+Real footage this time, the sibling of Reactor Panic's "It starts at the end": submarine-panic's recorder (submarine-panic PR #13) stages one patrol from a quiet start to the periscope look that gets her sunk, and `scripts/promo-video/submarine.py` cuts it into 30.8s at 1080x1920 with the game's own sound and its own type (Open Sans SemiBold, amber, double-struck). The owner picked hook A from three boards of stills and approved cut 1, then put it on YouTube ("Submarine Panic: keep her alive") and in the Play listing's Video field. The YouTube words and Play steps are section 5 of `internal/linkedin/2026-12-18-posts-and-youtube.md` (untracked); the MP4 and boards are in `internal/prototypes/submarine-video/` (untracked) in the primary checkout. **Next:** the owner merges this PR and submarine-panic #13; the App Store link in the YouTube description is still a placeholder.
 
 ## 2026-12-17: the personal page on keithn.aidoo.biz too; the socials link aidoo.im (D-050, D-049 amended, owner)
 
@@ -102,6 +106,9 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 - Stamp card walk-ins (packs in `internal/<shop>/`, printed): go back with the framed sign. Windsor Coffee Co: ask when the manager is in. Woodbourne Deli is live (its own line above). Get Stuffed: its one follow-up went 2026-11-30; stop there. Gelatory and Coffee Corner both declined for now (2026-11-26): no visit unless they write. Each shop goes on `stamps.aidoo.biz/owner` with its exact slug (`windsor-coffee`, `gelatory`, `coffee-corner`) before its sign is shown, so the QR works.
 
 ## Work log
+
+### 2026-12-18
+- **The Submarine Panic play video (owner, in a side chat; no roadmap row).** `submarine.py` and the game's font moved into `scripts/promo-video/` from the untracked prototype folder (the import of `reactor.py` is now a sibling import); README section "The Submarine Panic play video". The video itself is untracked, like Reactor's. Checked: frames as stills, sound peak -0.4 dB. Not checked by Claude: listening to it.
 
 ### 2026-12-16
 - **P2.1s built** (D-051, Ready For Test): Reality Check's homepage card is the desk's green (`#3e4c42`) with the feature graphic as its art, a dark solid card like Thunee's (no `light` class; nothing read it). New alt text. The paragraph is unchanged; it matches the store listing. The privacy page and the promo-games footer only name the game, so they needed nothing. The share image (`og-image.jpg?v=8`), the Facebook cover, and the YouTube and LinkedIn company banners are redrawn; the header and personal LinkedIn banners came out unchanged. Only the Reality Check tiles differ from the old files. Branch `item/P2.1s-reality-check-desk`; the owner merges.

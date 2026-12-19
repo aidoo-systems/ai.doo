@@ -13,6 +13,8 @@ deploy's exclude list.
 | `submarine.html` | The Submarine Panic video: a stranger annihilated the owner's score on the live Fleet Board |
 | `stills/` | Game plates for `submarine.html`, copied from submarine-panic's store screenshots |
 | `reactor.py` | The Reactor Panic video: cuts footage recorded from the game itself (see below) |
+| `submarine.py` | The Submarine Panic play video: cuts footage recorded from the game itself (see below) |
+| `OpenSans-SemiBold-godot.ttf` | The game's own type for `submarine.py`, taken out of Godot 4.6 (its built-in font) |
 | `encode.py` | Frames to MP4 with PyAV, for machines with no ffmpeg on the PATH |
 | `posts.md` | Which video goes on which account, and the words to post with it |
 
@@ -127,9 +129,41 @@ Two things are deliberately left out:
   harness's staged captain, "BEST 41,220 / #137 OF 5,120", which would contradict the
   real board in the same video. Only the two patrol plates in `stills/` are used.
 
-The plates are stills with a slow drift, not footage: submarine-panic has no capture
-tool yet (its V.1), so there is no equivalent of reactor-panic's `tools/promo_film.gd`
-to record from. Real footage needs that tool, or a screen recording from a phone.
+The plates are stills with a slow drift, not footage: when it was made, submarine-panic had no
+capture tool. It has one now (below).
+
+## The Submarine Panic play video
+
+`submarine.py` is `reactor.py`'s sibling: real footage with the game's own sound. It cuts what
+submarine-panic's `tools/promo_film.ps1` records (one staged patrol as 1080x1920 frames at 30 a
+second, `f.wav` and `marks.json`; submarine-panic PR #13) into "It starts at the end", 30.8s.
+It opens on that patrol's loss, hull at 3% ("This is your fault"), goes back to the quiet start
+("Earlier that patrol / you were told / to keep her quiet", the ping on the last line), two
+ships sunk ("Not a scratch on her"), then "But then / you wanted a look" over the periscope.
+With no words, the kill through the scope, "THEY HAVE US", the charges, the loss, the stamped
+patrol report, and the title screen with "On Google Play and the App Store" and the wordmark.
+Captions are the game's own type (Open Sans SemiBold, which Godot draws everything in), spaced
+capitals double-struck like the title, in its amber, in a band over the boat's cutaway so they
+stay off the sonar disc and out of the bottom quarter that YouTube's buttons cover. The owner
+picked hook A of three (boards of stills, `--board A|B|C`) and approved cut 1 on 2026-12-18; it
+is on YouTube and the Play listing's Video field. Words and settings are in the 2026-12-18 posts
+note (`internal/linkedin/`).
+
+```
+# 1. Record the take, from a submarine-panic checkout (about a minute; a game window shows)
+powershell -File tools/promo_film.ps1 -Out C:/tmp/sub-film2
+
+# 2. Cut it (pip install av pillow numpy fonttools brotli)
+py submarine.py C:/tmp/sub-film2 out/submarine-starts-at-the-end-9x16.mp4 --cut A
+py submarine.py C:/tmp/sub-film2 out/submarine-strip.jpg --strip A    # stills only
+```
+
+The timeline is `CUTS` at the top of `submarine.py`, in seconds from the take's `take` mark, so
+a new recording that runs the same way cuts the same. The ending is staged in submarine-panic's
+`tools/promo_film_stage.gd`: she is sighted, and the hunter's charges are walked onto her depth
+and hit three times as hard, so the loss comes in seconds. The report and title show a staged
+captain and board dispatch; the owner's save is put back afterwards. The sound is the game's,
+about 3.5 dB louder, peaking at -0.4 dB; nobody had listened to it on a phone before the owner.
 
 ## Changing a video
 
