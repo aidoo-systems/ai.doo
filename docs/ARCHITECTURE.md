@@ -1,7 +1,7 @@
 # Architecture — aidoo.biz
 
-Last updated: 2026-09-30
-Status: Accepted (describes what exists at adoption)
+Last updated: 2026-12-20
+Status: Accepted (kept current with the shipped site, not just its state at adoption)
 
 ## Quality goals
 
@@ -14,6 +14,8 @@ Status: Accepted (describes what exists at adoption)
 
 One Ubuntu VPS running Caddy. GitHub Actions deploys on push to `main`. The
 owner edits pages by hand. The repo also hosts the customer-facing suite docs.
+Caddy serves the same folder on both aidoo.biz and aidoo.im (D-049); aidoo.biz
+stays the canonical name for search, Open Graph and the sitemap.
 
 ## System / data-flow diagram
 
@@ -72,9 +74,11 @@ Monday. No device, address or time of day is stored.
 ## Privacy, security, safety, accessibility
 
 - Fonts self-hosted (`/fonts/inter-latin.woff2`). Analytics: self-hosted Umami, cookieless.
-- Chat API: CORS restricted to aidoo.biz; `max_tokens=500`; rate limit 10 requests / 60 s per IP.
-  **Defect:** behind Caddy `request.remote_addr` is the proxy, so the limit is
-  shared by all visitors per worker (P1.5).
+- Chat API: CORS restricted to aidoo.biz, called by a relative path so it also
+  works on aidoo.im (D-049); `max_tokens=500`; rate limit 10 requests / 60 s per
+  visitor, keyed on the one trusted `X-Forwarded-For` hop Caddy adds (IPv6
+  grouped by /64, forged leading values ignored), plus a 60/min site-wide
+  ceiling (D-009, P1.5).
 - `OPENAI_API_KEY` lives in `/etc/aidoo-api.env` on the VPS and a GitHub secret.
 - Deploy rsync uses an exclude list: anything new at the repo root that isn't a
   web file must be added to it, or it is served publicly.
@@ -85,14 +89,15 @@ Monday. No device, address or time of day is stored.
 |---|---|
 | OpenAI | Chat widget shows an error; the rest of the site is unaffected |
 | PIKA repo fetch in deploy | `curl -sf` fails the deploy job; the site is not updated |
-| PyPI (mkdocs-material, unpinned) | Deploy fails, or a breaking major version breaks the docs build (P1.4) |
+| PyPI (`mkdocs`/`mkdocs-material` pinned, P1.4; their transitive deps not) | Deploy fails if a transitive dep ships a breaking release CI didn't prove (2026-12-14, `pymdown-extensions`) |
 
 ## Testing strategy — and which gates enforce it
 
 `scripts/gates.sh`: `lint`, `format` (ruff) · `tests` (pytest: changelog renderer,
-chat endpoint, site context) · `build` (`mkdocs build --strict`) · `audit`
-(pip-audit on `api/requirements.txt`, slow tier) · `docs`. The static HTML has
-no automated check yet; P1.1 adds one.
+chat endpoint, site context) · `build` (`mkdocs build --strict`) · `site`
+(`scripts/check_site.py`: every local `href`/`src` resolves, every `sitemap.xml`
+URL maps to a page with a matching canonical, P1.1) · `audit` (pip-audit on
+`api/requirements.txt`, slow tier) · `docs`.
 
 ## Performance and reliability budgets
 
@@ -106,6 +111,9 @@ staging environment: `main` is production.
 ## Known risks and debt
 
 - Gates don't block deploy (D-006).
-- Chat rate limit keyed on the proxy address (P1.5).
-- Unpinned `mkdocs-material` in deploy (P1.4).
-- Nav, footer and `<head>` are copied into every page; drift is caught only by review until P1.1.
+- `mkdocs-material` pulls in transitive deps unpinned; one (`pymdown-extensions`
+  14.0, 2026-12-14) broke the deploy before CI caught it, because CI builds on
+  a fresh Python while deploy uses the runner's older system packages. Pinned
+  now; watch for the next one Material pulls in.
+- Nav, footer and `<head>` are copied into every page; drift is caught only by
+  review (the `site` gate, P1.1, checks links/assets/canonicals, not markup).
