@@ -15,6 +15,8 @@ deploy's exclude list.
 | `reactor.py` | The Reactor Panic video: cuts footage recorded from the game itself (see below) |
 | `submarine.py` | The Submarine Panic play video: cuts footage recorded from the game itself (see below) |
 | `OpenSans-SemiBold-godot.ttf` | The game's own type for `submarine.py`, taken out of Godot 4.6 (its built-in font) |
+| `montage.py` | The year montage, "What we made this year": five games' own videos in panels on the studio frame (see below) |
+| `montage_look.py` | The montage's drawing: the games and their colours, the type, the wordmark and its ball |
 | `encode.py` | Frames to MP4 with PyAV, for machines with no ffmpeg on the PATH |
 | `posts.md` | Which video goes on which account, and the words to post with it |
 
@@ -164,6 +166,54 @@ a new recording that runs the same way cuts the same. The ending is staged in su
 and hit three times as hard, so the loss comes in seconds. The report and title show a staged
 captain and board dispatch; the owner's save is put back afterwards. The sound is the game's,
 about 3.5 dB louder, peaking at -0.4 dB; nobody had listened to it on a phone before the owner.
+
+## The year montage
+
+`montage.py` makes "What we made this year", 33.8s at 1080x1920 and 30 fps: four games and an
+app, each playing in a rounded panel on the dark studio frame with its name above it in the
+game's colour, the ai.doo wordmark and "2026" across the top the whole time. It opens on "What
+we made this year." in amber ("Four games and an app, from a small studio on the Isle of Man."),
+pushes each panel off to the left as the next comes in, and ends with the ball dropping into the
+wordmark, bouncing once, then "aidoo.im" and "Thanks for playing." Made on 2026-12-18; it went
+out on Facebook, Instagram and TikTok through Buffer on 2026-12-22. The LinkedIn words are in
+`internal/linkedin/2026-12-18-posts-and-youtube.md` (untracked); LinkedIn is posted by hand.
+
+```
+# Needs ffmpeg on the PATH (it reads the clips and writes the MP4) and pip install pillow
+py montage.py            # -> out/year-montage-9x16.mp4, a few minutes
+py montage.py --stills   # eight frames to out/montage-check-*.png, to check a change
+```
+
+Nothing is drawn on the games: every source keeps its own captions. The moments are `SRC` at
+the top of `montage.py` (the clip and where it starts), and each gets one slot of 10 beats:
+
+| # | Game | From | Why this bit |
+|---|---|---|---|
+| 1 | Kitchen Panic | its marketing preview, 0.0s | "One thumb. One busy chef." then "Drag, chop, cook, serve.", the diner then the hot-dog stand. Whole sentences |
+| 2 | Thunee | `thunee-promo-FINAL.mp4`, 10.3s | "YOU CALL THUNEE!" with the hand going down, then "Somebody shuffled wrong." |
+| 3 | Reactor Panic | the one-take cut, 9.6s | The Overdrive runway, then CAUTION and CRITICAL |
+| 4 | Submarine Panic | a take recorded for the montage, 0.6s | Real play, no captions: PING lights the scope, a hunter turns red and closes, two taps put a fish in the water, and he is sunk ("SANK The Leviathan") |
+| 5 | Pomodorable | its promo cut A, 12.6s | The tomato grows (Sprout to Legendary, confetti), then "Breaks. A garden." A calm last one before the end card |
+
+The Submarine Panic take was recorded with submarine-panic's `tools/promo_film.ps1` (1080x1920
+at 30 fps, 20.3s, no sound) and made into an MP4. It and Reactor's cut are untracked, in the primary checkout's
+`internal/prototypes/` (the `PROTOTYPES` constant at the top of `montage.py`); the other three
+clips are in their own games' repos. Each clip is scaled to the panel's height over a blurred,
+darkened copy of itself, so a narrow one (Kitchen Panic's) fills the panel.
+
+The timing is in beats of the music bed, Kitchen Panic's own Diner tune
+(`kitchen-panic/assets/sfx/music_diner.ogg`, a swung 12-bar blues at 112 bpm, made in code, so
+there is no licence question): the open is 5 beats, each game 10, the end card 8, and every cut
+lands on a beat. The tune's build-up layer (`music_diner_build.ogg`) fades in under the third
+and fourth games, the mix fades out over the last 1.6s and is levelled to -15 LUFS. The
+sources' own sound is dropped. Nobody has listened to the mix on a phone.
+
+The owner picked this look, B (the studio frame), from stills of three: A, a full card in each
+game's colour rising over the clip; C, each game's own title lifted from its end card, on its
+own colour. Those two, and the scripts that drew the stills, stayed in the untracked prototype
+folder (`internal/prototypes/year-montage/`). Type is Bricolage Grotesque, read from Kitchen
+Panic's variable TTF (`FONT` in `montage_look.py`), since Pillow needs the named weights that
+the site's WOFF2 subset leaves out.
 
 ## Changing a video
 
