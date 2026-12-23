@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-19
+Last updated: 2026-12-23
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2026-12-22: the year montage, out on Facebook, Instagram and TikTok (owner)
+
+"What we made this year": 33.8s at 1080x1920, four games and an app (Kitchen Panic, Thunee, Reactor Panic, Submarine Panic, Pomodorable), each playing in a rounded panel on the dark studio frame with its name above it in the game's colour, then the ball drops into the wordmark over "aidoo.im" and "Thanks for playing." Kitchen Panic's own Diner tune is underneath, and every cut lands on its beat. The owner picked look B (the studio frame) from stills of three on 2026-12-18, and it went out through Buffer on 2026-12-22 at 18:00 on Facebook, Instagram and TikTok. LinkedIn is by hand; its words are in `internal/linkedin/2026-12-18-posts-and-youtube.md` (untracked). The builder is now `scripts/promo-video/montage.py` (README section "The year montage"); the MP4 and the Submarine Panic take recorded for it stay untracked in `internal/prototypes/year-montage/` in the primary checkout. **Next:** the owner merges this PR and posts on LinkedIn.
 
 ## 2026-12-18: the Submarine Panic play video, on YouTube and the Play listing (owner)
 
@@ -106,6 +110,9 @@ Held until then: new titles, the rest of the site rework (P2.1b), and suite road
 - Stamp card walk-ins (packs in `internal/<shop>/`, printed): go back with the framed sign. Windsor Coffee Co: ask when the manager is in. Woodbourne Deli is live (its own line above). Get Stuffed: its one follow-up went 2026-11-30; stop there. Gelatory and Coffee Corner both declined for now (2026-11-26): no visit unless they write. Each shop goes on `stamps.aidoo.biz/owner` with its exact slug (`windsor-coffee`, `gelatory`, `coffee-corner`) before its sign is shown, so the QR works.
 
 ## Work log
+
+### 2026-12-23
+- **The year montage's builder (owner, in a side chat; no roadmap row).** The prototype's `build.py` and `look.py` moved into `scripts/promo-video/` as `montage.py` and `montage_look.py`, the look trimmed to the one the owner picked (B); the two untracked clips it reads from the primary checkout go through one `PROTOTYPES` constant, and nothing reads the prototype's `frames/` or its local font any more. README section "The year montage", from the prototype's plan. The video itself is untracked. Checked: the eight check stills are pixel-identical to the prototype's, and a full render runs. Not checked by Claude: listening to the mix; nobody has.
 
 ### 2026-12-18
 - **The Submarine Panic play video (owner, in a side chat; no roadmap row).** `submarine.py` and the game's font moved into `scripts/promo-video/` from the untracked prototype folder (the import of `reactor.py` is now a sibling import); README section "The Submarine Panic play video". The video itself is untracked, like Reactor's. Checked: frames as stills, sound peak -0.4 dB. Not checked by Claude: listening to it.
