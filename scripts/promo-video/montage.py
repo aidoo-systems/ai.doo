@@ -196,6 +196,7 @@ def end_card(im, t):
 
 def frames(only=None):
     clips = {}
+    done = set()  # clips already pushed off: never started again
     n = int(round(TOTAL * FPS))
     for fi in range(n):
         t = fi / FPS
@@ -214,6 +215,7 @@ def frames(only=None):
                 if (
                     0 <= j < 5
                     and GAMES[j]["key"] not in clips
+                    and GAMES[j]["key"] not in done
                     and (t >= INTRO + j * SLOT - 1 / FPS)
                 ):
                     clips[GAMES[j]["key"]] = Clip(GAMES[j]["key"], SLOT + PUSH + 0.2)
@@ -227,6 +229,7 @@ def frames(only=None):
                     im.paste(prev, (PANEL_XY[0] - int(p * STEP), PANEL_XY[1]), MASK)
                 elif GAMES[i - 1]["key"] in clips and p >= 1:
                     clips.pop(GAMES[i - 1]["key"]).p.kill()
+                    done.add(GAMES[i - 1]["key"])
             cur = clips[g["key"]].next()
             im.paste(cur, (PANEL_XY[0] + STEP - int(p * STEP), PANEL_XY[1]), MASK)
             if i > 0:
