@@ -162,6 +162,13 @@ Two-job GitHub Actions workflow on push to `main`:
        }
    }
    ```
+8. Caddy retries a failed start (2026-12-25): put this in `/etc/systemd/system/caddy.service.d/restart.conf`, then `sudo systemctl daemon-reload`. The packaged unit only restarts after a crash, so a start that finds port 443 taken leaves every site on the box down until someone starts Caddy by hand
+   ```
+   [Service]
+   Restart=on-failure
+   RestartSec=5
+   ```
+9. No certbot (2026-12-25): `sudo systemctl disable --now certbot.timer`. Caddy gets its own certificates, and nginx can't run while Caddy holds ports 80 and 443. A leftover certbot renewal for a dead domain started nginx in the same second an automatic update restarted Caddy; both lost the ports, and aidoo.biz, aidoo.im, `docs.`, `stamps.` and `board.` were down for 12 hours
 
 ## Products
 
