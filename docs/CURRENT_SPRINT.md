@@ -1,8 +1,12 @@
 # Current Sprint
 
-Last updated: 2026-12-23
+Last updated: 2027-01-02
 Sprint: 2 — Pivot experiment (P2.0, D-010), 2026-10-01 to 2026-11-26
 State: in-progress (P2.1n, the footer biscuit (D-043), Complete: approved by the owner on a phone 2026-11-04 ("Feels right"), Gemini reviewed it (no blockers), merged (#133) 2026-11-04 and deployed; P2.1j, a share card for the pour demo, merged (#121) 2026-11-02, Ready For Test: the owner pastes aidoo.biz/play/pour/ into Messenger and sees the card; P2.1m, more play on the homepage (D-041), Complete: googly eyes picked from stills, played on a phone by the owner ("This looks amazing!") and merged (#118) 2026-11-02; P2.1l, a 404 that plays, merged (#115), Ready For Test: the owner adds the Caddy rule (CLAUDE.md VPS step 7) and opens aidoo.biz/nope on a phone; P2.0ac, split the mark, merged (#113); P2.0c's first live score still to be seen; P2.1e (#75) on hold (D-035); #94 still open, no longer needed; every row waiting on the owner is listed under Owner gates)
+
+## 2027-01-02: the personal page is its own project now (D-050 amended, owner)
+
+The owner started `/go personal-site` on 2027-01-01 and said go on 2027-01-02. The page is no longer this repo's work: it is the private repo `aidoo-systems/personal-site`, a studio project with its own roadmap, sprint and decisions, and its LinkedIn rewrite is a phase there. Nothing in this repo changes for it, and nothing of it is served from aidoo.biz. In the interview the owner set the address: `keithn.aidoo.im`, a name on the studio's aidoo.im, is the canonical, and `keithn.aidoo.biz` answers too. There is no domain in his own name, and he accepted that both names go if the studio is ever sold (D-050 amended). He picked look C, "Poster", from stills of three; the mock-ups are in `internal/prototypes/personal-site/` (untracked), and look C is also in the new repo. The 2026-12-17 entry's "then `/go personal-site` when he wants the page" is done. Still the owner's from that entry: changing the three bio links to aidoo.im.
 
 ## 2026-12-22: the year montage, out on Facebook, Instagram and TikTok (owner)
 
